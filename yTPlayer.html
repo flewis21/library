@@ -260,10 +260,11 @@
       }
     }
     function loadPlaylist() {
+      myPlay();
       if (iframePlayer && iframePlayer.loadPlaylist) {
         iframePlayer.loadPlaylist({
           listType: 'playlist',
-          list: myPlay() || allMatchesAvailable[Math.floor(Math.random() * Math.floor(allMatchesAvailable.length))],
+          list: againCap, // || myPlay() || allMatchesAvailable[Math.floor(Math.random() * Math.floor(allMatchesAvailable.length))],
           index: 0,
           startSeconds: 0
         });

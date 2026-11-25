@@ -559,6 +559,7 @@ function resUrlData(searchString) {
                 vidObject[0].indexOf("Html") === -1 &&
                 vidObject[0].indexOf("data") === -1 &&
                 vidObject[0].indexOf("undefined") === -1 &&
+                vidObject[0].indexOf("i?undefined") === -1 &&
                 vidObject[0].indexOf("client") === -1 &&
                 vidObject[0].indexOf("/") === -1 &&
                 vidObject[0].indexOf("peri") === -1 &&
@@ -633,7 +634,7 @@ function resUrlData(searchString) {
               name: "videoSheet",
               number: parseInt("001", 8),
               videoid: searchLink,
-              videodescription: String(uriSearchA),
+              videodescription: String(searchString),
             }),
           );
           // if (typeof fndOrd === "object") {

@@ -360,8 +360,8 @@ function createFormFunction(searchString) {
       "This is a random section header for organization.",
     );
   }
+  console.log("isRequired", isRequired);
   if (isRequired) {
-    console.log("isRequired", isRequired);
     // console.info(userEMail);
     if (!script || (script && script?.length === 0)) {
       console.log("!script || (script && script?.length === 0)");
@@ -371,15 +371,15 @@ function createFormFunction(searchString) {
         console.log("!script");
         mapArr["driveManager"] = [];
         // let funcX = driveManager(scriptTitle, autoGlobe.functionRegistry.time);
-        let tempObj = IsMapped.mapout(mapArr, [
+        let tempObj = freqP(mapArr, [
           "driveManager",
           [scriptTitle, autoGlobe.functionRegistry.time],
-        ])["driveManager"]; //userSubmit.getPublishedUrl()]);
+        ]).mapKeys["driveManager"]; //userSubmit.getPublishedUrl()]);
         scriptUrl = resolveParams(tempObj);
       } else {
         console.log("(script && script?.length === 0)");
         mapArr[scriptTitle] = [];
-        let tempObj = IsMapped.mapout(mapArr, [scriptTitle])[scriptTitle];
+        let tempObj = freqP(mapArr, [scriptTitle]).mapKeys[scriptTitle];
         scriptUrl = resolveParams(tempObj);
       }
     } else {
@@ -387,7 +387,7 @@ function createFormFunction(searchString) {
       mapArr[scriptTitle] = [];
       fileIndex = crmT(scriptTitle);
       fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
-      let tempObj = IsMapped.mapout(mapArr, [scriptTitle, [...fileParams.parameters]])[
+      let tempObj = freqP(mapArr, [scriptTitle, [...fileParams.parameters]]).mapKeys[
         scriptTitle
       ];
       scriptUrl = resolveParams(tempObj);
@@ -400,16 +400,16 @@ function createFormFunction(searchString) {
         console.log("!script");
         mapArr["driveManager"] = [];
         // let funcX = driveManager(scriptTitle, autoGlobe.functionRegistry.time);
-        let tempObj = IsMapped.mapout(mapArr, [
+        let tempObj = freqP(mapArr, [
           "driveManager",
           [scriptTitle, autoGlobe.functionRegistry.time],
-        ])["driveManager"]; //userSubmit.getPublishedUrl()]);
+        ]).mapKeys["driveManager"]; //userSubmit.getPublishedUrl()]);
         scriptUrl = resolveParams(tempObj);
       } else {
         console.log("(script && script?.length === 0)");
         mapArr[scriptTitle] = [];
         // let funcX = driveManager(scriptTitle, autoGlobe.functionRegistry.time);
-        let tempObj = IsMapped.mapout(mapArr, [scriptTitle])[scriptTitle]; //userSubmit.getPublishedUrl()]);
+        let tempObj = freqP(mapArr, [scriptTitle]).mapKeys[scriptTitle]; //userSubmit.getPublishedUrl()]);
         scriptUrl = resolveParams(tempObj);
       }
     } else {
@@ -417,7 +417,7 @@ function createFormFunction(searchString) {
       fileIndex = crmT(scriptTitle);
       fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
       mapArr[scriptTitle] = [];
-      scriptUrl = IsMapped.mapout(mapArr, [...fileParams.parameters]);
+      scriptUrl = freqP(mapArr, [...fileParams.parameters]).mapKeys;
     }
   }
   // scriptUrl = userSubmit.getPublishedUrl();
@@ -468,28 +468,28 @@ function createFormFunction(searchString) {
           //   if (script.length === 0) {
           //     console.info(script?.toString());
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [] }, [scriptTitle])["a"],
+          //       freqP({ a: [] }, [scriptTitle]).mapKeys["a"],
           //     );
           //   } else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [...fileParams.parameters] }, [
+          //       freqP({ a: [...fileParams.parameters] }, [
           //         scriptTitle,
           //         [...fileParams.parameters],
-          //       ])["a"],
+          //       ]).mapKeys["a"],
           //     );
           //   }
           // } else {
           //   mapArr[scriptTitle] = [];
           //   if (script.length === 0) {
-          //     scriptUrl = IsMapped.mapout(mapArr, []);
+          //     scriptUrl = freqP(mapArr, []).mapKeys;
           //   }
           //   else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     mapArr[scriptTitle] = [...fileParams];
-          //     scriptUrl = IsMapped.mapout(mapArr, [userText]);
+          //     scriptUrl = freqP(mapArr, [userText]).mapKeys;
           //   }
           // }
           if (Math.random() < 0.4) {
@@ -540,28 +540,28 @@ function createFormFunction(searchString) {
           //   if (script.length === 0) {
           //     console.info(script?.toString());
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [] }, [scriptTitle])["a"],
+          //       freqP({ a: [] }, [scriptTitle]).mapKeys["a"],
           //     );
           //   } else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [...fileParams.parameters] }, [
+          //       freqP({ a: [...fileParams.parameters] }, [
           //         scriptTitle,
           //         [...fileParams.parameters],
-          //       ])["a"],
+          //       ]).mapKeys["a"],
           //     );
           //   }
           // } else {
           //   mapArr[scriptTitle] = [];
           //   if (script.length === 0) {
-          //     scriptUrl = IsMapped.mapout(mapArr, []);
+          //     scriptUrl = freqP(mapArr, []).mapKeys;
           //   }
           //   else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     mapArr[scriptTitle] = [...fileParams];
-          //     scriptUrl = IsMapped.mapout(mapArr, [pChoice.getMimeType()]);
+          //     scriptUrl = freqP(mapArr, [pChoice.getMimeType()]).mapKeys;
           //   }
           // }
           if (Math.random() < 0.3) {
@@ -655,28 +655,28 @@ function createFormFunction(searchString) {
           //   if (script.length === 0) {
           //     console.info(script?.toString());
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [] }, [scriptTitle])["a"],
+          //       freqP({ a: [] }, [scriptTitle]).mapKeys["a"],
           //     );
           //   } else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [...fileParams.parameters] }, [
+          //       freqP({ a: [...fileParams.parameters] }, [
           //         scriptTitle,
           //         [...fileParams.parameters],
-          //       ])["a"],
+          //       ]).mapKeys["a"],
           //     );
           //   }
           // } else {
           //   mapArr[scriptTitle] = [];
           //   if (script.length === 0) {
-          //     scriptUrl = IsMapped.mapout(mapArr, []);
+          //     scriptUrl = freqP(mapArr, []).mapKeys;
           //   }
           //   else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     mapArr[scriptTitle] = [...fileParams];
-          //     scriptUrl = IsMapped.mapout(mapArr, [cChoice.getMimeType()]);
+          //     scriptUrl = freqP(mapArr, [cChoice.getMimeType()]).mapKeys;
           //   }
           // }; // Randomly add 'Other' option
           // if (Math.random() < 0.2) cbItem.showOtherOption(true); // Randomly add 'Other' option
@@ -706,28 +706,28 @@ function createFormFunction(searchString) {
           //   if (script.length === 0) {
           //     console.info(script?.toString());
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [] }, [scriptTitle])["a"],
+          //       freqP({ a: [] }, [scriptTitle]).mapKeys["a"],
           //     );
           //   } else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [...fileParams.parameters] }, [
+          //       freqP({ a: [...fileParams.parameters] }, [
           //         scriptTitle,
           //         [...fileParams.parameters],
-          //       ])["a"],
+          //       ]).mapKeys["a"],
           //     );
           //   }
           // } else {
           //   mapArr[scriptTitle] = [];
           //   if (script.length === 0) {
-          //     scriptUrl = IsMapped.mapout(mapArr, []);
+          //     scriptUrl = freqP(mapArr, []).mapKeys;
           //   }
           //   else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     mapArr[scriptTitle] = [...fileParams];
-          //     scriptUrl = IsMapped.mapout(mapArr, [new Date().getDate().toLocaleString()]);
+          //     scriptUrl = freqP(mapArr, [new Date().getDate().toLocaleString()]).mapKeys;
           //   }
           // }; //.setRequired(true);
           // if (isRequired) script();
@@ -757,7 +757,7 @@ function createFormFunction(searchString) {
           //     console.info(script?.toString());
           //     // var tempObj =
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [] }, [scriptTitle])["a"],
+          //       freqP({ a: [] }, [scriptTitle]).mapKeys["a"],
           //     );
           //   }
           //   else {
@@ -765,23 +765,23 @@ function createFormFunction(searchString) {
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     // var tempObj =
           //     scriptUrl = resolveParams(
-          //       IsMapped.mapout({ a: [...fileParams.parameters] }, [
+          //       freqP({ a: [...fileParams.parameters] }, [
           //         scriptTitle,
           //         [...fileParams.parameters],
-          //       ])["a"],
+          //       ]).mapKeys["a"],
           //     );
           //   }
           // }
           // else {
           //   mapArr[scriptTitle] = [];
           //   if (script.length === 0) {
-          //     scriptUrl = IsMapped.mapout(mapArr, []);
+          //     scriptUrl = freqP(mapArr, []).mapKeys;
           //   }
           //   else {
           //     fileIndex = crmT(scriptTitle);
           //     fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
           //     mapArr[scriptTitle] = [...fileParams];
-          //     scriptUrl = IsMapped.mapout(mapArr, [userEMail]);
+          //     scriptUrl = freqP(mapArr, [userEMail]).mapKeys;
           //   }
           // }
           break;
@@ -982,29 +982,29 @@ function createFormFunction(searchString) {
         //       console.info(script?.toString());
         //       // var tempObj =
         //       scriptUrl = resolveParams(
-        //         IsMapped.mapout({ a: [] }, [scriptTitle])["a"],
+        //         freqP({ a: [] }, [scriptTitle]).mapKeys["a"],
         //       );
         //     } else {
         //       fileIndex = crmT(scriptTitle);
         //       fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
         //       // var tempObj =
         //       scriptUrl = resolveParams(
-        //         IsMapped.mapout({ a: [...fileParams.parameters] }, [
+        //         freqP({ a: [...fileParams.parameters] }, [
         //           scriptTitle,
         //           [...fileParams.parameters],
-        //         ])["a"],
+        //         ]).mapKeys["a"],
         //       );
         //     }
         //   } else {
         //     if (script.length === 0) {
         //       mapArr[scriptTitle] = [];
-        //       scriptUrl = IsMapped.mapout(mapArr, []);
+        //       scriptUrl = freqP(mapArr, []).mapKeys;
         //     }
         //     else {
         //       fileIndex = crmT(scriptTitle);
         //       fileParams = autoGlobe.functionRegistry.paramsList[fileIndex];
         //       mapArr[scriptTitle] = [...fileParams];
-        //       scriptUrl = IsMapped.mapout(mapArr, [userSubmit.getPublishedUrl()]);
+        //       scriptUrl = freqP(mapArr, [userSubmit.getPublishedUrl()]).mapKeys;
         //     }
         //   }
         //   // scriptUrl = userSubmit.getPublishedUrl();

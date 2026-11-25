@@ -1773,8 +1773,8 @@ var  renderFile = function(file, argsObject, title) {
                     <![endif]-->
                   </style>
                 </head>
-                <body id="rendFile" clas="flex-div" background-image="<?!= global_logo.getContent() ?>">
-                  <nav class="flex-div card-panel transparent static-fix">
+                <body id="rendFile" background-image="<?!= global_logo.getContent() ?>">
+                  <nav class="flex-div transparent static-fix">
                     <div class="nav-left flex-div">
                       <img src="<?!= global_logo.getContent() ?>" class="logo menu-icon" />
                     </div>
@@ -1787,9 +1787,9 @@ var  renderFile = function(file, argsObject, title) {
                       <img id="mainUjpg" src="<?!= global_sea_icn.getContent() ?>" class="user-icon" />
                     </div>
                   </nav>
-                  <div id="artiicleIndexSuggestions" class="autocomplete-suggestions card-panel transparent static-fix"></div>
-                    <header class="banner card-panel transparent static-fix">
-                      <div id="iframePlayer" class="row transparent responsive-section modal container" style="display: none"></div>
+                  <div id="artiicleIndexSuggestions" class="autocomplete-suggestions transparent static-fix"></div>
+                  <div id="iframePlayer" class="col transparent responsive-section modal responsive-section static-fix list-container grid container" style="display: none"></div>
+                    <header class="banner card-panel transparent static-fix modal container" style="display: none">
                       <h1>Blog</h1>
                       <label id="loadingLab">
                         <strong>
@@ -1797,88 +1797,88 @@ var  renderFile = function(file, argsObject, title) {
                         </strong>
                       </label>
                     </header>
-                    <div class="center row responsive-section transparent">
-                    <div class="card-panel transparent responsive-section">
-                    <div class="responsive-section transparent">
-                    <div class="responsive-section transparent">
-                    <div class="receipt transparent responsive-section">
-                    <table class="centered highlight transparent z-depth-1 responsive-section static-fix container">
+                    <div class="col responsive-section transparent">
+                    <div class="transparent responsive-section">
+                    <div class="col responsive-section transparent">
+                    <div class="col responsive-section transparent">
+                    <div class="col receipt transparent responsive-section">
+                    <table class="centered highlight transparent z-depth-1">
                       <thead class="transparent">
                       </thead>
                       <tbody class="transparent">
                         <tr class="transparent" style="justify-content: space-around;border-radius: 3%;height: auto;display: block;margin: auto;">
                           <td class="transparent" style="vertical-align: top;text-align: left;flex-flow: row wrap;grid-column: 1;grid-row: 1;align-content: flex-start;z-index: 0;height: 100%;">
-                            <table class="centered highlight transparent z-depth-1 responsive-section static-fix">
+                            <table class="centered highlight transparent z-depth-1">
                               <tbody class="transparent">
                                 <td class="transparent">
-                                  <div class="row transparent">
-                                    <section class="transparent">
-                                      <header class="card-panel transparent list-container grid">
+                                  <div class="transparent col">
+                                    <section class="transparent modal container" style="display: none">
+                                      <header class="transparent list-container grid responsive-section">
                                         <h2>Owe</h2>
                                         <aside class="card-panel transparent vid-list">
-                                          <article class="transparent toolbar-icon z-index: 5">
-                                            <div class="row container">
+                                          <article class="transparent">
+                                            <div class="col transparent responsive-section list-container grid">
                                               <?!= renTemp ?>
                                             </div>
                                           </article>
-                                          <div class="flex-div transparent">
+                                          <div class="flex-div transparent modal container" style="display: none">
                                             <img src="<?!= global_sea_icn.getContent() ?>" class="transparent user-icon" />
                                           </div>
                                         </aside>
                                       </header>
-                                      <div class="vid-info">
+                                      <div class="vid-info modal container" style="display: none">
                                         <p class="toolbar-icon"> To truly "own" something, beyond just having it issued, granted in custody, or being responsible for it, you generally need these key elements:</p>
                                       </div>
-                                      <article class="transparent vid-list toolbar-icon z-index: 5">
+                                      <article class="transparent vid-list toolbar-icon z-index: 5 modal container" style="display: none">
                                         <div class="flex-div transparent">
                                           <img src="<?!= global_sea_icn.getContent() ?>" class="transparent user-icon" />
                                         </div>
                                       </article>
-                                      <div class="vid-info">
+                                      <div class="vid-info modal container" style="display: none">
                                         <header class="transparent">
                                           <h3><a href="javascript:void(0)">Legal Title:</a></h3>
                                         </header>
                                         <p class="toolbar-icon"> This is the formal, legal recognition of your right to the property. It's often documented in official records, like a deed for real estate or a certificate of title for a vehicle. </p>
                                       </div>
-                                      <article class="transparent vid-list toolbar-icon z-index: 5">
+                                      <article class="transparent vid-list toolbar-icon z-index: 5 modal container" style="display: none">
                                         <div class="flex-div transparent">
                                           <img src="<?!= global_sea_icn.getContent() ?>" class="transparent user-icon" />
                                         </div>
                                       </article>
-                                      <div class="vid-info">
+                                      <div class="vid-info modal container" style="display: none">
                                         <header class="transparent">
                                           <h3><a href="javascript:void(0)">Rights of Possession and Control:</a></h3>
                                         </header>
                                         <p class="toolbar-icon"> This includes the right to use the property as you see fit (within legal limits), to exclude others from using it, and to determine what happens to it. </p>
                                       </div>
-                                      <article class="transparent vid-list toolbar-icon z-index: 5">
+                                      <article class="transparent vid-list toolbar-icon z-index: 5 modal container" style="display: none">
                                         <div class="flex-div transparent">
                                           <img src="<?!= global_sea_icn.getContent() ?>" class="transparent user-icon" />
                                         </div>
                                       </article>
-                                      <div class="vid-info">
+                                      <div class="vid-info modal container" style="display: none">
                                         <header class="transparent">
                                           <h3><a href="javascript:void(0)">Right of Disposal:</a></h3>
                                         </header>
                                         <p class="toolbar-icon">This is the power to transfer ownership to someone else, whether by sale, gift, or inheritance. </p>
                                       </div>
-                                      <article class="transparent vid-list toolbar-icon z-index: 5">
+                                      <article class="transparent vid-list toolbar-icon z-index: 5 modal container" style="display: none">
                                         <div class="flex-div transparent">
                                           <img src="<?!= global_sea_icn.getContent() ?>" class="transparent user-icon" />
                                         </div>
                                       </article>
-                                      <div class="vid-info">
+                                      <div class="vid-info modal container" style="display: none">
                                         <header class="transparent">
                                           <h3><a href="javascript:void(0)">Freedom from Competing Claims:</a></h3>
                                         </header>
                                         <p class="toolbar-icon"> True ownership means that your right to the property is secure and not easily challenged by others. </p>
                                       </div>
-                                      <article class="transparent vid-list toolbar-icon z-index: 5">
+                                      <article class="transparent vid-list toolbar-icon z-index: 5 modal container" style="display: none">
                                         <div class="flex-div transparent">
                                           <img src="<?!= global_sea_icn.getContent() ?>" class="transparent user-icon" />
                                         </div>
                                       </article>
-                                      <div class="vid-info">
+                                      <div class="vid-info modal container" style="display: none">
                                         <header class="transparent">
                                           <h3><a href="javascript:void(0)">Bearing the Burdens of Ownership:</a></h3>
                                         </header>
@@ -1887,14 +1887,14 @@ var  renderFile = function(file, argsObject, title) {
                                     </section>
                                   </div>
                                   <iframe src="https://discord.com/widget?id=1477464657722867722&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-                                  <div class="transparent" style="display: none;">
+                                  <div class="transparent modal container" style="display: none;">
                                     <button id="startShare">Start Screen Capture</button>
                                     <button id="stopShare">Stop Screen Capture</button>
                                     <div class="transparent">
                                       <video id="videoPlayer" controls></video>
                                     </div>
                                   </div>
-                                  <header class="banner transparent responsive-section">
+                                  <header class="banner transparent responsive-section modal container" style="display: none">
                                     <div id="loadingSurvey">
                                       <a id="rfif" href="javascript:void(0)">
                                         <h5>Remove</h5>
@@ -1902,7 +1902,7 @@ var  renderFile = function(file, argsObject, title) {
                                     </div>
                                   </header>
                                   <hr>
-                                  <div class="subscribed-list">
+                                  <div class="subscribed-list modal container" style="display: none">
                                     <h3>SUBSCRIBED</h3>
                                     <a href=""><img src="<?!= global_sea_icn.getContent() ?>"><p>Jack Nicholson</p></a>
                                   </div>
@@ -2411,7 +2411,7 @@ var renderTemplate = function(blob, argsObject, title) {
                 </head>
                 <body>
                   <nav class="center">
-                    <a id="caller" href="<?= getUrl(ScriptApp) ?>?func=crmEBI&args=${fx}" target="_top">update</a>
+                    <a id="caller" href="javascript:void(0)" target="_top">update</a>
                   </nav>
                   <br>
                   <div class="center app-container" id="div"><?!= HtmlService.createTemplate(file).evaluate().getContent() ?></div>
@@ -2423,7 +2423,7 @@ var renderTemplate = function(blob, argsObject, title) {
         
                 if (fx === objMaster.miscellaneous.section[0]) {
                   if (shortType === "html") {
-                    console.log("argsObject before blob & tmp processing", tmp.evaluate().getContent());
+                    console.log("ShortType argsObject before blob & tmp processing", tmp.evaluate().getContent());
                     html = contentApp(shortInfo,
                       {
                         renTemp: tmp.evaluate().getContent(),
@@ -2450,7 +2450,7 @@ var renderTemplate = function(blob, argsObject, title) {
                   }
                   else {
                     if (shortPar === "html") {
-                      console.log("argsObject before blob & tmp processing", argsObject);
+                      console.log("ShortPar argsObject before blob & tmp processing", argsObject);
                       html = contentApp(shortData,
                         {
                           driveT: shortPar,
@@ -2483,7 +2483,7 @@ var renderTemplate = function(blob, argsObject, title) {
                           return contentApp(``, {}, " ");
                         }
                         else {
-                          console.log("argsObject before blob & tmp processing", argsObject);
+                          console.log("Default argsObject before blob & tmp processing", argsObject);
                           html = contentApp(
                             `
                           <html id="renderTemplate">
