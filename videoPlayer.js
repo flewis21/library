@@ -421,8 +421,9 @@ function resUrlData(searchString) {
       if (splSearch?.length > 1) {
         uriSearchB = encodeURIComponent(String(splSearch[1]?.substring(1,splSearch[1].length)));
       }
+      let vIDs = getVIVals(searchString)
       let searchArr = [];
-      autoGlobe.vidData.forEach((term)  =>  {
+      vIDs.forEach((term)  =>  {
         if (String(term).includes(searchString || ((uriSearchA && uriSearchB) || uriSearchA || uriSearchB))) {
           searchArr.push(term)
         }

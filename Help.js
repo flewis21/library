@@ -4092,7 +4092,10 @@ function vidPlaylist(tunPlay) {
     let itHasSpaces = String(randomVideo)?.indexOf(" ");
     let itsLength = String(randomVideo)?.length;
     if (itHasHttp === -1 && itHasSpaces === -1 && itsLength === 11) {
-      youtubeUrl = "http://www.youtube.com/watch?v=" + randomVideo;
+      let itsQuery = String(tunPlay)?.indexOf(randomVideo);
+      if (itsQuery === -1) {
+        youtubeUrl = "http://www.youtube.com/watch?v=" + randomVideo;
+      }
     }
     else {
       youtubeUrl = randomVideo;

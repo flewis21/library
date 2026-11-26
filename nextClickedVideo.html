@@ -13,6 +13,7 @@
   let matchContent = [];
   let allContentAvailable = [];
   let contentAvailable = [];
+  let install = 0;
   const openYTPlayer = document.getElementById("mainUjpg");
   const div = document.createElement('div');
   const homePage = serverside("getScriptUrl", []);
@@ -30,6 +31,7 @@
     let searchBackEnd = null;
     let searchIntent = null;
     let fullList = [];
+    let suggestBounce = 0;
     let contentList = [];
     let suggestContent = "";
     let localList = [];
@@ -640,6 +642,7 @@
       });
       
     const fetchSuggestions = debounce((query) => {
+      suggestBounce++
         
       // Filter the local list instead of making a server call
       contentList = localSuggestionsCache["allMatches"] || [];
@@ -669,9 +672,8 @@
         // let confirmation = null;
         // let suggestL = suggestContent?.length;
         // let userClicked = false;
-        let install = 0;
         let resultsTmp = [];
-        for (let i = install, l = 1;i<l;i++) {
+        for (let i = install, l = suggestBounce;i<l;i++) {
           // if (suggestL > 0) {
             // let i = 0;
             // let l = suggestContent.length
@@ -1201,12 +1203,12 @@
                                       let doneAlert = false;
                                       if (done?.data && done?.data !== null && typeof done?.data === "object" && (!Array.isArray(done?.data))) {
                                         doneAlert = Object.keys(done?.data)?.length;
-                                        console.log("event: vidPlaylist object keys resources " + typeof done?.data, JSON.stringify(Object.keys(done?.data)));
+                                        console.log("event: vidPlaylist object keys resources data " + typeof done?.data, JSON.stringify(Object.keys(done?.data)));
                                       }
                                       else {
                                         if (done?.data && done?.data !== null && typeof done?.data === "object" && (Array.isArray(done?.data))) {
                                           doneAlert = done?.data?.length;
-                                          console.log("event: vidPlaylist resources " + typeof done?.data, JSON.stringify(done?.data));
+                                          console.log("event: vidPlaylist resources data " + typeof done?.data, JSON.stringify(done?.data));
                                         }
                                       }
                                       if (doneAlert && doneAlert > 0) {
@@ -1238,6 +1240,7 @@
                                             let tempList = [];
                                             // alert(l);
                                             let dLoc =  false;
+                                            let itsQuery = 0;
                                             if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]) && Object.keys(done?.data[key])?.length > 0)) {
                                               // console.log("event: vidPlaylist object key data resources " + typeof done?.data[key], JSON.stringify(done?.data[key]));
                                               tempObj.description = done?.data[key][i]?.description;
@@ -1252,8 +1255,11 @@
                                                     if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
                                                       // console.log(tData + " index of http = " + String(tData).indexOf("http"));
                                                       dLoc =  "https://www.youtube.com/watch?v=";
+                                                      itsQuery = String(query).indexOf(tData);
                                                       try {
-                                                        tempObj.youtubeUrl = dLoc + tData;
+                                                        if (itsQuery === -1) {
+                                                          tempObj.youtubeUrl = dLoc + tData;
+                                                        }
                                                         // redirect(Array(tempObj), reUrlList);
                                                         // return
                                                       }
@@ -1293,8 +1299,11 @@
                                                       if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
                                                         // console.log(tData + " index of http = " + String(tData).indexOf("http"));
                                                         dLoc =  "https://www.youtube.com/watch?v=";
+                                                        itsQuery = String(query).indexOf(tData);
                                                         try {
-                                                          tempObj.youtubeUrl = dLoc + tData;
+                                                          if (itsQuery === -1) {
+                                                            tempObj.youtubeUrl = dLoc + tData;
+                                                          }
                                                           // redirect(Array(tempObj), reUrlList);
                                                           // return
                                                         }
@@ -1335,8 +1344,11 @@
                                                       if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
                                                         // console.log(tData + " index of http = " + String(tData).indexOf("http"));
                                                         dLoc =  "https://www.youtube.com/watch?v=";
+                                                        itsQuery = String(query).indexOf(tData);
                                                         try {
-                                                          tempObj.youtubeUrl = dLoc + tData;
+                                                          if (itsQuery === -1) {
+                                                            tempObj.youtubeUrl = dLoc + tData;
+                                                          }
                                                           // redirect(Array(tempObj), reUrlList);
                                                           // return
                                                         }
@@ -1410,7 +1422,14 @@
                                             break
                                           }
                                         }
-                                        redirect(temporaryList, reUrlList)
+                                        // fetchSuggestions(againContent);
+                                        // redirect(temporaryList, reUrlList);
+                                        if (temporaryList?.length > 0) {
+                                          serverside("createFormFunction", [String(query)]);
+                                          temporaryList?.forEach((key) => {
+                                            personalizedList.push(key);
+                                          })
+                                        }
                                       }
                                       else {
                                         if (!doneAlert) {
@@ -1569,8 +1588,15 @@
                                 })
                                 .catch((err) => {
                                   console.error("vidPlaylist execution error " + err?.stack);
-                                  redirect(personalizedList, reUrlList);
-                                  // input.disabled = false;
+                                  if (temporaryList?.length > 0) {
+                                    serverside("createFormFunction", [String(query)]);
+                                    temporaryList?.forEach((key) => {
+                                      personalizedList.push(key);
+                                    })
+                                  }
+                                  // fetchSuggestions(againContent);
+                                  // redirect(personalizedList, reUrlList);
+                                  input.disabled = false;
                                 })
                               })
                               .catch((err) => {
@@ -1618,7 +1644,13 @@
                                   // });
                                   // suggestionsDiv.appendChild(div);
                                   console.error("getVIVals execution error " + err.stack);
-                                  redirect(personalizedList, reUrlList)
+                                  if (temporaryList?.length > 0) {
+                                    serverside("createFormFunction", [String(query)]);
+                                    temporaryList?.forEach((key) => {
+                                      personalizedList.push(key);
+                                    })
+                                  }
+                                  // redirect(personalizedList, reUrlList);
                                   // input.disabled = false;
                                   // redirect(contentList, reUrlList);
                                 // }  
@@ -1803,14 +1835,8 @@
                   }
                 });
         }
-        if (temporaryList?.length > 0) {
-          serverside("createFormFunction", [String(query)]);
-          temporaryList?.forEach((key) => {
-            personalizedList.push(key);
-          })
-        }
-        againContent = String(query);
-        console.log("event; personalizedList againContent", JSON.stringify(personalizedList));
+        // againContent = String(query);
+        console.log("event; personalizedList", JSON.stringify(personalizedList));
         input.addEventListener('keydown', (event) => {
           // let enterClicked = 0;
           if (event.key === 'Enter') {
@@ -2088,7 +2114,13 @@
             }
             else {
               if ((personalizedList && resultsTmp) && (personalizedList?.length === 0 && resultsTmp?.length === 0)) {
-                redirect(personalizedList, reUrlList);
+                if (temporaryList?.length > 0) {
+                  serverside("createFormFunction", [String(query)]);
+                  temporaryList?.forEach((key) => {
+                    personalizedList.push(key);
+                  })
+                }
+                // redirect(personalizedList, reUrlList);
                 // fetchResults(resultsTmp);
               }
               else {
@@ -2096,6 +2128,14 @@
                   fetchResults(resultsTmp);
                 }
               }
+            }
+          }
+          else {
+            if (event.key === 'Escape') {
+              input.disabled = false;
+              suggestionsDiv.innerHTML = '';
+              input.blur();
+              redirect(personalizedList, reUrlList);
             }
           }
         })
@@ -2140,7 +2180,8 @@
       // }
       // }
       // })
-      return
+      // return
+      install++
     }, 300);
 
     // const fetchResults = debounce((query) => {
@@ -2334,26 +2375,16 @@
   });
 
   function serverside(func, args) {
-    return new Promise((resolve, reject) => {
-      try {
-        google.script.run
-        .withSuccessHandler(result => {
-          try {
-            resolve(result)
-          }
-          catch (error) {
-            console.log("Processing error: " + error.stack);
-          }
-        })
-        .withFailureHandler(error => {
-            reject(error)
-        })
-        .runBoilerplate(func, args)
-      }
-      catch(error) {
-        console.error("Serverside error " + error.stack);
-      }
-    });
+      return new Promise((resolve, reject) => {
+          google.script.run
+          .withSuccessHandler(result => {
+              resolve(result)
+          })
+          .withFailureHandler(error => {
+              reject(error)
+          })
+          .runBoilerplate(func, args)
+      });
   }
   function debounce(func, delay) {
     let timeout;
@@ -2523,7 +2554,7 @@
             //   break
             // }
           }
-          let install = 0;
+          install = 0;
           let purpleClick
           div.textContent = allContentAvailable?.length + " result(s)";
           div.classList.add("receipt", "btn-large", "purple");
@@ -2817,7 +2848,7 @@
                 //   break
                 // }
               }
-              let install = 0;
+              install = 0;
               let goldClick = 0;
               div.textContent = contentAvailable?.length + " results";
               div.classList.add("receipt", "btn-large", "gold");
