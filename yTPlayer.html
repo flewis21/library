@@ -153,6 +153,7 @@
         // playVideo();
       } else if (event.data == YT.PlayerState.ENDED) {
         stopVideo();
+        localStorage.setItem("ytSearch", "");
         loadPlaylist();
         changeBorderColor(event.data);
         setShuffle();

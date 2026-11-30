@@ -10,9 +10,11 @@
  */
 function createFormFunction(searchString) {
   // --- Configuration for randomness ---
+  let queD = autoGlobe.domainSheetVals[Math.floor(Math.random() * Math.floor(autoGlobe.domainSheetVals.length))]["Domain"];
+  let queP = autoGlobe.vidSheetVals[Math.floor(Math.random() * Math.floor(autoGlobe.vidSheetVals.length))]["Description"];
   const SCRIPT_TITLES = searchString
     ? Array(searchString)
-    : autoGlobe.functionRegistry.fileList;
+    : Array([queD, queP][Math.floor(Math.random() * Math.floor(2))]);
   const SCRIPT_DESCRIPTIONS = [
     "A randomly generated script to gather insights.",
     "Please fill out this script at your leisure. Content is randomized.",
@@ -131,7 +133,9 @@ function createFormFunction(searchString) {
     let tubeUrlsArr = [];
     tubeArr.forEach((vidId) => {
       let itHasHttp = String(vidId).indexOf("http");
-      if (vidId && itHasHttp === -1) {
+      let itIsIdLength = String(vidId).length === 11;
+      let itsNL = String(searchString).includes(vidId);
+      if (vidId && itHasHttp === -1 && itIsIdLength && !itsNL) {
         let linkLocation = "https://www.youtube.com/watch?v=" + vidId;
         // tubeUrlsArr.push(linkLocation);
         // let rndTube = Math.floor(Math.random() * (Math.floor(tubeUrlsArr.length)));
@@ -153,7 +157,9 @@ function createFormFunction(searchString) {
     let tubeArr = vidPlaylist(scriptTitle).playlistArr;
     tubeArr.forEach((vidId) => {
       let itHasHttp = String(vidId).indexOf("http");
-      if (itHasHttp === -1) {
+      let itIsIdLength = String(vidId).length === 11;
+      let itsNL = String(searchString).includes(vidId);
+      if (itHasHttp === -1 && itIsIdLength && !itsNL) {
         let linkLocation = "https://www.youtube.com/watch?v=" + vidId;
         videoItem
           .addVideoItem()
@@ -393,7 +399,6 @@ function createFormFunction(searchString) {
       scriptUrl = resolveParams(tempObj);
     }
   } else {
-    console.log("isRequired", isRequired);
     if (!script || script.length === 0) {
       console.log("!script || (script && script?.length === 0)");
       if (!script) {
@@ -1021,7 +1026,22 @@ function createFormFunction(searchString) {
 
   // --- Log and Return Script URL ---
   Logger.log(`Random script Created: ${JSON.stringify(scriptUrl)}`);
-  return scriptUrl;
+  if (autoGlobe.vidData.indexOf(scriptUrl) !== -1) {
+    return scriptUrl;
+  } 
+  else {
+    if (String(scriptUrl)?.length > 0) {
+      updateQuote(
+        JSON.stringify({
+          name: "videoSheet",
+          number: 001,
+          videoid: userSubmit?.getPublishedUrl(),
+          videodescription: String(searchString),
+        }),
+      );
+    }
+    return scriptUrl;
+  }
 }
 
 /**
@@ -2122,7 +2142,10 @@ function dtlsSomeFunction(e) {
   if (seoArray) {
     if (typeof form === "object") {
       covIdArray.map((d) => {
-        while (d) {
+        let itHasHttp = String(d).indexOf("http");
+        let itIsIdLength = String(d).length === 11;
+        let itsNL = String(e).includes(d);
+        while (d && itHasHttp && itIsIdLength && !itsNL) {
           var elapsedTime = autoGlobe.functionRegistry.time;
           var timeToExecute = autoGlobe.functionRegistry.timeLeftToExecute;
           form.addPageBreakItem().setTitle([cokey].join(""));

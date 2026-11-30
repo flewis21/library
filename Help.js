@@ -3119,21 +3119,28 @@ function resolveParams(func, someArgs) {
             ) {
               arrDRnd = appSort(numVarRnd);
               searchResult = randomSubstance(0, arrDRnd.length, arrDRnd).myNewArr;
-              result = fParams.find((rndS) => {
+              let eResult = fParams.find((rndS) => {
                 return rndS.name === searchResult;
               });
-              console.log("resolved e.parameter pre-result", result);
-              try {
-                JSON.parse(result);
-              } catch (check) {
-                console.log("Check/Balance for ", JSON.stringify(result));
+              while (!eResult) {
+                arrDRnd = appSort();
+                searchResult = randomSubstance(0, arrDRnd.length, arrDRnd).myNewArr;
+                eResult = fParams.find((rndS) => {
+                  return rndS.name === arrDRnd[Math.floor(Math.random() * Math.floor(arrDRnd.length))];
+                });
               }
-              if (typeof result === "string" && result !== "undefined") {
+              console.log("resolved e.parameter pre-result", eResult);
+              try {
+                JSON.parse(eResult);
+              } catch (check) {
+                console.log("Check/Balance for ", JSON.stringify(eResult));
+              }
+              if (typeof eResult === "string" && eResult !== "undefined") {
                 args[declaredParamName] = objectOfS(
                   ["parameter"],
                   [
                     [
-                      ["func", result],
+                      ["func", eResult],
                       ["action", "getData"],
                       ["file", "uiAccess"],
                     ],

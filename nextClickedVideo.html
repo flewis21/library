@@ -35,6 +35,7 @@
     let contentList = [];
     let suggestContent = "";
     let localList = [];
+    let resultsTmp = [];
     let suggestions = "";
 
     if (!input || !suggestionsDiv) {
@@ -672,7 +673,7 @@
         // let confirmation = null;
         // let suggestL = suggestContent?.length;
         // let userClicked = false;
-        let resultsTmp = [];
+        resultsTmp = [];
         for (let i = install, l = suggestBounce;i<l;i++) {
           // if (suggestL > 0) {
             // let i = 0;
@@ -698,6 +699,7 @@
                             // window.open(suggestion.youtubeUrl, "_blank");
                             console.log("event; fetchResults againContent", suggestion?.description);
                             resultsTmp?.push(suggestion);
+                            openYTPlayer.click();
                             // allContentAvailable = [];
                             // fetchResults(Array(suggestion));
                             // return;
@@ -706,6 +708,7 @@
                             if ((suggestion.webAddressUrl && suggestion.webAddressUrl !== "undefined")) {
                               console.log("event; redirect againContent", suggestion?.description);
                               personalizedList?.push(suggestion);
+                              openYTPlayer.click();
                               // redirect(Array(suggestion), reUrlList);
                               // return;
                               // window.open(suggestion.webAddressUrl, "_blank");
@@ -727,6 +730,7 @@
                             // window.open(suggestion.youtubeUrl, "_blank");
                             console.log("event; fetchResults againContent", suggestion?.description);
                             resultsTmp?.push(suggestion);
+                            openYTPlayer.click();
                             // allContentAvailable = [];
                             // fetchResults(Array(suggestion));
                             // return;
@@ -735,6 +739,7 @@
                             if ((suggestion.webAddressUrl && suggestion.webAddressUrl !== "undefined")) {
                               console.log("event; redirect againContent", suggestion?.description);
                               personalizedList?.push(suggestion);
+                              openYTPlayer.click();
                               // redirect(Array(suggestion), reUrlList);
                               // return;
                               // window.open(suggestion.webAddressUrl, "_blank");
@@ -1191,15 +1196,15 @@
                               // const homeSideResults = ;
                               serverside("getVIVals", [String(query)])
                               .then(() => {
-                                serverside("vidPlaylist", [String(query)])
+                                serverside("driveManager", [String(query)])
                                 .then((done) => {
                                   try {
                                     // Rename 'vidIds' to 'done' or 'payload' to avoid confusion
                                     // Access the actual array from the done
                                     // console.log("event: vidPlaylist document loaded addresses main resources " + typeof done, JSON.stringify(done));
                                     if (done && typeof done === "object") {
-                                      // alert(JSON.stringify(done.data));
-                                      // alert(Object.keys(done.data).length);
+                                      alert(JSON.stringify(done.data));
+                                      alert(Object.keys(done.data).length);
                                       let doneAlert = false;
                                       if (done?.data && done?.data !== null && typeof done?.data === "object" && (!Array.isArray(done?.data))) {
                                         doneAlert = Object.keys(done?.data)?.length;
@@ -1210,6 +1215,12 @@
                                           doneAlert = done?.data?.length;
                                           console.log("event: vidPlaylist resources data " + typeof done?.data, JSON.stringify(done?.data));
                                         }
+                                        else {
+                                          if (done?.data && done?.data !== null && typeof done?.data === "string") {
+                                            doneAlert = Array(String(done?.data))?.length;
+                                            console.log("event: vidPlaylist resources data " + typeof done?.data, String(done?.data));
+                                          }
+                                        }
                                       }
                                       if (doneAlert && doneAlert > 0) {
                                         temporaryList = [];
@@ -1217,19 +1228,25 @@
                                         for (let key in done?.data) {
                                           let i = 0;
                                           let l = false;
-                                          if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]))) {
-                                            l =  Object.keys(done?.data[key])?.length;
-                                            console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Object.keys(done?.data[key])));
+                                          if (done?.data && done?.data !== null && done?.data !== "undefined" && typeof done?.data === "string") {
+                                            l =  Array(String(done?.data))?.length;
+                                            console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data + " length _" + l, JSON.stringify(Array(String(done?.data))));
                                           }
                                           else {
-                                            if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]))) {
-                                              l =  done?.data[key]?.length;
-                                              console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(done?.data[key]));
+                                            if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]))) {
+                                              l =  Object.keys(done?.data[key])?.length;
+                                              console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Object.keys(done?.data[key])));
                                             }
                                             else {
-                                              if (done?.data[key] && done?.data[key] !== null && done?.data[key] !== "undefined" && typeof done?.data[key] === "string") {
-                                                l =  Array(String(done?.data[key]))?.length;
-                                                console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
+                                              if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]))) {
+                                                l =  done?.data[key]?.length;
+                                                console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(done?.data[key]));
+                                              }
+                                              else {
+                                                if (done?.data[key] && done?.data[key] !== null && done?.data[key] !== "undefined" && typeof done?.data[key] === "string") {
+                                                  l =  Array(String(done?.data[key]))?.length;
+                                                  console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
+                                                }
                                               }
                                             }
                                           }
@@ -1241,25 +1258,35 @@
                                             // alert(l);
                                             let dLoc =  false;
                                             let itsQuery = 0;
-                                            if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]) && Object.keys(done?.data[key])?.length > 0)) {
-                                              // console.log("event: vidPlaylist object key data resources " + typeof done?.data[key], JSON.stringify(done?.data[key]));
-                                              tempObj.description = done?.data[key][i]?.description;
-                                              if ((done?.data[key][i]?.youtubeURL && done?.data[key][i]?.youtubeURL !== "undefined") || (done?.data[key][i]?.webAddressUrl && done?.data[key][i]?.webAddressURL !== "undefined")) {
-                                                if (reUrlList?.indexOf(done?.data[key][i]?.videoId) > -1) {
-                                                  console.warn("key " + key + " contains duplicate videoId already in data",);
-                                                }
-                                                else {
-                                                  if (reUrlList?.indexOf(done?.data[key][i]?.videoId) === -1) {
-                                                    tData = done?.data[key][i]?.videoId;
-                                                    reUrlList.push(tData);
-                                                    if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                            if ((done?.data && done?.data !== null && typeof done?.data === "string" && String(done?.data)?.length > 0)) {
+                                              tempObj.description = String(query);
+                                              if (reUrlList?.indexOf(done?.data) > -1) {
+                                                console.warn("key " + key + " contains duplicate(s) already in data",);
+                                              }
+                                              else {
+                                                if (reUrlList?.indexOf(done?.data) === -1) {
+                                                  tData = done?.data;
+                                                  reUrlList.push(tData);
+                                                  if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                    // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                    dLoc =  "https://www.youtube.com/watch?v=";
+                                                    itsQuery = String(query).indexOf(tData);
+                                                    try {
+                                                      if (itsQuery === -1) {
+                                                        tempObj.youtubeUrl = dLoc + tData;
+                                                      }
+                                                      // redirect(Array(tempObj), reUrlList);
+                                                      // return
+                                                    }
+                                                    catch (err) {
+                                                      console.warn(err);
+                                                    }
+                                                  }
+                                                  else {
+                                                    if (String(tData) && String(tData).indexOf("http") > -1) {
                                                       // console.log(tData + " index of http = " + String(tData).indexOf("http"));
-                                                      dLoc =  "https://www.youtube.com/watch?v=";
-                                                      itsQuery = String(query).indexOf(tData);
                                                       try {
-                                                        if (itsQuery === -1) {
-                                                          tempObj.youtubeUrl = dLoc + tData;
-                                                        }
+                                                        tempObj.webAddressUrl = new URL(tData).href;
                                                         // redirect(Array(tempObj), reUrlList);
                                                         // return
                                                       }
@@ -1267,34 +1294,21 @@
                                                         console.warn(err);
                                                       }
                                                     }
-                                                    else {
-                                                      if (String(tData) && String(tData).indexOf("http") > -1) {
-                                                        // console.log(tData + " index of http = " + String(tData).indexOf("http"));
-                                                        try {
-                                                          tempObj.webAddressUrl = new URL(tData).href;
-                                                          // redirect(Array(tempObj), reUrlList);
-                                                          // return
-                                                        }
-                                                        catch (err) {
-                                                          console.warn(err);
-                                                        }
-                                                      }
-                                                    }
                                                   }
                                                 }
                                               }
                                             }
                                             else {
-                                              if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]) && done?.data[key]?.length > 0)) {
-                                                // console.log("event: vidPlaylist object document loaded addresses complimentary resources " + typeof done?.data[key], key);
-                                                tempObj.description = String(query);
-                                                if (String(done?.data[key][i])?.length > 0) {
-                                                  if (reUrlList?.indexOf(done?.data[key][i]) > -1) {
-                                                    console.warn("key " + key + " contains duplicates already in data",);
+                                              if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]) && Object.keys(done?.data[key])?.length > 0)) {
+                                                // console.log("event: vidPlaylist object key data resources " + typeof done?.data[key], JSON.stringify(done?.data[key]));
+                                                tempObj.description = done?.data[key][i]?.description;
+                                                if ((done?.data[key][i]?.youtubeURL && done?.data[key][i]?.youtubeURL !== "undefined") || (done?.data[key][i]?.webAddressUrl && done?.data[key][i]?.webAddressURL !== "undefined")) {
+                                                  if (reUrlList?.indexOf(done?.data[key][i]?.videoId) > -1) {
+                                                    console.warn("key " + key + " contains duplicate videoId already in data",);
                                                   }
                                                   else {
-                                                    if (reUrlList?.indexOf(done?.data[key][i]) === -1) {
-                                                      tData = done?.data[key][i];
+                                                    if (reUrlList?.indexOf(done?.data[key][i]?.videoId) === -1) {
+                                                      tData = done?.data[key][i]?.videoId;
                                                       reUrlList.push(tData);
                                                       if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
                                                         // console.log(tData + " index of http = " + String(tData).indexOf("http"));
@@ -1329,43 +1343,88 @@
                                                 }
                                               }
                                               else {
-                                                if ((done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "string" && String(done?.data[key])?.length > 0)) {
-                                                  // console.log("event: vidPlaylist string document loaded addresses complimentary resources " + typeof done?.data[key], String(done?.data[key]));
+                                                if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]) && done?.data[key]?.length > 0)) {
+                                                  // console.log("event: vidPlaylist object document loaded addresses complimentary resources " + typeof done?.data[key], key);
                                                   tempObj.description = String(query);
-                                                  // if (done?.data[key][i]?.youtubeURL || done?.data[key][i]?.webAddressUrl) {}
-                                                  // if (String(done?.data[key][i])?.length > 0) {}
-                                                  if (reUrlList?.indexOf(done?.data[key]) > -1) {
-                                                    console.warn("key " + key + " contains duplicates already in data",);
-                                                  }
-                                                  else {
-                                                    if (reUrlList?.indexOf(done?.data[key]) === -1) {
-                                                      tData = done?.data[key];
-                                                      reUrlList.push(tData);
-                                                      if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
-                                                        // console.log(tData + " index of http = " + String(tData).indexOf("http"));
-                                                        dLoc =  "https://www.youtube.com/watch?v=";
-                                                        itsQuery = String(query).indexOf(tData);
-                                                        try {
-                                                          if (itsQuery === -1) {
-                                                            tempObj.youtubeUrl = dLoc + tData;
-                                                          }
-                                                          // redirect(Array(tempObj), reUrlList);
-                                                          // return
-                                                        }
-                                                        catch (err) {
-                                                          console.warn(err);
-                                                        }
-                                                      }
-                                                      else {
-                                                        if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                  if (String(done?.data[key][i])?.length > 0) {
+                                                    if (reUrlList?.indexOf(done?.data[key][i]) > -1) {
+                                                      console.warn("key " + key + " contains duplicates already in data",);
+                                                    }
+                                                    else {
+                                                      if (reUrlList?.indexOf(done?.data[key][i]) === -1) {
+                                                        tData = done?.data[key][i];
+                                                        reUrlList.push(tData);
+                                                        if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
                                                           // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                          dLoc =  "https://www.youtube.com/watch?v=";
+                                                          itsQuery = String(query).indexOf(tData);
                                                           try {
-                                                            tempObj.webAddressUrl = new URL(tData).href;
+                                                            if (itsQuery === -1) {
+                                                              tempObj.youtubeUrl = dLoc + tData;
+                                                            }
                                                             // redirect(Array(tempObj), reUrlList);
                                                             // return
                                                           }
                                                           catch (err) {
                                                             console.warn(err);
+                                                          }
+                                                        }
+                                                        else {
+                                                          if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                            // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                            try {
+                                                              tempObj.webAddressUrl = new URL(tData).href;
+                                                              // redirect(Array(tempObj), reUrlList);
+                                                              // return
+                                                            }
+                                                            catch (err) {
+                                                              console.warn(err);
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                                else {
+                                                  if ((done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "string" && String(done?.data[key])?.length > 0)) {
+                                                    // console.log("event: vidPlaylist string document loaded addresses complimentary resources " + typeof done?.data[key], String(done?.data[key]));
+                                                    tempObj.description = String(query);
+                                                    // if (done?.data[key][i]?.youtubeURL || done?.data[key][i]?.webAddressUrl) {}
+                                                    // if (String(done?.data[key][i])?.length > 0) {}
+                                                    if (reUrlList?.indexOf(done?.data[key]) > -1) {
+                                                      console.warn("key " + key + " contains duplicates already in data",);
+                                                    }
+                                                    else {
+                                                      if (reUrlList?.indexOf(done?.data[key]) === -1) {
+                                                        tData = done?.data[key];
+                                                        reUrlList.push(tData);
+                                                        if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                          // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                          dLoc =  "https://www.youtube.com/watch?v=";
+                                                          itsQuery = String(query).indexOf(tData);
+                                                          try {
+                                                            if (itsQuery === -1) {
+                                                              tempObj.youtubeUrl = dLoc + tData;
+                                                            }
+                                                            // redirect(Array(tempObj), reUrlList);
+                                                            // return
+                                                          }
+                                                          catch (err) {
+                                                            console.warn(err);
+                                                          }
+                                                        }
+                                                        else {
+                                                          if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                            // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                            try {
+                                                              tempObj.webAddressUrl = new URL(tData).href;
+                                                              // redirect(Array(tempObj), reUrlList);
+                                                              // return
+                                                            }
+                                                            catch (err) {
+                                                              console.warn(err);
+                                                            }
                                                           }
                                                         }
                                                       }
@@ -1426,18 +1485,67 @@
                                         // redirect(temporaryList, reUrlList);
                                         if (temporaryList?.length > 0) {
                                           serverside("createFormFunction", [String(query)]);
+                                          console.log("event: createFormFunction ran with - ", String(query));
                                           temporaryList?.forEach((key) => {
-                                            personalizedList.push(key);
+                                            console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
+                                            let tempLink = false;
+                                            for (let tip in key) {
+                                              console.log("event: let tip in key ran with - ", tip);
+                                              if (tip === "youtubeURL") {
+                                                tempLink = key[tip];
+                                                console.log("event: key?.youtubeURL ran with - ", tempLink);
+                                                // if (reUrlList?.indexOf(tempLink) > -1) {
+                                                //   console.warn("key " + JSON.stringify(key) + " contains duplicates already in data",);
+                                                  resultsTmp.push(key);
+                                                  openYTPlayer.click();
+                                                // }
+                                                // else {
+                                                //   reUrlList.push(tempLink);
+                                                //   resultsTmp.push(key);
+                                                //   openYTPlayer.click();
+                                                // }
+                                              }
+                                              else {
+                                                if (tip === "webAddressURL") {
+                                                  tempLink = key[tip];
+                                                  console.log("event: key?.webAddressURL ran with - ", tempLink);
+                                                  // if (reUrlList?.indexOf(tempLink) > -1) {
+                                                  //   console.warn("key " + JSON.stringify(key) + " contains duplicates already in data",);
+                                                    personalizedList.push(key);
+                                                    openYTPlayer.click();
+                                                  // }
+                                                  // else {
+                                                  //   reUrlList.push(tempLink);
+                                                  //   personalizedList.push(key);
+                                                  //   openYTPlayer.click();
+                                                  // }
+                                                }
+                                                else {
+                                                  personalizedList.push(key);
+                                                  openYTPlayer.click();
+                                                }
+                                              }
+                                            }
                                           })
+                                          if (resultsTmp?.length > 0) {
+                                            fetchResults(resultsTmp);
+                                            // redirect(resultsTmp, reUrlList);
+                                          }
+                                          else {
+                                            if (personalizedList?.length > 0) {
+                                              fetchResults(personalizedList);
+                                              // redirect(personalizedList, reUrlList);
+                                            }
+                                            else {
+                                              return
+                                            }
+                                          }
                                         }
                                       }
                                       else {
                                         if (!doneAlert) {
                                           throw new Error(
-                                            "Error on server side: " +
-                                              error.toString() +
-                                              "\n" +
-                                              error.stack,
+                                            "Error on server side: ",
                                             )
                                           input.disabled = false
                                         }
@@ -1469,7 +1577,7 @@
                                     // }
                                   }
                                   catch (error) {
-                                    // console.log("Error in script call: " + error.stack);
+                                    console.log("Error in script call: " + error.stack);
                                     // redirect(contentList, reUrlList);
                                     // Fallback to empty array if the structure is not as expected
                                     // temporaryList = [];
@@ -1481,7 +1589,7 @@
                                         window.scrollTo(0,0);
                                         // input.value = query;
                                         div.textContent = query;
-                                        div.classList.add("receipt", "btn-large", "red");
+                                        div.classList.add("receipt", "btn-large", "orange");
                                         div.addEventListener('click', () => {
                                           // localStorage.setItem("gsSearch", query);
                                           // localStorage.setItem("rsSearch", "");
@@ -1489,7 +1597,7 @@
                                           homePage
                                           .then((load) => {
                                             let linkFollow = document.createElement("a");
-                                            linkFollow.href = load.data + "?func=classFiles&args=" + query;
+                                            linkFollow.href = load.data + "?func=createFormFunction&args=" + query;
                                             console.log("the match: " + linkFollow.href);
                                             linkFollow.id = "linkFOLLOW";
                                             linkFollow.target = "_self";
@@ -1588,12 +1696,63 @@
                                 })
                                 .catch((err) => {
                                   console.error("vidPlaylist execution error " + err?.stack);
-                                  if (temporaryList?.length > 0) {
+                                  // if (temporaryList?.length > 0) {
                                     serverside("createFormFunction", [String(query)]);
-                                    temporaryList?.forEach((key) => {
-                                      personalizedList.push(key);
+                                    contentList?.forEach((key) => {
+                                      // console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
+                                      let tempLink = false;
+                                      for (let tip in key) {
+                                        // console.log("event: let tip in key ran with - ", tip);
+                                        if (tip === "youtubeURL") {
+                                          tempLink = key[tip];
+                                          console.log("event: key?.youtubeURL ran with - ", tempLink);
+                                          // if (reUrlList?.indexOf(tempLink) > -1) {
+                                          //   console.warn("key " + JSON.stringify(key) + " contains duplicates already in data",);
+                                            resultsTmp.push(key);
+                                            openYTPlayer.click();
+                                          // }
+                                          // else {
+                                          //   reUrlList.push(tempLink);
+                                          //   resultsTmp.push(key);
+                                          //   openYTPlayer.click();
+                                          // }
+                                        }
+                                        else {
+                                          if (tip === "webAddressURL") {
+                                            tempLink = key[tip];
+                                            console.log("event: key?.webAddressURL ran with - ", tempLink);
+                                            // if (reUrlList?.indexOf(tempLink) > -1) {
+                                            //   console.warn("key " + JSON.stringify(key) + " contains duplicates already in data",);
+                                              personalizedList.push(key);
+                                              openYTPlayer.click();
+                                            // }
+                                            // else {
+                                            //   reUrlList.push(tempLink);
+                                            //   personalizedList.push(key);
+                                            //   openYTPlayer.click();
+                                            // }
+                                          }
+                                          else {
+                                            console.log("event: contentList?.forEach((key) ran with - ", tip);
+                                            // openYTPlayer.click();
+                                          }
+                                        }
+                                      }
                                     })
-                                  }
+                                    if (resultsTmp?.length > 0) {
+                                      fetchResults(resultsTmp);
+                                      // redirect(resultsTmp, reUrlList);
+                                    }
+                                    else {
+                                      if (personalizedList?.length > 0) {
+                                        fetchResults(personalizedList);
+                                        // redirect(personalizedList, reUrlList);
+                                      }
+                                      else {
+                                        return
+                                      }
+                                    }
+                                  // }
                                   // fetchSuggestions(againContent);
                                   // redirect(personalizedList, reUrlList);
                                   input.disabled = false;
@@ -1644,12 +1803,63 @@
                                   // });
                                   // suggestionsDiv.appendChild(div);
                                   console.error("getVIVals execution error " + err.stack);
-                                  if (temporaryList?.length > 0) {
+                                  // if (temporaryList?.length > 0) {
                                     serverside("createFormFunction", [String(query)]);
-                                    temporaryList?.forEach((key) => {
-                                      personalizedList.push(key);
+                                    contentList?.forEach((key) => {
+                                      // console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
+                                      let tempLink = false;
+                                      for (let tip in key) {
+                                        // console.log("event: let tip in key ran with - ", tip);
+                                        if (tip === "youtubeURL") {
+                                          tempLink = key[tip];
+                                          console.log("event: key?.youtubeURL ran with - ", tempLink);
+                                          // if (reUrlList?.indexOf(tempLink) > -1) {
+                                          //   console.warn("key " + JSON.stringify(key) + " contains duplicates already in data",);
+                                            resultsTmp.push(key);
+                                            openYTPlayer.click();
+                                          // }
+                                          // else {
+                                          //   reUrlList.push(tempLink);
+                                          //   resultsTmp.push(key);
+                                          //   openYTPlayer.click();
+                                          // }
+                                        }
+                                        else {
+                                          if (tip === "webAddressURL") {
+                                            tempLink = key[tip];
+                                            console.log("event: key?.webAddressURL ran with - ", tempLink);
+                                            // if (reUrlList?.indexOf(tempLink) > -1) {
+                                            //   console.warn("key " + JSON.stringify(key) + " contains duplicates already in data",);
+                                              personalizedList.push(key);
+                                              openYTPlayer.click();
+                                            // }
+                                            // else {
+                                            //   reUrlList.push(tempLink);
+                                            //   personalizedList.push(key);
+                                            //   openYTPlayer.click();
+                                            // }
+                                          }
+                                          else {
+                                            console.log("event: contentList?.forEach((key) ran with - ", tip);
+                                            // openYTPlayer.click();
+                                          }
+                                        }
+                                      }
                                     })
-                                  }
+                                    if (resultsTmp?.length > 0) {
+                                      fetchResults(resultsTmp);
+                                      // redirect(resultsTmp, reUrlList);
+                                    }
+                                    else {
+                                      if (personalizedList?.length > 0) {
+                                        fetchResults(personalizedList);
+                                        // redirect(personalizedList, reUrlList);
+                                      }
+                                      else {
+                                        return
+                                      }
+                                    }
+                                  // }
                                   // redirect(personalizedList, reUrlList);
                                   // input.disabled = false;
                                   // redirect(contentList, reUrlList);
@@ -1828,317 +2038,13 @@
                                 // });
                               // }
                               // return;
-                      openYTPlayer.click();
+                      // openYTPlayer.click();
                     }
                     // input.disabled = false;
                     return
                   }
                 });
         }
-        // againContent = String(query);
-        console.log("event; personalizedList", JSON.stringify(personalizedList));
-        input.addEventListener('keydown', (event) => {
-          // let enterClicked = 0;
-          if (event.key === 'Enter') {
-            suggestionsDiv.innerHTML = '';
-            // againContent = String(query);
-            // fetchSuggestions(query)
-            // return
-            if ((personalizedList && resultsTmp) && (personalizedList?.length > 0 && resultsTmp?.length === 0)) {
-              // fetchSuggestions(gsTemp || ssTemp || rsTemp);
-              // remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp) || "partialMatches"] = personalizedList;
-              // console.log("document _blank loaded addresses remoteSuggestionsCache[" + (gsTemp || ssTemp || rsTemp) || "partialMatches" + "] resources: ", JSON.stringify(remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp) || "partialMatches"]));
-              // remoteIntent = remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp) || "partialMatches"][Math.floor(Math.random() * remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp) || "partialMatches"].length)].description;
-              // localStorage.setItem("rsSearch", remoteIntent);
-              // localStorage.setItem("ssSearch", "");
-              // localStorage.setItem("gsSearch", "");
-              // redirect(remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp)], reUrlList);
-              // input.disabled = false;
-              // return
-              // againContent = (localStorage.getItem("rsSearch") || localStorage?.getItem("ssSearch" || localStorage?.getItem("gsSearch")));
-              fetchResults(personalizedList)
-              // redirect(personalizedList, reUrlList);
-              // allContentAvailable = [];
-              // fetchResults(personalizedList);
-              // redirect(personalizedList, reUrlList);
-              // redirect(remoteSuggestionsCache[againContent], reUrlList);
-              // const fetchRemote = debounce((query) => {
-              //   digestList = remoteSuggestionsCache[againContent];
-              //   console.log("event getVI _blank loaded addresses cache", JSON.stringify(digestList));
-              //   resultsDigest = digestList?.filter((item) => {
-              //       return String(item?.description)?.toLowerCase()?.includes(String(query)?.toLowerCase());
-              //     }
-              //   );
-              //   console.log("event getVI _blank loaded addresses digest", resultsDigest);
-              //   matchesToReturn = resultsDigest?.map((val) => {   //, index) => {
-              //     // console.log(againCap + ": result description: " + val.description);
-              //     // console.log("result index: " + index);
-              //     let tubeUrl = val.youtubeUrl;
-              //     let webUrl = val.webAddressUrl;
-              //     if (webUrl && webUrl !== null) {
-              //       console.log("document _blank loaded addresses local storage web results: " + query);
-              //       // window.open(new URL(webUrl), "_self");
-              //       // let linkFollow = document.createElement("a");
-              //       // linkFollow.href = new URL(webUrl);
-              //       // // console.log("the match: " + linkFollow.href);
-              //       // linkFollow.id = "linkFOLLOW";
-              //       // linkFollow.target = "_self";
-              //       // linkFollow.rel = "noopener noreferrer";
-              //       // document.body.appendChild(linkFollow);
-              //       // document.getElementById("linkFOLLOW").click();
-              //       // document.getElementById("linkFOLLOW").remove();
-              //       window.scrollTo(0,0);
-              //       // input.value = againContent;
-              //       div.textContent = val.description;
-              //       // div.classList.add("receipt", "btn-large");
-              //       div.addEventListener('click', () => {
-              //         input.value = againContent;
-              //         homePage
-              //         .then(() => {
-              //           localStorage.setItem("ssSearch", val.description);
-              //           againContent = (localStorage?.getItem("ssSearch" || localStorage.getItem("rsSearch") || localStorage?.getItem("gsSearch")));
-              //           // console.log("Data; Url for reLoad ", load.data);
-              //           let linkFollow = document.createElement("a");
-              //           linkFollow.href = webUrl; // load.data + "?q=" + webUrl;
-              //           // console.log("the match: " + linkFollow.href);
-              //           linkFollow.id = "linkFOLLOW";
-              //           linkFollow.target = "_blank";
-              //           linkFollow.rel = "noopener noreferrer";
-              //           document.body.appendChild(linkFollow);
-              //           document.getElementById("linkFOLLOW").click();
-              //           document.getElementById("linkFOLLOW").remove();
-              //           // window.location.href = load.data
-              //           // input.value = event.target.value;
-              //           // input.disabled = false;
-              //           // input.focus();
-              //         })
-              //         .catch((fail) => {
-              //           console.log("Failed to load ", fail);
-              //           input.disabled = false;
-              //           input.focus();
-              //         });
-              //       });
-              //       suggestionsDiv.appendChild(div);
-              //     }
-              //     else {
-              //       // if (tubeUrl && tubeUrl !== null) {
-              //       //   console.log("local storage all results: " + againCap);
-              //       //   // personalizedList.push(val);
-              //       //   // window.open(tubeUrl, "_self")
-              //       if (tubeUrl && tubeUrl !== null) {
-              //         console.log("document _blank loaded addresses local storage web results: " + query);
-              //         // window.open(new URL(webUrl), "_self");
-              //         // let linkFollow = document.createElement("a");
-              //         // linkFollow.href = new URL(webUrl);
-              //         // // console.log("the match: " + linkFollow.href);
-              //         // linkFollow.id = "linkFOLLOW";
-              //         // linkFollow.target = "_self";
-              //         // linkFollow.rel = "noopener noreferrer";
-              //         // document.body.appendChild(linkFollow);
-              //         // document.getElementById("linkFOLLOW").click();
-              //         // document.getElementById("linkFOLLOW").remove();
-              //         window.scrollTo(0,0);
-              //         // input.value = againContent;
-              //         div.textContent = val.description;
-              //         // div.classList.add("receipt", "btn-large");
-              //         div.addEventListener('click', () => {
-              //           input.value = againContent;
-              //           homePage
-              //           .then(() => {
-              //             localStorage.setItem("ssSearch", val.description);
-              //             againContent = (localStorage?.getItem("ssSearch" || localStorage.getItem("rsSearch") || localStorage?.getItem("gsSearch")));
-              //             // console.log("Data; Url for reLoad ", load.data);
-              //             let linkFollow = document.createElement("a");
-              //             linkFollow.href = tubeUrl; // load.data + "?q=" + webUrl;
-              //             // console.log("the match: " + linkFollow.href);
-              //             linkFollow.id = "linkFOLLOW";
-              //             linkFollow.target = "_blank";
-              //             linkFollow.rel = "noopener noreferrer";
-              //             document.body.appendChild(linkFollow);
-              //             document.getElementById("linkFOLLOW").click();
-              //             document.getElementById("linkFOLLOW").remove();
-              //             // window.location.href = load.data
-              //             // input.value = event.target.value;
-              //             // input.disabled = false;
-              //             // input.focus();
-              //           })
-              //           .catch((fail) => {
-              //             console.log("Failed to load ", fail);
-              //             input.disabled = false;
-              //             input.focus();
-              //           });
-              //         });
-              //         suggestionsDiv.appendChild(div);
-              //       }
-              //       return tubeUrl
-              //     }
-              //     // }
-              //   }).filter((mapResult) => {
-              //     return mapResult != null
-              //   });
-              //   // // if (matchesToReturn.length > 0) {
-              //   // //   remoteSuggestionsCache[againCap] = personalizedList;
-              //   // // }
-              //   // // else {
-              //   // //   remoteSuggestionsCache[againCap] = [];
-              //   // // }
-              //   // // console.log("matches to return: " + JSON.stringify(matchesToReturn));
-              //   // console.log("event allMatchesAvailable resources", allMatchesAvailable.length);
-              //   // // console.log(allMatchesAvailable.length < matchesToReturn.length);
-              //   // if (allMatchesAvailable.length < matchesToReturn.length) {
-              //   //   console.log("event Matches to return length greater than available resources: ", matchesToReturn.length);
-              //   //   while (allMatchesAvailable.length < matchesToReturn.length) {
-              //   //     allMatchesAvailable = matchesToReturn.sort((a,b) => {
-              //   //       let i = Math.random()
-              //   //       let tSorted = a;
-              //   //       // console.log(againCap + ": tSorted = " + tSorted);
-              //   //       let zSorted = b;
-              //   //       // console.log(againCap + ": zSorted = " + zSorted);
-              //   //       if (i < .3) {
-              //   //         let matchA = zSorted.toLowerCase().localeCompare(tSorted.toLowerCase());
-              //   //         if (matchA > -1) {
-              //   //           // console.log(againCap + ": matchA = " + matchA);
-              //   //           // window.open(zSorted, "_blank");
-              //   //           return zSorted;
-              //   //         }
-              //   //       }
-              //   //       else {
-              //   //         if (i > .3 && i < .5 ) {
-              //   //           let matchB = tSorted.toLowerCase().localeCompare(zSorted.toLowerCase());
-              //   //           if (matchB === -1) {
-              //   //             // console.log(againCap + ": matchB = " + matchB);
-              //   //             // window.open(tSorted, "_blank");
-              //   //             return tSorted;
-              //   //           }
-              //   //         }
-              //   //         else {
-              //   //           if (i > .5 && i < .8) {
-              //   //             // console.log(againCap + ": matchC = " + zSorted);
-              //   //             // window.open(zSorted, "_blank");
-              //   //             return zSorted;
-              //   //           }
-              //   //           else {
-              //   //             if (i > .8) {
-              //   //               // console.log(againCap + ": matchD = " + tSorted);
-              //   //               // window.open(tSorted, "_blank");
-              //   //               return tSorted;
-              //   //             }
-              //   //           }
-              //   //         }
-              //   //       }
-              //   //     });
-              //   //     if (matchesToReturn === null || matchesToReturn.length === 0) {
-              //   //       break
-              //   //     }
-              //   //   }
-              //   // }
-              //   // input.value = String(againCap).slice(Math.floor(Math.random() * String(againCap).length)).slice(0,2);
-              //   // // fetchSuggestions(input.value);
-              //   // if (matchesToReturn.length > 0) {
-              //   //   $('a').click(function(event){
-              //   //     if ($(this).attr('href') === "javascript:void(0)") {
-              //   //       let confirmation = window.confirm(
-              //   //         "Opening a NEW youtube page with a DIFFERENT video. Click OK to continue to the destination. Or Click CANCEL to remain on this page",
-              //   //       );
-              //   //       if (confirmation) {
-              //   //         event.preventDefault();
-              //   //         var linkFollow = document.createElement("a");
-              //   //         linkFollow.href = allMatchesAvailable[Math.floor(Math.random() * allMatchesAvailable.length)];
-              //   //         // if (matchesToReturn.length > 0) {
-              //   //         //   // console.log("all available matches to return sorted: " + JSON.stringify(allMatchesAvailable));
-              //   //         // }
-              //   //         // else {
-              //   //         //   if (matchesToReturn.length === 0) {
-              //   //         //     linkFollow.href = localSuggestionsCache["allMatches"][Math.floor(Math.random() * response.data.length)].youtubeUrl;
-              //   //         //   }
-              //   //         // }
-              //   //         console.log("the match: " + linkFollow.href);
-              //   //         linkFollow.id = "linkFOLLOW";
-              //   //         linkFollow.target = "_top";
-              //   //         linkFollow.rel = "noopener noreferrer";
-              //   //         document.body.appendChild(linkFollow);
-              //   //         document.getElementById("linkFOLLOW").click();
-              //   //         document.getElementById("linkFOLLOW").remove();
-              //   //         // If the user preses the "Enter" key on the keyboard. 
-              //   //         // if (event.key === 'Enter')  {
-              //   //         // serverside("getVI", [])
-              //   //         // .then((response) => {
-              //   //           // Rename 'vidIds' to 'response' or 'payload' to avoid confusion
-              //   //           // Access the actual array from the response
-              //   //           // if (response && typeof response === "object") {
-              //   //           //   fullList = [];
-              //   //           //   for (var key in response) {
-              //   //               // alert(JSON.stringify(response[key]));
-              //   //               // let i = 0;
-              //   //               // let l = response[key].length;
-              //   //               // alert(l);
-              //   //           //     for (i,l;i<l;i++) {
-              //   //           //       let tempObj = {};
-              //   //           //       tempObj.description = response[key][i].description;
-              //   //           //       if (String(response[key][i].videoId).indexOf("http") === -1) {
-              //   //           //         let tData = response[key][i].videoId;
-              //   //           //         let dLoc =  null;
-              //   //           //         dLoc =  "https://www.youtube.com/watch?v=";
-              //   //           //         tempObj.youtubeUrl = dLoc + tData;
-              //   //           //       }
-              //   //           //       else {
-              //   //           //         tempObj.youtubeUrl = response[key][i].videoId;
-              //   //           //       }
-              //   //           //       fullList.push(tempObj);
-              //   //           //     }
-              //   //           //   }
-              //   //           // } 
-              //   //           // else {
-              //   //           //   console.warn("Expected an array in response from getVI, received:", response);
-              //   //             // Fallback to empty array if the structure is not as expected
-              //   //         //     fullList = [];
-              //   //         //   }
-              //   //         // })
-              //   //         // .catch(error => {
-              //   //         //   console.error("Error fetching address suggestions for artiicleIndex :", error);
-              //   //         //   suggestionsDiv.innerHTML = '<div>Error fetching suggestions.</div>';
-              //   //         // });
-              //   //       }
-              //   //     }
-              //   //   });
-              //   // }
-              //   // else {
-              //   //   if (matchesToReturn.length === 0) {
-              //   //     return
-              //   //   }
-              //   // }
-              // }, 300);
-              // if (againContent) {
-              //   fetchRemote(againContent);
-              // }
-            }
-            else {
-              if ((personalizedList && resultsTmp) && (personalizedList?.length === 0 && resultsTmp?.length === 0)) {
-                if (temporaryList?.length > 0) {
-                  serverside("createFormFunction", [String(query)]);
-                  temporaryList?.forEach((key) => {
-                    personalizedList.push(key);
-                  })
-                }
-                // redirect(personalizedList, reUrlList);
-                // fetchResults(resultsTmp);
-              }
-              else {
-                if ((personalizedList && resultsTmp) && (personalizedList?.length === 0 && resultsTmp?.length > 0)) {
-                  fetchResults(resultsTmp);
-                }
-              }
-            }
-          }
-          else {
-            if (event.key === 'Escape') {
-              input.disabled = false;
-              suggestionsDiv.innerHTML = '';
-              input.blur();
-              redirect(personalizedList, reUrlList);
-            }
-          }
-        })
               // openYTPlayer.click();
               // fetchResults(resultsTmp);
               // if (userClicked) {
@@ -2184,6 +2090,451 @@
       install++
     }, 300);
 
+    // againContent = String(input?.value);
+    input.addEventListener('keydown', (event) => {
+      suggestionsDiv.innerHTML = '';
+      againContent = String(input?.value);
+      // let enterClicked = 0;
+      if (event.key === 'Enter') {
+        // againContent = String(input?.value);
+        // fetchSuggestions(input?.value)
+        // return
+        if ((personalizedList && resultsTmp) && (personalizedList?.length > 0 && resultsTmp?.length === 0)) {
+          console.log("event; personalizedList", JSON.stringify(personalizedList));
+          // fetchSuggestions(gsTemp || ssTemp || rsTemp);
+          // remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp) || "partialMatches"] = personalizedList;
+          // console.log("document _blank loaded addresses remoteSuggestionsCache[" + (gsTemp || ssTemp || rsTemp) || "partialMatches" + "] resources: ", JSON.stringify(remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp) || "partialMatches"]));
+          // remoteIntent = remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp) || "partialMatches"][Math.floor(Math.random() * remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp) || "partialMatches"].length)].description;
+          // localStorage.setItem("rsSearch", remoteIntent);
+          // localStorage.setItem("ssSearch", "");
+          // localStorage.setItem("gsSearch", "");
+          // redirect(remoteSuggestionsCache[(gsTemp || ssTemp || rsTemp)], reUrlList);
+          // input.disabled = false;
+          // return
+          // againContent = (localStorage.getItem("rsSearch") || localStorage?.getItem("ssSearch" || localStorage?.getItem("gsSearch")));
+          fetchResults(personalizedList);
+          // redirect(personalizedList, reUrlList);
+          // allContentAvailable = [];
+          // fetchResults(personalizedList);
+          // redirect(personalizedList, reUrlList);
+          // redirect(remoteSuggestionsCache[againContent], reUrlList);
+          // const fetchRemote = debounce((input?.value) => {
+          //   digestList = remoteSuggestionsCache[againContent];
+          //   console.log("event getVI _blank loaded addresses cache", JSON.stringify(digestList));
+          //   resultsDigest = digestList?.filter((item) => {
+          //       return String(item?.description)?.toLowerCase()?.includes(String(input?.value)?.toLowerCase());
+          //     }
+          //   );
+          //   console.log("event getVI _blank loaded addresses digest", resultsDigest);
+          //   matchesToReturn = resultsDigest?.map((val) => {   //, index) => {
+          //     // console.log(againCap + ": result description: " + val.description);
+          //     // console.log("result index: " + index);
+          //     let tubeUrl = val.youtubeUrl;
+          //     let webUrl = val.webAddressUrl;
+          //     if (webUrl && webUrl !== null) {
+          //       console.log("document _blank loaded addresses local storage web results: " + input?.value);
+          //       // window.open(new URL(webUrl), "_self");
+          //       // let linkFollow = document.createElement("a");
+          //       // linkFollow.href = new URL(webUrl);
+          //       // // console.log("the match: " + linkFollow.href);
+          //       // linkFollow.id = "linkFOLLOW";
+          //       // linkFollow.target = "_self";
+          //       // linkFollow.rel = "noopener noreferrer";
+          //       // document.body.appendChild(linkFollow);
+          //       // document.getElementById("linkFOLLOW").click();
+          //       // document.getElementById("linkFOLLOW").remove();
+          //       window.scrollTo(0,0);
+          //       // input.value = againContent;
+          //       div.textContent = val.description;
+          //       // div.classList.add("receipt", "btn-large");
+          //       div.addEventListener('click', () => {
+          //         input.value = againContent;
+          //         homePage
+          //         .then(() => {
+          //           localStorage.setItem("ssSearch", val.description);
+          //           againContent = (localStorage?.getItem("ssSearch" || localStorage.getItem("rsSearch") || localStorage?.getItem("gsSearch")));
+          //           // console.log("Data; Url for reLoad ", load.data);
+          //           let linkFollow = document.createElement("a");
+          //           linkFollow.href = webUrl; // load.data + "?q=" + webUrl;
+          //           // console.log("the match: " + linkFollow.href);
+          //           linkFollow.id = "linkFOLLOW";
+          //           linkFollow.target = "_blank";
+          //           linkFollow.rel = "noopener noreferrer";
+          //           document.body.appendChild(linkFollow);
+          //           document.getElementById("linkFOLLOW").click();
+          //           document.getElementById("linkFOLLOW").remove();
+          //           // window.location.href = load.data
+          //           // input.value = event.target.value;
+          //           // input.disabled = false;
+          //           // input.focus();
+          //         })
+          //         .catch((fail) => {
+          //           console.log("Failed to load ", fail);
+          //           input.disabled = false;
+          //           input.focus();
+          //         });
+          //       });
+          //       suggestionsDiv.appendChild(div);
+          //     }
+          //     else {
+          //       // if (tubeUrl && tubeUrl !== null) {
+          //       //   console.log("local storage all results: " + againCap);
+          //       //   // personalizedList.push(val);
+          //       //   // window.open(tubeUrl, "_self")
+          //       if (tubeUrl && tubeUrl !== null) {
+          //         console.log("document _blank loaded addresses local storage web results: " + input?.value);
+          //         // window.open(new URL(webUrl), "_self");
+          //         // let linkFollow = document.createElement("a");
+          //         // linkFollow.href = new URL(webUrl);
+          //         // // console.log("the match: " + linkFollow.href);
+          //         // linkFollow.id = "linkFOLLOW";
+          //         // linkFollow.target = "_self";
+          //         // linkFollow.rel = "noopener noreferrer";
+          //         // document.body.appendChild(linkFollow);
+          //         // document.getElementById("linkFOLLOW").click();
+          //         // document.getElementById("linkFOLLOW").remove();
+          //         window.scrollTo(0,0);
+          //         // input.value = againContent;
+          //         div.textContent = val.description;
+          //         // div.classList.add("receipt", "btn-large");
+          //         div.addEventListener('click', () => {
+          //           input.value = againContent;
+          //           homePage
+          //           .then(() => {
+          //             localStorage.setItem("ssSearch", val.description);
+          //             againContent = (localStorage?.getItem("ssSearch" || localStorage.getItem("rsSearch") || localStorage?.getItem("gsSearch")));
+          //             // console.log("Data; Url for reLoad ", load.data);
+          //             let linkFollow = document.createElement("a");
+          //             linkFollow.href = tubeUrl; // load.data + "?q=" + webUrl;
+          //             // console.log("the match: " + linkFollow.href);
+          //             linkFollow.id = "linkFOLLOW";
+          //             linkFollow.target = "_blank";
+          //             linkFollow.rel = "noopener noreferrer";
+          //             document.body.appendChild(linkFollow);
+          //             document.getElementById("linkFOLLOW").click();
+          //             document.getElementById("linkFOLLOW").remove();
+          //             // window.location.href = load.data
+          //             // input.value = event.target.value;
+          //             // input.disabled = false;
+          //             // input.focus();
+          //           })
+          //           .catch((fail) => {
+          //             console.log("Failed to load ", fail);
+          //             input.disabled = false;
+          //             input.focus();
+          //           });
+          //         });
+          //         suggestionsDiv.appendChild(div);
+          //       }
+          //       return tubeUrl
+          //     }
+          //     // }
+          //   }).filter((mapResult) => {
+          //     return mapResult != null
+          //   });
+          //   // // if (matchesToReturn.length > 0) {
+          //   // //   remoteSuggestionsCache[againCap] = personalizedList;
+          //   // // }
+          //   // // else {
+          //   // //   remoteSuggestionsCache[againCap] = [];
+          //   // // }
+          //   // // console.log("matches to return: " + JSON.stringify(matchesToReturn));
+          //   // console.log("event allMatchesAvailable resources", allMatchesAvailable.length);
+          //   // // console.log(allMatchesAvailable.length < matchesToReturn.length);
+          //   // if (allMatchesAvailable.length < matchesToReturn.length) {
+          //   //   console.log("event Matches to return length greater than available resources: ", matchesToReturn.length);
+          //   //   while (allMatchesAvailable.length < matchesToReturn.length) {
+          //   //     allMatchesAvailable = matchesToReturn.sort((a,b) => {
+          //   //       let i = Math.random()
+          //   //       let tSorted = a;
+          //   //       // console.log(againCap + ": tSorted = " + tSorted);
+          //   //       let zSorted = b;
+          //   //       // console.log(againCap + ": zSorted = " + zSorted);
+          //   //       if (i < .3) {
+          //   //         let matchA = zSorted.toLowerCase().localeCompare(tSorted.toLowerCase());
+          //   //         if (matchA > -1) {
+          //   //           // console.log(againCap + ": matchA = " + matchA);
+          //   //           // window.open(zSorted, "_blank");
+          //   //           return zSorted;
+          //   //         }
+          //   //       }
+          //   //       else {
+          //   //         if (i > .3 && i < .5 ) {
+          //   //           let matchB = tSorted.toLowerCase().localeCompare(zSorted.toLowerCase());
+          //   //           if (matchB === -1) {
+          //   //             // console.log(againCap + ": matchB = " + matchB);
+          //   //             // window.open(tSorted, "_blank");
+          //   //             return tSorted;
+          //   //           }
+          //   //         }
+          //   //         else {
+          //   //           if (i > .5 && i < .8) {
+          //   //             // console.log(againCap + ": matchC = " + zSorted);
+          //   //             // window.open(zSorted, "_blank");
+          //   //             return zSorted;
+          //   //           }
+          //   //           else {
+          //   //             if (i > .8) {
+          //   //               // console.log(againCap + ": matchD = " + tSorted);
+          //   //               // window.open(tSorted, "_blank");
+          //   //               return tSorted;
+          //   //             }
+          //   //           }
+          //   //         }
+          //   //       }
+          //   //     });
+          //   //     if (matchesToReturn === null || matchesToReturn.length === 0) {
+          //   //       break
+          //   //     }
+          //   //   }
+          //   // }
+          //   // input.value = String(againCap).slice(Math.floor(Math.random() * String(againCap).length)).slice(0,2);
+          //   // // fetchSuggestions(input.value);
+          //   // if (matchesToReturn.length > 0) {
+          //   //   $('a').click(function(event){
+          //   //     if ($(this).attr('href') === "javascript:void(0)") {
+          //   //       let confirmation = window.confirm(
+          //   //         "Opening a NEW youtube page with a DIFFERENT video. Click OK to continue to the destination. Or Click CANCEL to remain on this page",
+          //   //       );
+          //   //       if (confirmation) {
+          //   //         event.preventDefault();
+          //   //         var linkFollow = document.createElement("a");
+          //   //         linkFollow.href = allMatchesAvailable[Math.floor(Math.random() * allMatchesAvailable.length)];
+          //   //         // if (matchesToReturn.length > 0) {
+          //   //         //   // console.log("all available matches to return sorted: " + JSON.stringify(allMatchesAvailable));
+          //   //         // }
+          //   //         // else {
+          //   //         //   if (matchesToReturn.length === 0) {
+          //   //         //     linkFollow.href = localSuggestionsCache["allMatches"][Math.floor(Math.random() * response.data.length)].youtubeUrl;
+          //   //         //   }
+          //   //         // }
+          //   //         console.log("the match: " + linkFollow.href);
+          //   //         linkFollow.id = "linkFOLLOW";
+          //   //         linkFollow.target = "_top";
+          //   //         linkFollow.rel = "noopener noreferrer";
+          //   //         document.body.appendChild(linkFollow);
+          //   //         document.getElementById("linkFOLLOW").click();
+          //   //         document.getElementById("linkFOLLOW").remove();
+          //   //         // If the user preses the "Enter" key on the keyboard. 
+          //   //         // if (event.key === 'Enter')  {
+          //   //         // serverside("getVI", [])
+          //   //         // .then((response) => {
+          //   //           // Rename 'vidIds' to 'response' or 'payload' to avoid confusion
+          //   //           // Access the actual array from the response
+          //   //           // if (response && typeof response === "object") {
+          //   //           //   fullList = [];
+          //   //           //   for (var key in response) {
+          //   //               // alert(JSON.stringify(response[key]));
+          //   //               // let i = 0;
+          //   //               // let l = response[key].length;
+          //   //               // alert(l);
+          //   //           //     for (i,l;i<l;i++) {
+          //   //           //       let tempObj = {};
+          //   //           //       tempObj.description = response[key][i].description;
+          //   //           //       if (String(response[key][i].videoId).indexOf("http") === -1) {
+          //   //           //         let tData = response[key][i].videoId;
+          //   //           //         let dLoc =  null;
+          //   //           //         dLoc =  "https://www.youtube.com/watch?v=";
+          //   //           //         tempObj.youtubeUrl = dLoc + tData;
+          //   //           //       }
+          //   //           //       else {
+          //   //           //         tempObj.youtubeUrl = response[key][i].videoId;
+          //   //           //       }
+          //   //           //       fullList.push(tempObj);
+          //   //           //     }
+          //   //           //   }
+          //   //           // } 
+          //   //           // else {
+          //   //           //   console.warn("Expected an array in response from getVI, received:", response);
+          //   //             // Fallback to empty array if the structure is not as expected
+          //   //         //     fullList = [];
+          //   //         //   }
+          //   //         // })
+          //   //         // .catch(error => {
+          //   //         //   console.error("Error fetching address suggestions for artiicleIndex :", error);
+          //   //         //   suggestionsDiv.innerHTML = '<div>Error fetching suggestions.</div>';
+          //   //         // });
+          //   //       }
+          //   //     }
+          //   //   });
+          //   // }
+          //   // else {
+          //   //   if (matchesToReturn.length === 0) {
+          //   //     return
+          //   //   }
+          //   // }
+          // }, 300);
+          // if (againContent) {
+          //   fetchRemote(againContent);
+          // }
+        }
+        else {
+          if ((personalizedList && resultsTmp) && (personalizedList?.length === 0 && resultsTmp?.length === 0)) {
+            if (temporaryList?.length > 0) {
+              console.log("event; temporaryList", JSON.stringify(temporaryList));
+              serverside("createFormFunction", [String(input?.value)]);
+              console.log("event: createFormFunction ran with - ", String(query));
+              temporaryList?.forEach((key) => {
+                console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
+                let tempLink = false;
+                for (let tip in key) {
+                  console.log("event: let tip in key ran with - ", tip);
+                  if (tip === "youtubeURL") {
+                    tempLink = key[tip];
+                    console.log("event: key?.youtubeURL ran with - ", tempLink);
+                    // if (reUrlList?.indexOf(tempLink) > -1) {
+                    //   console.warn("key " + JSON.stringify(key) + " contains duplicates already in data",);
+                      resultsTmp.push(key);
+                      openYTPlayer.click();
+                    // }
+                    // else {
+                    //   reUrlList.push(tempLink);
+                    //   resultsTmp.push(key);
+                    //   openYTPlayer.click();
+                    // }
+                  }
+                  else {
+                    if (tip === "webAddressURL") {
+                      tempLink = key[tip];
+                      console.log("event: key?.webAddressURL ran with - ", tempLink);
+                      // if (reUrlList?.indexOf(tempLink) > -1) {
+                      //   console.warn("key " + JSON.stringify(key) + " contains duplicates already in data",);
+                        personalizedList.push(key);
+                        openYTPlayer.click();
+                      // }
+                      // else {
+                      //   reUrlList.push(tempLink);
+                      //   personalizedList.push(key);
+                      //   openYTPlayer.click();
+                      // }
+                    }
+                    else {
+                      personalizedList.push(key);
+                      openYTPlayer.click();
+                    }
+                  }
+                }
+                // if (personalizedList?.indexOf(key) === -1) {
+                //   personalizedList.push(key);
+                // }
+              });
+              if (resultsTmp?.length > 0) {
+                fetchResults(resultsTmp);
+                // redirect(resultsTmp, reUrlList);
+              }
+              else {
+                if (personalizedList?.length > 0) {
+                  fetchResults(personalizedList);
+                  // redirect(personalizedList, reUrlList);
+                }
+                else {
+                  return
+                }
+              }
+            }
+            else {
+              if (temporaryList?.length === 0) {
+                serverside("createFormFunction", [String(input?.value)]);
+                // fetchSuggestions(input?.value);
+                // lf (personalizedList?.length === 0) {
+                  // while (temporaryList?.length === 0) {
+                    fetchSuggestions(input?.value);
+                  // }
+                  // if (resultsTmp?.length > 0) {
+                  //   fetchResults(resultsTmp);
+                  //   // redirect(resultsTmp, reUrlList);
+                  // }
+                  // else {
+                  //   if (personalizedList?.length > 0) {
+                  //     fetchResults(personalizedList);
+                  //     // redirect(personalizedList, reUrlList);
+                  //   }
+                  //   else {
+                  //     return
+                  //   }
+                  // }
+                // }
+                // return
+              }
+            }
+            // redirect(personalizedList, reUrlList);
+            // fetchResults(resultsTmp);
+          }
+          else {
+            if ((personalizedList && resultsTmp) && (personalizedList?.length === 0 && resultsTmp?.length > 0)) {
+              console.log("event; resultsTmp", JSON.stringify(resultsTmp));
+              fetchResults(resultsTmp);
+              return
+            }
+          }
+        }
+      }
+      else {
+        if (event.key === 'Escape') {
+          let escList = personalizedList.filter(item => 
+            String(item.description).toLowerCase().includes(input?.value.toLowerCase())
+          );
+          if (escList?.length === 0) {
+            // againContent = String(input?.value);
+            fetchSuggestions(input?.value)
+            return
+          }
+          else {
+            if (escList?.length > 0) {
+              let escTube = escList[Math.floor(Math.random() * Math.floor(escList.length))];
+              let escLink = escList[Math.floor(Math.random() * Math.floor(escList.length))];
+              if (escTube?.youtubeUrl) {
+                escTube = escTube?.youtubeUrl;
+                console.log("the youtube match: " + escTube);
+              }
+              else {
+                if (escLink?.webAddressURL) {
+                  escLink = escLink?.webAddressURL;
+                  console.log("the www match: " + escLink);
+                }
+                // else {
+                //   console.log("the serverside match: " + load.data + "?func=createFormFunction&args=" + input?.value);
+                // }
+              }
+              console.log("document _blank loaded addresses Escape key result: " + JSON.stringify(escLink));
+              window.scrollTo(0,0);
+              // input.value = input?.value;
+              input.disabled = false;
+              suggestionsDiv.innerHTML = '';
+              input.blur();
+              div.textContent = input?.value;
+              div.classList.add("receipt", "btn-large", "red");
+              div.addEventListener('click', () => {
+                // localStorage.setItem("gsSearch", input?.value);
+                // localStorage.setItem("rsSearch", "");
+                // localStorage.setItem("ssSearch", "");
+                homePage
+                .then((load) => {
+                  let linkFollow = document.createElement("a");
+                  linkFollow.href = (escTube || escLink || load.data + "?func=ccreateFormFunction&args=" + input?.value);
+                  console.log("the match: " + linkFollow.href);
+                  linkFollow.id = "linkFOLLOW";
+                  linkFollow.target = (escTube || escLink)? "_blank":"_self";
+                  linkFollow.rel = "noopener noreferrer";
+                  document.body.appendChild(linkFollow);
+                  document.getElementById("linkFOLLOW").click();
+                  document.getElementById("linkFOLLOW").remove();
+                })
+                .catch((fail) => {
+                  console.log("Failed to load ", fail);
+                  input.disabled = false;
+                  input.focus();
+                  // enterClicked++;
+                });
+              });
+              suggestionsDiv.appendChild(div); 
+              // redirect(personalizedList, reUrlList);
+            }
+          }
+        }
+      }
+    })
+
     // const fetchResults = debounce((query) => {
     //   if (query) {
     //     suggestionsDiv.innerHTML = '';
@@ -2205,11 +2556,11 @@
       // input.disabled = true;
       input.addEventListener('input', (event) => {
         suggestionsDiv.innerHTML = '';
-        if (String(event?.target?.value)) {
-          againContent = String(event?.target?.value);
-          fetchSuggestions(event?.target?.value)
-          return
-        }
+      //   if (String(event?.target?.value)) {
+      //     againContent = String(event?.target?.value);
+      //     fetchSuggestions(event?.target?.value)
+      //     return
+      //   }
       });
       // if (String(event?.target?.value).length > 3) {
         // againContent = (localStorage?.getItem("ssSearch" || localStorage?.getItem("gsSearch") || localStorage.getItem("rsSearch")));
@@ -2413,7 +2764,6 @@
       // console.log("event fetchResults _blank loaded addresses cache", JSON.stringify(digestList));
       try {
         resultsDigest = digestList?.filter((item) => {
-          console.log()
           return String(item.description).toLowerCase().includes(String(againContent)?.toLowerCase());
         }
         );
@@ -2555,17 +2905,35 @@
             // }
           }
           install = 0;
-          let purpleClick
+          let purpleClick = 0;
           div.textContent = allContentAvailable?.length + " result(s)";
           div.classList.add("receipt", "btn-large", "purple");
           div.addEventListener('click', () => {
+            if (purpleClick > 0) {
+              install++
+              // console.log("event: purpleClick > 0 ran with - ", install);
+            }
             purpleClick++
+            // console.log("event: purpleClick++ ran with - ", purpleClick);
             for (let i = install, l = purpleClick;i<l;i++) {
               allContentAvailable?.forEach((content, index) => {
-                window.open(content, "_blank");
+                // console.log("event: allContentAvailable?.forEach ran with - ", content);
+                if (typeof content === "string") {
+                  window.open(content, "_blank");
+                }
+                else {
+                  if (typeof content === "object") {
+                    if (!Array.isArray(content)) {
+                      for (let key in content) {
+                        if (key === "youtubeURL" || key === "webAddressUrl") {
+                          window.open(content[key], "_blank");
+                        }
+                      }
+                    }
+                  }
+                }
               })
             }
-            install++
           });
           suggestionsDiv.appendChild(div);
           // input.value = String(input.value).slice(Math.floor(Math.random() * String(input.value).length)).slice(0,2);
@@ -2853,13 +3221,28 @@
               div.textContent = contentAvailable?.length + " results";
               div.classList.add("receipt", "btn-large", "gold");
               div.addEventListener('click', () => {
+                if (goldClick > 0) {
+                  install++
+                }
                 goldClick++
                 for (let i = install, l = goldClick;i<l;i++) {
                   contentAvailable?.forEach((content, index) => {
-                    window.open(content, "_blank");
+                    if (typeof content === "string") {
+                      window.open(content, "_blank");
+                    }
+                    else {
+                      if (typeof content === "object") {
+                        if (!Array.isArray(content)) {
+                          for (let key in content) {
+                            if (key === "youtubeURL" || key === "webAddressUrl") {
+                              window.open(content[key], "_blank");
+                            }
+                          }
+                        }
+                      }
+                    }
                   })
                 }
-                install++
               });
               suggestionsDiv.appendChild(div);
               // input.value = String(input.value).slice(Math.floor(Math.random() * String(input.value).length)).slice(0);
