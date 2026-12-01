@@ -139,10 +139,13 @@ var driveManager = function(strNw, time) {
         "driveManager: No matching files found after DriveApp search. Returning null.",
       );
       let options = { muteHttpExceptions: true };
-      let data;
+      let data = false;
       try {}
       catch(fromResponse) {}
-      data = getUrlResponse(mainStr, options)?.app;
+      let validUrl = vaURL(mainStr).validatedResult;
+      if (validUrl.hostname) {
+        data = getUrlResponse(mainStr, options)?.app;
+      } 
       console.log("data = " + data, executed++);
       if (!data) {
         // console.info("previously exec count \ndriveManager - ", executed);

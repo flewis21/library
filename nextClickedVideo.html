@@ -697,7 +697,7 @@
                         // if (confirmation) {
                           if ((suggestion.youtubeUrl && suggestion.youtubeUrl !== "undefined")) {
                             // window.open(suggestion.youtubeUrl, "_blank");
-                            console.log("event; fetchResults againContent", suggestion?.description);
+                            console.log("event; resultsTmp againContent", suggestion?.description);
                             resultsTmp?.push(suggestion);
                             openYTPlayer.click();
                             // allContentAvailable = [];
@@ -706,7 +706,7 @@
                           }
                           else {
                             if ((suggestion.webAddressUrl && suggestion.webAddressUrl !== "undefined")) {
-                              console.log("event; redirect againContent", suggestion?.description);
+                              console.log("event; personalizedList againContent", suggestion?.description);
                               personalizedList?.push(suggestion);
                               openYTPlayer.click();
                               // redirect(Array(suggestion), reUrlList);
@@ -728,7 +728,7 @@
                           // if (confirmation) {
                           if ((suggestion.youtubeUrl && suggestion.youtubeUrl !== "undefined")) {
                             // window.open(suggestion.youtubeUrl, "_blank");
-                            console.log("event; fetchResults againContent", suggestion?.description);
+                            console.log("event; resultsTmp againContent", suggestion?.description);
                             resultsTmp?.push(suggestion);
                             openYTPlayer.click();
                             // allContentAvailable = [];
@@ -737,7 +737,7 @@
                           }
                           else {
                             if ((suggestion.webAddressUrl && suggestion.webAddressUrl !== "undefined")) {
-                              console.log("event; redirect againContent", suggestion?.description);
+                              console.log("event; personalizedList againContent", suggestion?.description);
                               personalizedList?.push(suggestion);
                               openYTPlayer.click();
                               // redirect(Array(suggestion), reUrlList);
@@ -1149,6 +1149,19 @@
                       // userClicked = install;
                       // console.log("User clicked; Tab or Enter: ", userClicked)
                     // });
+                    if (resultsTmp?.length > 0) {
+                      fetchResults(resultsTmp);
+                      // redirect(resultsTmp, reUrlList);
+                    }
+                    else {
+                      if (personalizedList?.length > 0) {
+                        fetchResults(personalizedList);
+                        // redirect(personalizedList, reUrlList);
+                      }
+                      else {
+                        return
+                      }
+                    }
                   }
                   else {
                     if (!suggestion) {
@@ -1208,85 +1221,85 @@
                                       let doneAlert = false;
                                       if (done?.data && done?.data !== null && typeof done?.data === "object" && (!Array.isArray(done?.data))) {
                                         doneAlert = Object.keys(done?.data)?.length;
-                                        console.log("event: vidPlaylist object keys resources data " + typeof done?.data, JSON.stringify(Object.keys(done?.data)));
+                                        console.log("event: vidPlaylist object keys resources data " + typeof done?.data + " length _" + doneAlert, JSON.stringify(Object.keys(done?.data)));
                                       }
                                       else {
                                         if (done?.data && done?.data !== null && typeof done?.data === "object" && (Array.isArray(done?.data))) {
                                           doneAlert = done?.data?.length;
-                                          console.log("event: vidPlaylist resources data " + typeof done?.data, JSON.stringify(done?.data));
+                                          console.log("event: vidPlaylist resources data " + typeof done?.data + " length _" + doneAlert, JSON.stringify(done?.data));
                                         }
                                         else {
                                           if (done?.data && done?.data !== null && typeof done?.data === "string") {
                                             doneAlert = Array(String(done?.data))?.length;
-                                            console.log("event: vidPlaylist resources data " + typeof done?.data, String(done?.data));
+                                            console.log("event: vidPlaylist resources data " + typeof done?.data + " length _" + doneAlert, String(done?.data));
                                           }
                                         }
                                       }
                                       if (doneAlert && doneAlert > 0) {
                                         temporaryList = [];
                                         reUrlList = [];
-                                        for (let key in done?.data) {
-                                          let i = 0;
-                                          let l = false;
-                                          if (done?.data && done?.data !== null && done?.data !== "undefined" && typeof done?.data === "string") {
-                                            l =  Array(String(done?.data))?.length;
-                                            console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data + " length _" + l, JSON.stringify(Array(String(done?.data))));
-                                          }
-                                          else {
-                                            if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]))) {
-                                              l =  Object.keys(done?.data[key])?.length;
-                                              console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Object.keys(done?.data[key])));
-                                            }
-                                            else {
-                                              if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]))) {
-                                                l =  done?.data[key]?.length;
-                                                console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(done?.data[key]));
+                                        if (typeof done?.data === "object" && !Array.isArray(done?.data)) {
+                                          for (let key in done?.data) {
+                                            let i = 0;
+                                            let l = false;
+                                            // if (done?.data && done?.data !== null && done?.data !== "undefined" && typeof done?.data === "string") {
+                                            //   l =  Array(String(done?.data))?.length;
+                                            //   console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data + " length _" + l, JSON.stringify(Array(String(done?.data))));
+                                            // }
+                                            // else {
+                                              if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]))) {
+                                                l =  Object.keys(done?.data[key])?.length;
+                                                console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Object.keys(done?.data[key])));
                                               }
-                                              else {
-                                                if (done?.data[key] && done?.data[key] !== null && done?.data[key] !== "undefined" && typeof done?.data[key] === "string") {
-                                                  l =  Array(String(done?.data[key]))?.length;
-                                                  console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
+                                              // else {
+                                                // if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]))) {
+                                                  // if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "string") {
+                                                  //   l =  Array(String(Array(done?.data)[key]))?.length;
+                                                  //   console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
+                                                  // }
+                                                  // else {
+                                                  //   if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "object") {
+                                                  //     l =  Array(done?.data)[key]?.length;
+                                                  //     console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof Array(done?.data)[key] + " length _" + l, JSON.stringify(Array(done?.data)[key]));
+                                                  //   }
+                                                  // }
+                                                  // l =  done?.data[key]?.length;
+                                                  // console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(done?.data[key]));
+                                                // }
+                                                // else {
+                                                //   if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "string") {
+                                                //     l =  Array(String(done?.data[key]))?.length;
+                                                //     console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
+                                                //   }
+                                                // }
+                                              // }
+                                            // }
+                                            for (i,l;i<l;i++) {
+                                              let tempObj = {};
+                                              let reTempUrlList = [];
+                                              let tData = false;
+                                              let tempList = [];
+                                              // alert(l);
+                                              let dLoc =  false;
+                                              let itsQuery = 0;
+                                              if ((done?.data && done?.data !== null && typeof done?.data === "string" && String(done?.data)?.length > 0)) {
+                                                tempObj.description = String(query);
+                                                if (reUrlList?.indexOf(done?.data) > -1) {
+                                                  console.warn("key " + key + " contains duplicate(s) already in data", done?.data);
                                                 }
-                                              }
-                                            }
-                                          }
-                                          for (i,l;i<l;i++) {
-                                            let tempObj = {};
-                                            let reTempUrlList = [];
-                                            let tData = false;
-                                            let tempList = [];
-                                            // alert(l);
-                                            let dLoc =  false;
-                                            let itsQuery = 0;
-                                            if ((done?.data && done?.data !== null && typeof done?.data === "string" && String(done?.data)?.length > 0)) {
-                                              tempObj.description = String(query);
-                                              if (reUrlList?.indexOf(done?.data) > -1) {
-                                                console.warn("key " + key + " contains duplicate(s) already in data",);
-                                              }
-                                              else {
-                                                if (reUrlList?.indexOf(done?.data) === -1) {
-                                                  tData = done?.data;
-                                                  reUrlList.push(tData);
-                                                  if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
-                                                    // console.log(tData + " index of http = " + String(tData).indexOf("http"));
-                                                    dLoc =  "https://www.youtube.com/watch?v=";
-                                                    itsQuery = String(query).indexOf(tData);
-                                                    try {
-                                                      if (itsQuery === -1) {
-                                                        tempObj.youtubeUrl = dLoc + tData;
-                                                      }
-                                                      // redirect(Array(tempObj), reUrlList);
-                                                      // return
-                                                    }
-                                                    catch (err) {
-                                                      console.warn(err);
-                                                    }
-                                                  }
-                                                  else {
-                                                    if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                else {
+                                                  if (reUrlList?.indexOf(done?.data) === -1) {
+                                                    tData = done?.data;
+                                                    reUrlList.push(tData);
+                                                    if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
                                                       // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                      dLoc =  "https://www.youtube.com/watch?v=";
+                                                      itsQuery = String(query).indexOf(tData);
                                                       try {
-                                                        tempObj.webAddressUrl = new URL(tData).href;
+                                                        if (itsQuery === -1) {
+                                                          tempObj.youtubeUrl = dLoc + tData;
+                                                          temporaryList.push(tempObj);
+                                                        }
                                                         // redirect(Array(tempObj), reUrlList);
                                                         // return
                                                       }
@@ -1294,30 +1307,12 @@
                                                         console.warn(err);
                                                       }
                                                     }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                            else {
-                                              if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]) && Object.keys(done?.data[key])?.length > 0)) {
-                                                // console.log("event: vidPlaylist object key data resources " + typeof done?.data[key], JSON.stringify(done?.data[key]));
-                                                tempObj.description = done?.data[key][i]?.description;
-                                                if ((done?.data[key][i]?.youtubeURL && done?.data[key][i]?.youtubeURL !== "undefined") || (done?.data[key][i]?.webAddressUrl && done?.data[key][i]?.webAddressURL !== "undefined")) {
-                                                  if (reUrlList?.indexOf(done?.data[key][i]?.videoId) > -1) {
-                                                    console.warn("key " + key + " contains duplicate videoId already in data",);
-                                                  }
-                                                  else {
-                                                    if (reUrlList?.indexOf(done?.data[key][i]?.videoId) === -1) {
-                                                      tData = done?.data[key][i]?.videoId;
-                                                      reUrlList.push(tData);
-                                                      if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                    else {
+                                                      if (String(tData) && String(tData).indexOf("http") > -1) {
                                                         // console.log(tData + " index of http = " + String(tData).indexOf("http"));
-                                                        dLoc =  "https://www.youtube.com/watch?v=";
-                                                        itsQuery = String(query).indexOf(tData);
                                                         try {
-                                                          if (itsQuery === -1) {
-                                                            tempObj.youtubeUrl = dLoc + tData;
-                                                          }
+                                                          tempObj.webAddressUrl = new URL(tData).href;
+                                                          temporaryList.push(tempObj);
                                                           // redirect(Array(tempObj), reUrlList);
                                                           // return
                                                         }
@@ -1325,34 +1320,21 @@
                                                           console.warn(err);
                                                         }
                                                       }
-                                                      else {
-                                                        if (String(tData) && String(tData).indexOf("http") > -1) {
-                                                          // console.log(tData + " index of http = " + String(tData).indexOf("http"));
-                                                          try {
-                                                            tempObj.webAddressUrl = new URL(tData).href;
-                                                            // redirect(Array(tempObj), reUrlList);
-                                                            // return
-                                                          }
-                                                          catch (err) {
-                                                            console.warn(err);
-                                                          }
-                                                        }
-                                                      }
                                                     }
                                                   }
                                                 }
                                               }
                                               else {
-                                                if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]) && done?.data[key]?.length > 0)) {
-                                                  // console.log("event: vidPlaylist object document loaded addresses complimentary resources " + typeof done?.data[key], key);
-                                                  tempObj.description = String(query);
-                                                  if (String(done?.data[key][i])?.length > 0) {
-                                                    if (reUrlList?.indexOf(done?.data[key][i]) > -1) {
-                                                      console.warn("key " + key + " contains duplicates already in data",);
+                                                if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]) && Object.keys(done?.data[key])?.length > 0)) {
+                                                  // console.log("event: vidPlaylist object key data resources " + typeof done?.data[key], JSON.stringify(done?.data[key]));
+                                                  tempObj.description = done?.data[key][i]?.description;
+                                                  if ((done?.data[key][i]?.youtubeURL && done?.data[key][i]?.youtubeURL !== "undefined") || (done?.data[key][i]?.webAddressUrl && done?.data[key][i]?.webAddressURL !== "undefined")) {
+                                                    if (reUrlList?.indexOf(done?.data[key][i]?.videoId) > -1) {
+                                                      console.warn("key " + key + " contains duplicate videoId already in data", done?.data[key][i]?.videoId);
                                                     }
                                                     else {
-                                                      if (reUrlList?.indexOf(done?.data[key][i]) === -1) {
-                                                        tData = done?.data[key][i];
+                                                      if (reUrlList?.indexOf(done?.data[key][i]?.videoId) === -1) {
+                                                        tData = done?.data[key][i]?.videoId;
                                                         reUrlList.push(tData);
                                                         if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
                                                           // console.log(tData + " index of http = " + String(tData).indexOf("http"));
@@ -1361,6 +1343,7 @@
                                                           try {
                                                             if (itsQuery === -1) {
                                                               tempObj.youtubeUrl = dLoc + tData;
+                                                              temporaryList.push(tempObj);
                                                             }
                                                             // redirect(Array(tempObj), reUrlList);
                                                             // return
@@ -1374,6 +1357,7 @@
                                                             // console.log(tData + " index of http = " + String(tData).indexOf("http"));
                                                             try {
                                                               tempObj.webAddressUrl = new URL(tData).href;
+                                                              temporaryList.push(tempObj);
                                                               // redirect(Array(tempObj), reUrlList);
                                                               // return
                                                             }
@@ -1387,17 +1371,479 @@
                                                   }
                                                 }
                                                 else {
-                                                  if ((done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "string" && String(done?.data[key])?.length > 0)) {
-                                                    // console.log("event: vidPlaylist string document loaded addresses complimentary resources " + typeof done?.data[key], String(done?.data[key]));
+                                                  if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]) && done?.data[key]?.length > 0)) {
+                                                    // console.log("event: vidPlaylist object document loaded addresses complimentary resources " + typeof done?.data[key], key);
                                                     tempObj.description = String(query);
-                                                    // if (done?.data[key][i]?.youtubeURL || done?.data[key][i]?.webAddressUrl) {}
-                                                    // if (String(done?.data[key][i])?.length > 0) {}
-                                                    if (reUrlList?.indexOf(done?.data[key]) > -1) {
-                                                      console.warn("key " + key + " contains duplicates already in data",);
+                                                    if (String(done?.data[key][i])?.length > 0) {
+                                                      if (reUrlList?.indexOf(done?.data[key][i]) > -1) {
+                                                        console.warn("key " + key + " contains duplicates already in data", done?.data[key][i]);
+                                                      }
+                                                      else {
+                                                        if (reUrlList?.indexOf(done?.data[key][i]) === -1) {
+                                                          tData = done?.data[key][i];
+                                                          reUrlList.push(tData);
+                                                          if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                            // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                            dLoc =  "https://www.youtube.com/watch?v=";
+                                                            itsQuery = String(query).indexOf(tData);
+                                                            try {
+                                                              if (itsQuery === -1) {
+                                                                tempObj.youtubeUrl = dLoc + tData;
+                                                                temporaryList.push(tempObj);
+                                                              }
+                                                              // redirect(Array(tempObj), reUrlList);
+                                                              // return
+                                                            }
+                                                            catch (err) {
+                                                              console.warn(err);
+                                                            }
+                                                          }
+                                                          else {
+                                                            if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                              // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                              try {
+                                                                tempObj.webAddressUrl = new URL(tData).href;
+                                                                temporaryList.push(tempObj);
+                                                                // redirect(Array(tempObj), reUrlList);
+                                                                // return
+                                                              }
+                                                              catch (err) {
+                                                                console.warn(err);
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                  else {
+                                                    if ((Array(done?.data)[key] && Array(done?.data)[key] !== null && typeof Array(done?.data)[key] === "string" && String(Array(done?.data)[key])?.length > 0)) {
+                                                      // console.log("event: vidPlaylist string document loaded addresses complimentary resources " + typeof done?.data[key], String(done?.data[key]));
+                                                      tempObj.description = String(query);
+                                                      // if (done?.data[key][i]?.youtubeURL || done?.data[key][i]?.webAddressUrl) {}
+                                                      // if (String(done?.data[key][i])?.length > 0) {}
+                                                      if (reUrlList?.indexOf(Array(done?.data)[key]) > -1) {
+                                                        console.warn("key " + key + " contains duplicates already in data", Array(done?.data)[key]);
+                                                      }
+                                                      else {
+                                                        if (reUrlList?.indexOf(Array(done?.data)[key]) === -1) {
+                                                          tData = Array(done?.data)[key];
+                                                          reUrlList.push(tData);
+                                                          if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                            // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                            dLoc =  "https://www.youtube.com/watch?v=";
+                                                            itsQuery = String(query).indexOf(tData);
+                                                            try {
+                                                              if (itsQuery === -1) {
+                                                                tempObj.youtubeUrl = dLoc + tData;
+                                                                temporaryList.push(tempObj);
+                                                              }
+                                                              // redirect(Array(tempObj), reUrlList);
+                                                              // return
+                                                            }
+                                                            catch (err) {
+                                                              console.warn(err);
+                                                            }
+                                                          }
+                                                          else {
+                                                            if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                              // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                              try {
+                                                                tempObj.webAddressUrl = new URL(tData).href;
+                                                                temporaryList.push(tempObj);
+                                                                // redirect(Array(tempObj), reUrlList);
+                                                                // return
+                                                              }
+                                                              catch (err) {
+                                                                console.warn(err);
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                              // tempList.push(tempObj);
+                                              // temporaryList.push(tempObj);
+                                              // if (temporaryList.length > 0) {
+                                                // temporaryList.map((unObj) => {
+                                                //   // return unObj != tempObj
+                                                //   let unTube = unObj?.youtubeURL;
+                                                //   let tempTube = tempObj?.youtubeURL;
+                                                //   let unWeb = unObj?.webAddressUrl;
+                                                //   let tempWeb = tempObj?.webAddressUrl;
+                                                //   if (unTube && unTube !== null) {
+                                                //     if (tempTube && tempTube !== null) {
+                                                //       if (tempTube !== unTube) {
+                                                //         return unObj
+                                                //       }
+                                                //       else {
+                                                //         if (tempTube === unTube) {
+                                                //           return null
+                                                //         }
+                                                //       }
+                                                //     }
+                                                //   }
+                                                //   else {
+                                                //     if (unWeb && unWeb !== null) {
+                                                //       if (tempWeb && tempWeb !== null) {
+                                                //         if (tempWeb !== unWeb) {
+                                                //           return unObj
+                                                //         }
+                                                //         else {
+                                                //           if (tempWeb === unWeb) {
+                                                //             return null
+                                                //           }
+                                                //         }
+                                                //       }
+                                                //     }
+                                                //   }
+                                                // }).filter((psSweep) => {
+                                                //   return psSweep != null
+                                                // });
+                                              // }
+                                              // window.onload = redirect;
+                                              // temporaryList.push(tempObj);
+                                            }
+                                            // temporaryList.push(tempList);
+                                            if (!key) {
+                                              input.disabled = false
+                                              break
+                                            }
+                                          }
+                                        }
+                                        else {
+                                          if (typeof done?.data === "object" && Array.isArray(done?.data)) {
+                                            for (let key in done?.data) {
+                                              let i = 0;
+                                              let l = false;
+                                              // if (done?.data && done?.data !== null && done?.data !== "undefined" && typeof done?.data === "string") {
+                                              //   l =  Array(String(done?.data))?.length;
+                                              //   console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data + " length _" + l, JSON.stringify(Array(String(done?.data))));
+                                              // }
+                                              // else {
+                                                // if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]))) {
+                                                //   l =  Object.keys(done?.data[key])?.length;
+                                                //   console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Object.keys(done?.data[key])));
+                                                // }
+                                                // else {
+                                                  if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]))) {
+                                                    if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "string") {
+                                                      l =  Array(String(Array(done?.data)[key]))?.length;
+                                                      console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
                                                     }
                                                     else {
-                                                      if (reUrlList?.indexOf(done?.data[key]) === -1) {
-                                                        tData = done?.data[key];
+                                                      if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "object") {
+                                                        l =  Array(done?.data)[key]?.length;
+                                                        console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof Array(done?.data)[key] + " length _" + l, JSON.stringify(Array(done?.data)[key]));
+                                                      }
+                                                    }
+                                                    // l =  done?.data[key]?.length;
+                                                    // console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(done?.data[key]));
+                                                  }
+                                                  // else {
+                                                  //   if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "string") {
+                                                  //     l =  Array(String(done?.data[key]))?.length;
+                                                  //     console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
+                                                  //   }
+                                                  // }
+                                                // }
+                                              // }
+                                              for (i,l;i<l;i++) {
+                                                let tempObj = {};
+                                                let reTempUrlList = [];
+                                                let tData = false;
+                                                let tempList = [];
+                                                // alert(l);
+                                                let dLoc =  false;
+                                                let itsQuery = 0;
+                                                if ((done?.data && done?.data !== null && typeof done?.data === "string" && String(done?.data)?.length > 0)) {
+                                                  tempObj.description = String(query);
+                                                  if (reUrlList?.indexOf(done?.data) > -1) {
+                                                    console.warn("key " + key + " contains duplicate(s) already in data", done?.data);
+                                                  }
+                                                  else {
+                                                    if (reUrlList?.indexOf(done?.data) === -1) {
+                                                      tData = done?.data;
+                                                      reUrlList.push(tData);
+                                                      if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                        // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                        dLoc =  "https://www.youtube.com/watch?v=";
+                                                        itsQuery = String(query).indexOf(tData);
+                                                        try {
+                                                          if (itsQuery === -1) {
+                                                            tempObj.youtubeUrl = dLoc + tData;
+                                                            temporaryList.push(tempObj);
+                                                          }
+                                                          // redirect(Array(tempObj), reUrlList);
+                                                          // return
+                                                        }
+                                                        catch (err) {
+                                                          console.warn(err);
+                                                        }
+                                                      }
+                                                      else {
+                                                        if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                          // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                          try {
+                                                            tempObj.webAddressUrl = new URL(tData).href;
+                                                            temporaryList.push(tempObj);
+                                                            // redirect(Array(tempObj), reUrlList);
+                                                            // return
+                                                          }
+                                                          catch (err) {
+                                                            console.warn(err);
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                                else {
+                                                  if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]) && Object.keys(done?.data[key])?.length > 0)) {
+                                                    // console.log("event: vidPlaylist object key data resources " + typeof done?.data[key], JSON.stringify(done?.data[key]));
+                                                    tempObj.description = done?.data[key][i]?.description;
+                                                    if ((done?.data[key][i]?.youtubeURL && done?.data[key][i]?.youtubeURL !== "undefined") || (done?.data[key][i]?.webAddressUrl && done?.data[key][i]?.webAddressURL !== "undefined")) {
+                                                      if (reUrlList?.indexOf(done?.data[key][i]?.videoId) > -1) {
+                                                        console.warn("key " + key + " contains duplicate videoId already in data", done?.data[key][i]?.videoId);
+                                                      }
+                                                      else {
+                                                        if (reUrlList?.indexOf(done?.data[key][i]?.videoId) === -1) {
+                                                          tData = done?.data[key][i]?.videoId;
+                                                          reUrlList.push(tData);
+                                                          if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                            // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                            dLoc =  "https://www.youtube.com/watch?v=";
+                                                            itsQuery = String(query).indexOf(tData);
+                                                            try {
+                                                              if (itsQuery === -1) {
+                                                                tempObj.youtubeUrl = dLoc + tData;
+                                                                temporaryList.push(tempObj);
+                                                              }
+                                                              // redirect(Array(tempObj), reUrlList);
+                                                              // return
+                                                            }
+                                                            catch (err) {
+                                                              console.warn(err);
+                                                            }
+                                                          }
+                                                          else {
+                                                            if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                              // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                              try {
+                                                                tempObj.webAddressUrl = new URL(tData).href;
+                                                                temporaryList.push(tempObj);
+                                                                // redirect(Array(tempObj), reUrlList);
+                                                                // return
+                                                              }
+                                                              catch (err) {
+                                                                console.warn(err);
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                  else {
+                                                    if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]) && done?.data[key]?.length > 0)) {
+                                                      // console.log("event: vidPlaylist object document loaded addresses complimentary resources " + typeof done?.data[key], key);
+                                                      tempObj.description = String(query);
+                                                      if (String(done?.data[key][i])?.length > 0) {
+                                                        if (reUrlList?.indexOf(done?.data[key][i]) > -1) {
+                                                          console.warn("key " + key + " contains duplicates already in data", done?.data[key][i]);
+                                                        }
+                                                        else {
+                                                          if (reUrlList?.indexOf(done?.data[key][i]) === -1) {
+                                                            tData = done?.data[key][i];
+                                                            reUrlList.push(tData);
+                                                            if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                              // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                              dLoc =  "https://www.youtube.com/watch?v=";
+                                                              itsQuery = String(query).indexOf(tData);
+                                                              try {
+                                                                if (itsQuery === -1) {
+                                                                  tempObj.youtubeUrl = dLoc + tData;
+                                                                  temporaryList.push(tempObj);
+                                                                }
+                                                                // redirect(Array(tempObj), reUrlList);
+                                                                // return
+                                                              }
+                                                              catch (err) {
+                                                                console.warn(err);
+                                                              }
+                                                            }
+                                                            else {
+                                                              if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                                // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                                try {
+                                                                  tempObj.webAddressUrl = new URL(tData).href;
+                                                                  temporaryList.push(tempObj);
+                                                                  // redirect(Array(tempObj), reUrlList);
+                                                                  // return
+                                                                }
+                                                                catch (err) {
+                                                                  console.warn(err);
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                    else {
+                                                      if ((Array(done?.data)[key] && Array(done?.data)[key] !== null && typeof Array(done?.data)[key] === "string" && String(Array(done?.data)[key])?.length > 0)) {
+                                                        // console.log("event: vidPlaylist string document loaded addresses complimentary resources " + typeof done?.data[key], String(done?.data[key]));
+                                                        tempObj.description = String(query);
+                                                        // if (done?.data[key][i]?.youtubeURL || done?.data[key][i]?.webAddressUrl) {}
+                                                        // if (String(done?.data[key][i])?.length > 0) {}
+                                                        if (reUrlList?.indexOf(Array(done?.data)[key]) > -1) {
+                                                          console.warn("key " + key + " contains duplicates already in data", Array(done?.data)[key]);
+                                                        }
+                                                        else {
+                                                          if (reUrlList?.indexOf(Array(done?.data)[key]) === -1) {
+                                                            tData = Array(done?.data)[key];
+                                                            reUrlList.push(tData);
+                                                            if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                              // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                              dLoc =  "https://www.youtube.com/watch?v=";
+                                                              itsQuery = String(query).indexOf(tData);
+                                                              try {
+                                                                if (itsQuery === -1) {
+                                                                  tempObj.youtubeUrl = dLoc + tData;
+                                                                  temporaryList.push(tempObj);
+                                                                }
+                                                                // redirect(Array(tempObj), reUrlList);
+                                                                // return
+                                                              }
+                                                              catch (err) {
+                                                                console.warn(err);
+                                                              }
+                                                            }
+                                                            else {
+                                                              if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                                // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                                try {
+                                                                  tempObj.webAddressUrl = new URL(tData).href;
+                                                                  temporaryList.push(tempObj);
+                                                                  // redirect(Array(tempObj), reUrlList);
+                                                                  // return
+                                                                }
+                                                                catch (err) {
+                                                                  console.warn(err);
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                                // tempList.push(tempObj);
+                                                // temporaryList.push(tempObj);
+                                                // if (temporaryList.length > 0) {
+                                                  // temporaryList.map((unObj) => {
+                                                  //   // return unObj != tempObj
+                                                  //   let unTube = unObj?.youtubeURL;
+                                                  //   let tempTube = tempObj?.youtubeURL;
+                                                  //   let unWeb = unObj?.webAddressUrl;
+                                                  //   let tempWeb = tempObj?.webAddressUrl;
+                                                  //   if (unTube && unTube !== null) {
+                                                  //     if (tempTube && tempTube !== null) {
+                                                  //       if (tempTube !== unTube) {
+                                                  //         return unObj
+                                                  //       }
+                                                  //       else {
+                                                  //         if (tempTube === unTube) {
+                                                  //           return null
+                                                  //         }
+                                                  //       }
+                                                  //     }
+                                                  //   }
+                                                  //   else {
+                                                  //     if (unWeb && unWeb !== null) {
+                                                  //       if (tempWeb && tempWeb !== null) {
+                                                  //         if (tempWeb !== unWeb) {
+                                                  //           return unObj
+                                                  //         }
+                                                  //         else {
+                                                  //           if (tempWeb === unWeb) {
+                                                  //             return null
+                                                  //           }
+                                                  //         }
+                                                  //       }
+                                                  //     }
+                                                  //   }
+                                                  // }).filter((psSweep) => {
+                                                  //   return psSweep != null
+                                                  // });
+                                                // }
+                                                // window.onload = redirect;
+                                                // temporaryList.push(tempObj);
+                                              }
+                                              // temporaryList.push(tempList);
+                                              if (!key) {
+                                                input.disabled = false
+                                                break
+                                              }
+                                            }
+                                          }
+                                          else {
+                                            if (typeof done?.data === "string") {
+                                              // for (let key in done?.data) {
+                                                let i = 0;
+                                                let l = false;
+                                                if (done?.data && done?.data !== null && done?.data !== "undefined" && typeof done?.data === "string") {
+                                                  l =  Array(String(done?.data))?.length;
+                                                  console.log("event: vidPlaylist String loop resources _" + typeof done?.data + " length _" + l, String(done?.data));
+                                                }
+                                                // else {
+                                                  // if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]))) {
+                                                  //   l =  Object.keys(done?.data[key])?.length;
+                                                  //   console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Object.keys(done?.data[key])));
+                                                  // }
+                                                  // else {
+                                                    // if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]))) {
+                                                      // if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "string") {
+                                                      //   l =  Array(String(Array(done?.data)[key]))?.length;
+                                                      //   console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
+                                                      // }
+                                                      // else {
+                                                      //   if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "object") {
+                                                      //     l =  Array(done?.data)[key]?.length;
+                                                      //     console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof Array(done?.data)[key] + " length _" + l, JSON.stringify(Array(done?.data)[key]));
+                                                      //   }
+                                                      // }
+                                                      // l =  done?.data[key]?.length;
+                                                      // console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(done?.data[key]));
+                                                    // }
+                                                    // else {
+                                                    //   if (Array(done?.data)[key] && Array(done?.data)[key] !== null && Array(done?.data)[key] !== "undefined" && typeof Array(done?.data)[key] === "string") {
+                                                    //     l =  Array(String(done?.data[key]))?.length;
+                                                    //     console.log("event: vidPlaylist object keys [" + key + "] loop resources _" + typeof done?.data[key] + " length _" + l, JSON.stringify(Array(String(done?.data[key]))));
+                                                    //   }
+                                                    // }
+                                                  // }
+                                                // }
+                                                for (i,l;i<l;i++) {
+                                                  let tempObj = {};
+                                                  let reTempUrlList = [];
+                                                  let tData = false;
+                                                  let tempList = [];
+                                                  // alert(l);
+                                                  let dLoc =  false;
+                                                  let itsQuery = 0;
+                                                  if ((done?.data && done?.data !== null && typeof done?.data === "string" && String(done?.data)?.length > 0)) {
+                                                    tempObj.description = String(query);
+                                                    if (reUrlList?.indexOf(done?.data) > -1) {
+                                                      console.warn("Data contains duplicate(s) of string", done?.data);
+                                                    }
+                                                    else {
+                                                      if (reUrlList?.indexOf(done?.data) === -1) {
+                                                        tData = done?.data;
                                                         reUrlList.push(tData);
                                                         if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
                                                           // console.log(tData + " index of http = " + String(tData).indexOf("http"));
@@ -1406,6 +1852,7 @@
                                                           try {
                                                             if (itsQuery === -1) {
                                                               tempObj.youtubeUrl = dLoc + tData;
+                                                              temporaryList.push(tempObj);
                                                             }
                                                             // redirect(Array(tempObj), reUrlList);
                                                             // return
@@ -1419,6 +1866,7 @@
                                                             // console.log(tData + " index of http = " + String(tData).indexOf("http"));
                                                             try {
                                                               tempObj.webAddressUrl = new URL(tData).href;
+                                                              temporaryList.push(tempObj);
                                                               // redirect(Array(tempObj), reUrlList);
                                                               // return
                                                             }
@@ -1430,62 +1878,203 @@
                                                       }
                                                     }
                                                   }
+                                                  else {
+                                                    if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (!Array.isArray(done?.data[key]) && Object.keys(done?.data[key])?.length > 0)) {
+                                                      // console.log("event: vidPlaylist object key data resources " + typeof done?.data[key], JSON.stringify(done?.data[key]));
+                                                      tempObj.description = done?.data[key][i]?.description;
+                                                      if ((done?.data[key][i]?.youtubeURL && done?.data[key][i]?.youtubeURL !== "undefined") || (done?.data[key][i]?.webAddressUrl && done?.data[key][i]?.webAddressURL !== "undefined")) {
+                                                        if (reUrlList?.indexOf(done?.data[key][i]?.videoId) > -1) {
+                                                          console.warn("key " + key + " contains duplicate videoId already in data", done?.data[key][i]?.videoId);
+                                                        }
+                                                        else {
+                                                          if (reUrlList?.indexOf(done?.data[key][i]?.videoId) === -1) {
+                                                            tData = done?.data[key][i]?.videoId;
+                                                            reUrlList.push(tData);
+                                                            if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                              // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                              dLoc =  "https://www.youtube.com/watch?v=";
+                                                              itsQuery = String(query).indexOf(tData);
+                                                              try {
+                                                                if (itsQuery === -1) {
+                                                                  tempObj.youtubeUrl = dLoc + tData;
+                                                                  temporaryList.push(tempObj);
+                                                                }
+                                                                // redirect(Array(tempObj), reUrlList);
+                                                                // return
+                                                              }
+                                                              catch (err) {
+                                                                console.warn(err);
+                                                              }
+                                                            }
+                                                            else {
+                                                              if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                                // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                                try {
+                                                                  tempObj.webAddressUrl = new URL(tData).href;
+                                                                  temporaryList.push(tempObj);
+                                                                  // redirect(Array(tempObj), reUrlList);
+                                                                  // return
+                                                                }
+                                                                catch (err) {
+                                                                  console.warn(err);
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                    else {
+                                                      if (done?.data[key] && done?.data[key] !== null && typeof done?.data[key] === "object" && (Array.isArray(done?.data[key]) && done?.data[key]?.length > 0)) {
+                                                        // console.log("event: vidPlaylist object document loaded addresses complimentary resources " + typeof done?.data[key], key);
+                                                        tempObj.description = String(query);
+                                                        if (String(done?.data[key][i])?.length > 0) {
+                                                          if (reUrlList?.indexOf(done?.data[key][i]) > -1) {
+                                                            console.warn("key " + key + " contains duplicates already in data", done?.data[key][i]);
+                                                          }
+                                                          else {
+                                                            if (reUrlList?.indexOf(done?.data[key][i]) === -1) {
+                                                              tData = done?.data[key][i];
+                                                              reUrlList.push(tData);
+                                                              if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                                // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                                dLoc =  "https://www.youtube.com/watch?v=";
+                                                                itsQuery = String(query).indexOf(tData);
+                                                                try {
+                                                                  if (itsQuery === -1) {
+                                                                    tempObj.youtubeUrl = dLoc + tData;
+                                                                    temporaryList.push(tempObj);
+                                                                  }
+                                                                  // redirect(Array(tempObj), reUrlList);
+                                                                  // return
+                                                                }
+                                                                catch (err) {
+                                                                  console.warn(err);
+                                                                }
+                                                              }
+                                                              else {
+                                                                if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                                  // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                                  try {
+                                                                    tempObj.webAddressUrl = new URL(tData).href;
+                                                                    temporaryList.push(tempObj);
+                                                                    // redirect(Array(tempObj), reUrlList);
+                                                                    // return
+                                                                  }
+                                                                  catch (err) {
+                                                                    console.warn(err);
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                      else {
+                                                        if ((Array(done?.data)[key] && Array(done?.data)[key] !== null && typeof Array(done?.data)[key] === "string" && String(Array(done?.data)[key])?.length > 0)) {
+                                                          // console.log("event: vidPlaylist string document loaded addresses complimentary resources " + typeof done?.data[key], String(done?.data[key]));
+                                                          tempObj.description = String(query);
+                                                          // if (done?.data[key][i]?.youtubeURL || done?.data[key][i]?.webAddressUrl) {}
+                                                          // if (String(done?.data[key][i])?.length > 0) {}
+                                                          if (reUrlList?.indexOf(Array(done?.data)[key]) > -1) {
+                                                            console.warn("key " + key + " contains duplicates already in data", Array(done?.data)[key]);
+                                                          }
+                                                          else {
+                                                            if (reUrlList?.indexOf(Array(done?.data)[key]) === -1) {
+                                                              tData = Array(done?.data)[key];
+                                                              reUrlList.push(tData);
+                                                              if (String(tData) && String(tData).indexOf("http") === -1 && String(tData).length === 11) {
+                                                                // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                                dLoc =  "https://www.youtube.com/watch?v=";
+                                                                itsQuery = String(query).indexOf(tData);
+                                                                try {
+                                                                  if (itsQuery === -1) {
+                                                                    tempObj.youtubeUrl = dLoc + tData;
+                                                                    temporaryList.push(tempObj);
+                                                                  }
+                                                                  // redirect(Array(tempObj), reUrlList);
+                                                                  // return
+                                                                }
+                                                                catch (err) {
+                                                                  console.warn(err);
+                                                                }
+                                                              }
+                                                              else {
+                                                                if (String(tData) && String(tData).indexOf("http") > -1) {
+                                                                  // console.log(tData + " index of http = " + String(tData).indexOf("http"));
+                                                                  try {
+                                                                    tempObj.webAddressUrl = new URL(tData).href;
+                                                                    temporaryList.push(tempObj);
+                                                                    // redirect(Array(tempObj), reUrlList);
+                                                                    // return
+                                                                  }
+                                                                  catch (err) {
+                                                                    console.warn(err);
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                  // tempList.push(tempObj);
+                                                  // temporaryList.push(tempObj);
+                                                  // if (temporaryList.length > 0) {
+                                                    // temporaryList.map((unObj) => {
+                                                    //   // return unObj != tempObj
+                                                    //   let unTube = unObj?.youtubeURL;
+                                                    //   let tempTube = tempObj?.youtubeURL;
+                                                    //   let unWeb = unObj?.webAddressUrl;
+                                                    //   let tempWeb = tempObj?.webAddressUrl;
+                                                    //   if (unTube && unTube !== null) {
+                                                    //     if (tempTube && tempTube !== null) {
+                                                    //       if (tempTube !== unTube) {
+                                                    //         return unObj
+                                                    //       }
+                                                    //       else {
+                                                    //         if (tempTube === unTube) {
+                                                    //           return null
+                                                    //         }
+                                                    //       }
+                                                    //     }
+                                                    //   }
+                                                    //   else {
+                                                    //     if (unWeb && unWeb !== null) {
+                                                    //       if (tempWeb && tempWeb !== null) {
+                                                    //         if (tempWeb !== unWeb) {
+                                                    //           return unObj
+                                                    //         }
+                                                    //         else {
+                                                    //           if (tempWeb === unWeb) {
+                                                    //             return null
+                                                    //           }
+                                                    //         }
+                                                    //       }
+                                                    //     }
+                                                    //   }
+                                                    // }).filter((psSweep) => {
+                                                    //   return psSweep != null
+                                                    // });
+                                                  // }
+                                                  // window.onload = redirect;
+                                                  // temporaryList.push(tempObj);
                                                 }
-                                              }
+                                                // temporaryList.push(tempList);
+                                                // if (!key) {
+                                                //   input.disabled = false
+                                                //   break
+                                                // }
+                                              // }
                                             }
-                                            // tempList.push(tempObj);
-                                            // temporaryList.push(tempObj);
-                                            // if (temporaryList.length > 0) {
-                                              // temporaryList.map((unObj) => {
-                                              //   // return unObj != tempObj
-                                              //   let unTube = unObj?.youtubeURL;
-                                              //   let tempTube = tempObj?.youtubeURL;
-                                              //   let unWeb = unObj?.webAddressUrl;
-                                              //   let tempWeb = tempObj?.webAddressUrl;
-                                              //   if (unTube && unTube !== null) {
-                                              //     if (tempTube && tempTube !== null) {
-                                              //       if (tempTube !== unTube) {
-                                              //         return unObj
-                                              //       }
-                                              //       else {
-                                              //         if (tempTube === unTube) {
-                                              //           return null
-                                              //         }
-                                              //       }
-                                              //     }
-                                              //   }
-                                              //   else {
-                                              //     if (unWeb && unWeb !== null) {
-                                              //       if (tempWeb && tempWeb !== null) {
-                                              //         if (tempWeb !== unWeb) {
-                                              //           return unObj
-                                              //         }
-                                              //         else {
-                                              //           if (tempWeb === unWeb) {
-                                              //             return null
-                                              //           }
-                                              //         }
-                                              //       }
-                                              //     }
-                                              //   }
-                                              // }).filter((psSweep) => {
-                                              //   return psSweep != null
-                                              // });
-                                            // }
-                                            // window.onload = redirect;
-                                            temporaryList.push(tempObj);
-                                          }
-                                          // temporaryList.push(tempList);
-                                          if (!key) {
-                                            input.disabled = false
-                                            break
                                           }
                                         }
                                         // fetchSuggestions(againContent);
                                         // redirect(temporaryList, reUrlList);
                                         if (temporaryList?.length > 0) {
-                                          serverside("createFormFunction", [String(query)]);
-                                          console.log("event: createFormFunction ran with - ", String(query));
+                                          serverside("driveManager", [String(query)]);
+                                          console.log("event: driveManager ran with - ", String(query));
                                           temporaryList?.forEach((key) => {
                                             console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
                                             let tempLink = false;
@@ -1527,19 +2116,19 @@
                                               }
                                             }
                                           })
-                                          if (resultsTmp?.length > 0) {
-                                            fetchResults(resultsTmp);
-                                            // redirect(resultsTmp, reUrlList);
-                                          }
-                                          else {
-                                            if (personalizedList?.length > 0) {
-                                              fetchResults(personalizedList);
-                                              // redirect(personalizedList, reUrlList);
-                                            }
-                                            else {
-                                              return
-                                            }
-                                          }
+                                          // if (resultsTmp?.length > 0) {
+                                          //   fetchResults(resultsTmp);
+                                          //   // redirect(resultsTmp, reUrlList);
+                                          // }
+                                          // else {
+                                          //   if (personalizedList?.length > 0) {
+                                          //     fetchResults(personalizedList);
+                                          //     // redirect(personalizedList, reUrlList);
+                                          //   }
+                                          //   else {
+                                          //     return
+                                          //   }
+                                          // }
                                         }
                                       }
                                       else {
@@ -1575,6 +2164,21 @@
                                     // for (let key in temporaryList) {
                                     //   redirect(temporaryList[key], []);
                                     // }
+                                    if (resultsTmp?.length > 0) {
+                                      fetchResults(resultsTmp);
+                                      // redirect(resultsTmp, reUrlList);
+                                    }
+                                    else {
+                                      if (personalizedList?.length > 0) {
+                                        fetchResults(personalizedList);
+                                        // redirect(personalizedList, reUrlList);
+                                      }
+                                      else {
+                                        return
+                                      }
+                                    }
+                                    input.disabled = false;
+                                    // return
                                   }
                                   catch (error) {
                                     console.log("Error in script call: " + error.stack);
@@ -1597,7 +2201,7 @@
                                           homePage
                                           .then((load) => {
                                             let linkFollow = document.createElement("a");
-                                            linkFollow.href = load.data + "?func=createFormFunction&args=" + query;
+                                            linkFollow.href = load.data + "?func=driveManager&args=" + query;
                                             console.log("the match: " + linkFollow.href);
                                             linkFollow.id = "linkFOLLOW";
                                             linkFollow.target = "_self";
@@ -1690,20 +2294,35 @@
                                     //   }
                                     //   //   input.value = againCap;
                                     // }
+                                    if (resultsTmp?.length > 0) {
+                                      fetchResults(resultsTmp);
+                                      // redirect(resultsTmp, reUrlList);
+                                    }
+                                    else {
+                                      if (personalizedList?.length > 0) {
+                                        fetchResults(personalizedList);
+                                        // redirect(personalizedList, reUrlList);
+                                      }
+                                      else {
+                                        return
+                                      }
+                                    }
+                                    input.disabled = false;
+                                    // return
                                   }
-                                  input.disabled = false;
+                                  // input.disabled = false;
                                   // return
                                 })
                                 .catch((err) => {
                                   console.error("vidPlaylist execution error " + err?.stack);
                                   // if (temporaryList?.length > 0) {
-                                    serverside("createFormFunction", [String(query)]);
+                                    serverside("driveManager", [String(query)]);
                                     contentList?.forEach((key) => {
                                       // console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
                                       let tempLink = false;
                                       for (let tip in key) {
                                         // console.log("event: let tip in key ran with - ", tip);
-                                        if (tip === "youtubeURL") {
+                                        if (tip === "youtubeUrl") {
                                           tempLink = key[tip];
                                           console.log("event: key?.youtubeURL ran with - ", tempLink);
                                           // if (reUrlList?.indexOf(tempLink) > -1) {
@@ -1718,7 +2337,7 @@
                                           // }
                                         }
                                         else {
-                                          if (tip === "webAddressURL") {
+                                          if (tip === "webAddressUrl") {
                                             tempLink = key[tip];
                                             console.log("event: key?.webAddressURL ran with - ", tempLink);
                                             // if (reUrlList?.indexOf(tempLink) > -1) {
@@ -1804,7 +2423,7 @@
                                   // suggestionsDiv.appendChild(div);
                                   console.error("getVIVals execution error " + err.stack);
                                   // if (temporaryList?.length > 0) {
-                                    serverside("createFormFunction", [String(query)]);
+                                    serverside("driveManager", [String(query)]);
                                     contentList?.forEach((key) => {
                                       // console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
                                       let tempLink = false;
@@ -2113,6 +2732,7 @@
           // return
           // againContent = (localStorage.getItem("rsSearch") || localStorage?.getItem("ssSearch" || localStorage?.getItem("gsSearch")));
           fetchResults(personalizedList);
+          personalizedList = [];
           // redirect(personalizedList, reUrlList);
           // allContentAvailable = [];
           // fetchResults(personalizedList);
@@ -2367,13 +2987,14 @@
           // if (againContent) {
           //   fetchRemote(againContent);
           // }
+          return
         }
         else {
           if ((personalizedList && resultsTmp) && (personalizedList?.length === 0 && resultsTmp?.length === 0)) {
             if (temporaryList?.length > 0) {
               console.log("event; temporaryList", JSON.stringify(temporaryList));
-              serverside("createFormFunction", [String(input?.value)]);
-              console.log("event: createFormFunction ran with - ", String(query));
+              serverside("driveManager", [String(input?.value)]);
+              console.log("event: driveManager ran with - ", String(query));
               temporaryList?.forEach((key) => {
                 console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
                 let tempLink = false;
@@ -2431,10 +3052,11 @@
                   return
                 }
               }
+              temporaryList = [];
             }
             else {
               if (temporaryList?.length === 0) {
-                serverside("createFormFunction", [String(input?.value)]);
+                serverside("driveManager", [String(input?.value)]);
                 // fetchSuggestions(input?.value);
                 // lf (personalizedList?.length === 0) {
                   // while (temporaryList?.length === 0) {
@@ -2464,6 +3086,7 @@
             if ((personalizedList && resultsTmp) && (personalizedList?.length === 0 && resultsTmp?.length > 0)) {
               console.log("event; resultsTmp", JSON.stringify(resultsTmp));
               fetchResults(resultsTmp);
+              resultsTmp = [];
               return
             }
           }
@@ -2493,7 +3116,7 @@
                   console.log("the www match: " + escLink);
                 }
                 // else {
-                //   console.log("the serverside match: " + load.data + "?func=createFormFunction&args=" + input?.value);
+                //   console.log("the serverside match: " + load.data + "?func=driveManager&args=" + input?.value);
                 // }
               }
               console.log("document _blank loaded addresses Escape key result: " + JSON.stringify(escLink));
@@ -2511,7 +3134,7 @@
                 homePage
                 .then((load) => {
                   let linkFollow = document.createElement("a");
-                  linkFollow.href = (escTube || escLink || load.data + "?func=ccreateFormFunction&args=" + input?.value);
+                  linkFollow.href = (escTube || escLink || load.data + "?func=driveManager&args=" + input?.value);
                   console.log("the match: " + linkFollow.href);
                   linkFollow.id = "linkFOLLOW";
                   linkFollow.target = (escTube || escLink)? "_blank":"_self";
@@ -2531,6 +3154,7 @@
               // redirect(personalizedList, reUrlList);
             }
           }
+          return
         }
       }
     })
@@ -2761,6 +3385,8 @@
       // console.log("event; fetchResults gsSearch", gsTemp);
       digestList = query;
       console.log("event fetchResults loaded addresses digestList resources", digestList?.length);
+      personalizedList = [];
+      temporaryList = [];
       // console.log("event fetchResults _blank loaded addresses cache", JSON.stringify(digestList));
       try {
         resultsDigest = digestList?.filter((item) => {
@@ -2981,11 +3607,11 @@
                         if (String(thUrl).indexOf("http") === -1 && String(thUrl).length === 11 && thUrl !== againContent) {
                             thUrl = "https://www.youtube.com/watch?v=" + thUrl;
                             console.log("event user input _top Youtube addresses fetchvals main resources", thUrl);
-                            linkFollow.href = load?.data + "?func=createFormFunction&args=" + val?.description; //thUrl;
+                            linkFollow.href = load?.data + "?func=driveManager&args=" + val?.description; //thUrl;
                         }
                         else {
                           if (String(thUrl).indexOf("http") === -1) {
-                            thUrl = load.data + "?func=createFormFunction&args=" + thUrl
+                            thUrl = load.data + "?func=driveManager&args=" + thUrl
                             // console.log("event user input _top Youtube addresses fetchvals main resources", thUrl);
                             linkFollow.href = thUrl;
                           }
@@ -3161,7 +3787,7 @@
             // suggestionsDiv.appendChild(div);
             // console.log("event contentAvailable resources", contentAvailable.length);
             // console.log(contentAvailable.length < matchContent.length);
-            if ((matchContent.length > 0 && matchContent.length < 18) && contentAvailable.length < matchContent.length) {
+            if (matchContent.length > 0 && contentAvailable.length < matchContent.length) {
               console.log("event fetchResults _blank loaded addresses supplimentary matches to return resources: ", matchContent.length);
               console.log("event fetchResults _blank loaded addresses supplimentary content resources: ", contentAvailable.length);
               while (contentAvailable?.length < matchContent?.length) {
@@ -3281,11 +3907,11 @@
                               if (String(thUrl).indexOf("http") === -1 && String(thUrl).length === 11 && thUrl !== againContent) {
                                 thUrl = "https://www.youtube.com/watch?v=" + thUrl;
                                 console.log("event fetchResults user input _top loaded Youtube fetchvals supplimentary resources", thUrl);
-                                linkFollow.href = load?.data + "?func=createFormFunction&args=" + val?.description; //thUrl;
+                                linkFollow.href = load?.data + "?func=driveManager&args=" + val?.description; //thUrl;
                               }
                               else {
                                 if (String(thUrl).indexOf("http") === -1) {
-                                  thUrl = load.data + "?func=createFormFunction&args=" + thUrl
+                                  thUrl = load.data + "?func=driveManager&args=" + thUrl
                                   // console.log("event fetchResults user input _top loaded Youtube fetchvals supplimentary resources", thUrl);
                                   linkFollow.href = thUrl;
                                 }
@@ -3401,6 +4027,7 @@
         }
       }
     }, 300);
+    console.log("event: fetchResults ran with - ", JSON.stringify(againVar));
     return fetchAgain(againVar)
   }
 
