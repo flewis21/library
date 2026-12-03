@@ -35,6 +35,202 @@ function freqP(t, v) {
         getParamsList: function () {
           return this.paramsList;
         },
+        SCRIPT_DESCRIPTIONS: [
+          "A randomly generated script to gather insights.",
+          "Please fill out this script at your leisure. Content is randomized.",
+          "Exploring the possibilities of programmatic script creation.",
+          "This script was created by an algorithm. Enjoy!",
+          "Your input helps us understand randomness better.",
+          "An automated inquiry for diverse data points.",
+          "Completely random, yet surprisingly functional.",
+        ],
+        getScriptDescList: function () {
+          return this.SCRIPT_DESCRIPTIONS;
+        },
+
+        QUESTION_WORDS: [
+          "Name",
+          "Email",
+          "Date",
+          "Preference",
+          "Opinion",
+          "Favorite",
+          "Quantity",
+          "Description",
+          "Rating",
+          "Contact",
+          "Experience",
+          "Level",
+          "Choice",
+          "Details",
+          "Location",
+          "Time",
+          "Duration",
+          "Feedback",
+        ],
+        getQuestionWordsList: function () {
+          return this.QUESTION_WORDS;
+        },
+
+        CHOICE_WORDS: [
+          "Option A",
+          "Choice B",
+          "Value C",
+          "Item D",
+          "Selection E",
+          "Yes",
+          "No",
+          "Maybe",
+          "Agree",
+          "Disagree",
+          "Red",
+          "Blue",
+          "Green",
+          "Small",
+          "Medium",
+          "Large",
+        ],
+        getChoiceWordsList: function () {
+          return this.CHOICE_WORDS;
+        },
+
+        videoAlignments: [
+          FormApp.Alignment.LEFT,
+          FormApp.Alignment.CENTER,
+          FormApp.Alignment.RIGHT,
+        ],
+        getVidAlignList: function () {
+          return this.videoAlignments;
+        },
+
+        gridItemSetRows: [
+          "Row1WhiteR",
+          "Row1WhiteN",
+          "Row1WhiteB",
+          "Row1WhiteQ",
+          "Row1WhiteK",
+          "Row1WhiteB",
+          "Row1WhiteN",
+          "Row1WhiteR",
+          "Row2WhitePawn",
+          "Row2WhitePawn",
+          "Row2WhitePawn",
+          "Row2WhitePawn",
+          "Row2WhitePawn",
+          "Row2WhitePawn",
+          "Row2WhitePawn",
+          "Row2WhitePawn",
+          "Row3",
+          "Row3",
+          "Row3",
+          "Row3",
+          "Row3",
+          "Row3",
+          "Row3",
+          "Row3",
+          "Row4",
+          "Row4",
+          "Row4",
+          "Row4",
+          "Row4",
+          "Row4",
+          "Row4",
+          "Row4",
+          "Row5",
+          "Row5",
+          "Row5",
+          "Row5",
+          "Row5",
+          "Row5",
+          "Row5",
+          "Row5",
+          "Row6",
+          "Row6",
+          "Row6",
+          "Row6",
+          "Row6",
+          "Row6",
+          "Row6",
+          "Row6",
+          "Row7BlackPawn",
+          "Row7BlackPawn",
+          "Row7BlackPawn",
+          "Row7BlackPawn",
+          "Row7BlackPawn",
+          "Row7BlackPawn",
+          "Row7BlackPawn",
+          "Row7BlackPawn",
+          "Row8BlackR",
+          "Row8BlackN",
+          "Row8BlackB",
+          "Row8BlackQ",
+          "Row8BlackK",
+          "Row8BlackB",
+          "Row8BlackN",
+          "Row8BlackR",
+        ],
+        getGridRowsList: function () {
+          return this.gridItemSetRows;
+        },
+
+        gridItemSetColumns: [
+          "ColA",
+          "ColB",
+          "ColCO-O-O",
+          "ColD",
+          "ColE",
+          "ColF",
+          "ColGO-O",
+          "ColH",
+          "x",
+          "+",
+          "#",
+          "=",
+        ],
+        getGridColsList: function () {
+          return this.gridItemSetColumns;
+        },
+
+        checkboxGridItemSetRows: [
+          "8", 
+          "7", 
+          "6", 
+          "5", 
+          "4", 
+          "3", 
+          "2", 
+          "1"
+        ],
+        getBoxRowsList: function () {
+          return this.checkboxGridItemSetRows;
+        },
+
+        checkboxGridItemSetColumns: [
+          "a", 
+          "b", 
+          "c", 
+          "d", 
+          "e", 
+          "f", 
+          "g", 
+          "h"
+        ],
+        getBoxColsList: function () {
+          return this.checkboxGridItemSetColumns;
+        },
+
+        eventTypes: [
+          // ScriptApp.EventType.CLOCK,
+          // ScriptApp.EventType.ON_CHANGE,
+          // ScriptApp.EventType.ON_EDIT,
+          // ScriptApp.EventType.ON_EVENT_UPDATED,
+          // ScriptApp.EventType.ON_FORM_SUBMIT,
+          ScriptApp.EventType.ON_OPEN,
+        ],
+        getEventTypesList: function () {
+          return this.eventTypes;
+        },
+
         htmlArray: [
           "Untitled",
           "uiAccess",
@@ -3989,7 +4185,7 @@ function misStC(func, someArgs) {
                                   } 
                                   else {
                                     if (declaredParamName === "fileX") {
-                                      let folderX = autoGlobe.functionRegistry.getFolderList()[autoGlobe.functionRegistry.numVarRnd];
+                                      let folderX = autoGlobe.functionRegistry.getFolderList()[autoGlobe.functionRegistry.numVarRnd] || false;
                                       console.log("DEBUG: line 3744\nfolderX = " + folderX, autoGlobe.executed++);
                                       let folderRoot = DriveApp.getFoldersByName(folderX); // Assuming Google Apps Script DriveApp
                                       let fileXName = "undefined";

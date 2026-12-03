@@ -15,53 +15,56 @@ function createFormFunction(searchString) {
   const SCRIPT_TITLES = searchString
     ? Array(searchString)
     : Array([queD, queP][Math.floor(Math.random() * Math.floor(2))]);
-  const SCRIPT_DESCRIPTIONS = [
-    "A randomly generated script to gather insights.",
-    "Please fill out this script at your leisure. Content is randomized.",
-    "Exploring the possibilities of programmatic script creation.",
-    "This script was created by an algorithm. Enjoy!",
-    "Your input helps us understand randomness better.",
-    "An automated inquiry for diverse data points.",
-    "Completely random, yet surprisingly functional.",
-  ];
-  const QUESTION_WORDS = [
-    "Name",
-    "Email",
-    "Date",
-    "Preference",
-    "Opinion",
-    "Favorite",
-    "Quantity",
-    "Description",
-    "Rating",
-    "Contact",
-    "Experience",
-    "Level",
-    "Choice",
-    "Details",
-    "Location",
-    "Time",
-    "Duration",
-    "Feedback",
-  ];
-  const CHOICE_WORDS = [
-    "Option A",
-    "Choice B",
-    "Value C",
-    "Item D",
-    "Selection E",
-    "Yes",
-    "No",
-    "Maybe",
-    "Agree",
-    "Disagree",
-    "Red",
-    "Blue",
-    "Green",
-    "Small",
-    "Medium",
-    "Large",
-  ];
+  const SCRIPT_DESCRIPTIONS = autoGlobe.functionRegistry.getScriptDescList();
+  // [
+  //   "A randomly generated script to gather insights.",
+  //   "Please fill out this script at your leisure. Content is randomized.",
+  //   "Exploring the possibilities of programmatic script creation.",
+  //   "This script was created by an algorithm. Enjoy!",
+  //   "Your input helps us understand randomness better.",
+  //   "An automated inquiry for diverse data points.",
+  //   "Completely random, yet surprisingly functional.",
+  // ];
+  const QUESTION_WORDS = autoGlobe.functionRegistry.getQuestionWordsList();
+  // [
+  //   "Name",
+  //   "Email",
+  //   "Date",
+  //   "Preference",
+  //   "Opinion",
+  //   "Favorite",
+  //   "Quantity",
+  //   "Description",
+  //   "Rating",
+  //   "Contact",
+  //   "Experience",
+  //   "Level",
+  //   "Choice",
+  //   "Details",
+  //   "Location",
+  //   "Time",
+  //   "Duration",
+  //   "Feedback",
+  // ];
+  const CHOICE_WORDS = autoGlobe.functionRegistry.getChoiceWordsList();
+  // [
+  //   "Option A",
+  //   "Choice B",
+  //   "Value C",
+  //   "Item D",
+  //   "Selection E",
+  //   "Yes",
+  //   "No",
+  //   "Maybe",
+  //   "Agree",
+  //   "Disagree",
+  //   "Red",
+  //   "Blue",
+  //   "Green",
+  //   "Small",
+  //   "Medium",
+  //   "Large",
+  // ];
 
   const MIN_SECTIONS = 1;
   const MAX_SECTIONS = 1;
@@ -124,11 +127,12 @@ function createFormFunction(searchString) {
   const videoItem = userSubmit;
   // Use a valid YouTube video ID
   // if (tubeArr) {
-  const videoAlignments = [
-    FormApp.Alignment.LEFT,
-    FormApp.Alignment.CENTER,
-    FormApp.Alignment.RIGHT,
-  ];
+  const videoAlignments = autoGlobe.functionRegistry.getVidAlignList();
+  // [
+  //   FormApp.Alignment.LEFT,
+  //   FormApp.Alignment.CENTER,
+  //   FormApp.Alignment.RIGHT,
+  // ];
   if (tubeArr.length > 0) {
     let tubeUrlsArr = [];
     tubeArr.forEach((vidId) => {
@@ -192,21 +196,23 @@ function createFormFunction(searchString) {
       // Or use a placeholder image if you don't want to use DriveApp and have a public URL
       // imageItem.setUrl('https://via.placeholder.com/150'); // This method doesn't exist, must be Blob
       imageItem.setWidth(Math.floor(Math.random() * 300) + 200); // 200-500px width
-      const alignments = [
-        FormApp.Alignment.LEFT,
-        FormApp.Alignment.CENTER,
-        FormApp.Alignment.RIGHT,
-      ];
+      const alignments = autoGlobe.functionRegistry.getVidAlignList();
+      // [
+      //   FormApp.Alignment.LEFT,
+      //   FormApp.Alignment.CENTER,
+      //   FormApp.Alignment.RIGHT,
+      // ];
       imageItem.setAlignment(
         alignments[Math.floor(Math.random() * alignments.length)],
       );
     }
   } else {
-    const alignments = [
-      FormApp.Alignment.LEFT,
-      FormApp.Alignment.CENTER,
-      FormApp.Alignment.RIGHT,
-    ];
+    const alignments = autoGlobe.functionRegistry.getVidAlignList();
+    // [
+    //   FormApp.Alignment.LEFT,
+    //   FormApp.Alignment.CENTER,
+    //   FormApp.Alignment.RIGHT,
+    // ];
     let tempSortImg = [];
     imgFile.forEach((piece, imgFileIndex) => {
       // while (piece) {
@@ -289,70 +295,96 @@ function createFormFunction(searchString) {
     //   alignments[Math.floor(Math.random() * alignments.length)],
     // );
   }
-  gridItem.setRows([
-    "8",
-    "aBlackRO-O-O",
-    "7",
-    "2",
-    "aWhiteRO-O-O",
-    "1",
-    "bBlackN",
-    "bBlackPawn",
-    "bWhitePawn",
-    "bWhiteN",
-    "cBlackB",
-    "cBlackPawn",
-    "cWhitePawn",
-    "cWhiteB",
-    "dBlackQ",
-    "dBlackPawn",
-    "dWhitePawn",
-    "dWhiteQ",
-    "eBlackK",
-    "eBlackKO-O-O",
-    "eBlackKO-O",
-    "eBlackPawn",
-    "eWhitePawn",
-    "eWhiteKO-O",
-    "eWhiteKO-O-O",
-    "eWhiteK",
-    "fBlackB",
-    "fBlackPawn",
-    "fWhitePawn",
-    "fWhiteB",
-    "gBlackN",
-    "gBlackPawn",
-    "gWhitePawn",
-    "gWhiteN",
-    "hBlackR",
-    "hBlackRO-O",
-    "hBlackPawn",
-    "hWhitePawn",
-    "hWhiteRO-O",
-    "hWhiteR",
-  ]);
-  gridItem.setColumns([
-    "4",
-    "3",
-    "aWhitePawn",
-    "aWhiteR",
-    "aBlackR",
-    "aBlackPawn",
-    "6",
-    "5",
-    "x",
-    "+",
-    "#",
-    "=",
-  ]);
+  gridItem.setRows(autoGlobe.functionRegistry.getGridRowsList());
+  //   [
+  //   "Row1WhiteR",
+  //   "Row1WhiteN",
+  //   "Row1WhiteB",
+  //   "Row1WhiteQ",
+  //   "Row1WhiteK",
+  //   "Row1WhiteB",
+  //   "Row1WhiteN",
+  //   "Row1WhiteR",
+  //   "Row2WhitePawn",
+  //   "Row2WhitePawn",
+  //   "Row2WhitePawn",
+  //   "Row2WhitePawn",
+  //   "Row2WhitePawn",
+  //   "Row2WhitePawn",
+  //   "Row2WhitePawn",
+  //   "Row2WhitePawn",
+  //   "Row3",
+  //   "Row3",
+  //   "Row3",
+  //   "Row3",
+  //   "Row3",
+  //   "Row3",
+  //   "Row3",
+  //   "Row3",
+  //   "Row4",
+  //   "Row4",
+  //   "Row4",
+  //   "Row4",
+  //   "Row4",
+  //   "Row4",
+  //   "Row4",
+  //   "Row4",
+  //   "Row5",
+  //   "Row5",
+  //   "Row5",
+  //   "Row5",
+  //   "Row5",
+  //   "Row5",
+  //   "Row5",
+  //   "Row5",
+  //   "Row6",
+  //   "Row6",
+  //   "Row6",
+  //   "Row6",
+  //   "Row6",
+  //   "Row6",
+  //   "Row6",
+  //   "Row6",
+  //   "Row7BlackPawn",
+  //   "Row7BlackPawn",
+  //   "Row7BlackPawn",
+  //   "Row7BlackPawn",
+  //   "Row7BlackPawn",
+  //   "Row7BlackPawn",
+  //   "Row7BlackPawn",
+  //   "Row7BlackPawn",
+  //   "Row8BlackR",
+  //   "Row8BlackN",
+  //   "Row8BlackB",
+  //   "Row8BlackQ",
+  //   "Row8BlackK",
+  //   "Row8BlackB",
+  //   "Row8BlackN",
+  //   "Row8BlackR",
+  // ]);
+  gridItem.setColumns(autoGlobe.functionRegistry.getGridColsList());
+  // ([
+  //   "ColA",
+  //   "ColB",
+  //   "ColCO-O-O",
+  //   "ColD",
+  //   "ColE",
+  //   "ColF",
+  //   "ColGO-O",
+  //   "ColH",
+  //   "x",
+  //   "+",
+  //   "#",
+  //   "=",
+  // ]);
   if (isRequired) gridItem.setRequired(true);
   if (Math.random() < 0.3) {
     gridItem.setValidation(
       FormApp.createGridValidation().requireLimitOneResponsePerColumn().build(),
     );
   }
-  checkboxGridItem.setRows(["8", "7", "6", "5", "4", "3", "2", "1"]);
-  checkboxGridItem.setColumns(["a", "b", "c", "d", "e", "f", "g", "h"]);
+  checkboxGridItem.setRows(autoGlobe.functionRegistry.getBoxRowsList()); //(["8", "7", "6", "5", "4", "3", "2", "1"]);
+  checkboxGridItem.setColumns(autoGlobe.functionRegistry.getBoxColsList()); //(["a", "b", "c", "d", "e", "f", "g", "h"]);
   if (isRequired) checkboxGridItem.setRequired(true);
   if (Math.random() < 0.3) {
     checkboxGridItem.setValidation(
@@ -448,14 +480,15 @@ function createFormFunction(searchString) {
 
     for (let q = 0; q < numQuestions; q++) {
       // All EventTypes that have corresponding add...Item() methods and are not UNSUPPORTED
-      const eventTypes = [
-        // ScriptApp.EventType.CLOCK,
-        // ScriptApp.EventType.ON_CHANGE,
-        // ScriptApp.EventType.ON_EDIT,
-        // ScriptApp.EventType.ON_EVENT_UPDATED,
-        // ScriptApp.EventType.ON_FORM_SUBMIT,
-        ScriptApp.EventType.ON_OPEN,
-      ];
+      const eventTypes = autoGlobe.functionRegistry.getEventTypesList();
+      // [
+      //   // ScriptApp.EventType.CLOCK,
+      //   // ScriptApp.EventType.ON_CHANGE,
+      //   // ScriptApp.EventType.ON_EDIT,
+      //   // ScriptApp.EventType.ON_EVENT_UPDATED,
+      //   // ScriptApp.EventType.ON_FORM_SUBMIT,
+      //   ScriptApp.EventType.ON_OPEN,
+      // ];
       const rndTMult = Math.floor(Math.random() * eventTypes.length);
       const randomType = eventTypes[rndTMult];
       Logger.log(randomType);
@@ -1026,16 +1059,17 @@ function createFormFunction(searchString) {
 
   // --- Log and Return Script URL ---
   Logger.log(`Random script Created: ${JSON.stringify(scriptUrl)}`);
-  if (autoGlobe.vidData.indexOf(scriptUrl) !== -1) {
+  let wAdd = userSubmit?.getPublishedUrl()
+  if (autoGlobe.vidData.indexOf(wAdd) !== -1) {
     return scriptUrl;
   } 
   else {
-    if (String(scriptUrl)?.length > 0) {
+    if (String(wAdd)?.length > 0) {
       updateQuote(
         JSON.stringify({
           name: "videoSheet",
           number: 001,
-          videoid: userSubmit?.getPublishedUrl(),
+          videoid: wAdd,
           videodescription: String(searchString),
         }),
       );
