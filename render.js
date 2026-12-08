@@ -2413,6 +2413,16 @@ var renderTemplate = function(blob, argsObject, title) {
                   <nav class="center">
                     <a id="caller" href="javascript:void(0)" target="_top">update</a>
                   </nav>
+                  <div class="synth white">
+                    <span><h3>88 Key Board</h3></span>
+                    <form id="app">
+                      <fieldset>
+                        <label><strong>Key:</strong><select id="key"></select></label>
+                        <label><strong>Chord:</strong><select id="chord"></select></label>
+                      </fieldset>
+                      <div id="kb88" class="kb"></div>
+                    </form>
+                  </div>
                   <br>
                   <div class="center app-container" id="div"><?!= HtmlService.createTemplate(file).evaluate().getContent() ?></div>
                 </body>

@@ -686,6 +686,36 @@ function drivePictFormsFilter(filterFiles) {
   return filedMain;
 }
 
+function lFManager(rndVars) {
+  let linkGS = [];
+  // --- EFFICIENT DRIVEAPP SEARCH USING DriveApp.searchFiles() ---
+  // Construct the search query. 'title contains' searches file names.
+  // Use the exact targetFile for the query.
+  let searchQuery = 'title contains "' + rndVars + '"';
+  console.log(
+    "lFManager: Performing DriveApp search with query:",
+    searchQuery,
+  );
+
+  try {
+    let files = DriveApp.searchFiles(searchQuery);
+
+    while (files.hasNext()) {
+      let resObj = {};
+      let file = files.next();
+      let id = file.getId();
+      let mType = file.getMimeType()
+      resObj.id = id;
+      resObj.mType = mType;
+      linkGS.push(resObj);
+    }
+  } catch (e) {
+    console.error("lFManager: Error during DriveApp search:", e);
+    return null; // Handle search errors gracefully
+  }
+  return linkGS
+}
+
 function driveUrls(fileX) {
   console.log(
     "DEBUG : line 690\ndriveUrls(fileX: " +

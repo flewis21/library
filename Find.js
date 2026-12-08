@@ -493,6 +493,7 @@ var matchManager = function(folderX, narrow, time) {
   var appTree = [],
     pngTree = [],
     pdfTree = [],
+    midTree = [],
     docList = [],
     formList = [],
     slideList = [],
@@ -562,6 +563,8 @@ var matchManager = function(folderX, narrow, time) {
           pngTree.push(arrFN);
         } else if (mimeType === MimeType.PDF) {
           pdfTree.push(arrFN);
+        } else if (mimeType === MimeType.MID) {
+          midTree.push(arrFN);
         }
       }
       // if (literate < 4) {
@@ -577,6 +580,7 @@ var matchManager = function(folderX, narrow, time) {
       appTree.length === 0 &&
       pngTree.length === 0 &&
       pdfTree.length === 0 &&
+      midTree.length === 0 &&
       docList.length === 0 &&
       formList.length === 0 &&
       slideList.length === 0 &&
@@ -607,6 +611,8 @@ var matchManager = function(folderX, narrow, time) {
           pngTree.push(file.getName());
         } else if (mimeType === MimeType.PDF) {
           pdfTree.push(file.getName());
+        } else if (mimeType === MimeType.MID) {
+          midTree.push(file.getName());
         } else {
           return;
         }
@@ -627,6 +633,7 @@ var matchManager = function(folderX, narrow, time) {
       apps: appTree,
       pngs: pngTree,
       pdfs: pdfTree,
+      midis: midTree,
       fderX: xFolder,
     };
   } else {
@@ -639,6 +646,7 @@ var matchManager = function(folderX, narrow, time) {
       apps: [],
       pngs: [],
       pdfs: [],
+      midis: [],
       fderX: [],
     };
   }

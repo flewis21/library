@@ -341,6 +341,13 @@ const order_menu_payment = HtmlService.createHtmlOutputFromFile("orderMenuPaymen
 // (
 //   `.order,.menu-payment {border: solid .5px;border-radius: 10px;margin: 0px 10px 5px 10px;height: 100%;max-height: 100%;}`,
 // );
+
+const piano_key_board = HtmlService.createHtmlOutputFromFile("globalPianoKeys");
+
+const piano_key_style_black = HtmlService.createHtmlOutputFromFile("globalPianoStyleBlackKeys");
+
+const piano_key_style_white = HtmlService.createHtmlOutputFromFile("globalPianoStyleWhiteKeys");
+
 const quantity_price_subtotal_delete = HtmlService.createHtmlOutputFromFile("quantityPriceSubtotalDelete");
 // (
 //   `.quantity,.price,.subtotal,.delete {text-align: right;}`,
@@ -2870,6 +2877,12 @@ const update_func = HtmlService.createHtmlOutputFromFile("updateFunc");
 
 const user_run = HtmlService.createHtmlOutputFromFile(`userRun`);
 
+const virtual_piano = HtmlService.createHtmlOutputFromFile("globalVKeys");
+
+const virtual_piano_chords = HtmlService.createHtmlOutputFromFile("globalChords");
+
+const virtual_piano_web_audio_api = HtmlService.createHtmlOutputFromFile("globalWAAPI");
+
 const warrior_clicks = HtmlService.createHtmlOutputFromFile("warriorClicks");
 // (
 //   `
@@ -3217,7 +3230,7 @@ var rePlay = function(classType) {
 class StyleHtml {
   constructor() {
     this.renderFile = HtmlService.createHtmlOutput(
-      `${desktop_container.getContent() + mobile_section.getContent() + responsive_section.getContent() + nav_middle_nav.getContent() + nav_middle_search_box_input.getContent() + nav_middle_search_box.getContent() + nav_left_menu_ico.getContent() + nav_left_logo.getContent() + nav_right_user_ico.getContent() + nav_right_img.getContent() + flex_div.getContent() + global_footer.getContent() + global_socials.getContent() + global_aside.getContent() + global_main.getContent() + global_article.getContent() + global_website.getContent() + banner_page_header.getContent() + banner_img.getContent() + global_img.getContent() + global_nav.getContent() + global_section.getContent() + global_body.getContent() + block_display.getContent() + receipt_footer.getContent() + global_receipt.getContent() + boiler_footer.getContent() + global_sidebar.getContent() + small_sidebar.getContent() + static_fix.getContent() + float_left.getContent() + float_right.getContent() + sidebar_hr.getContent() + small_sidebar_h3.getContent() + small_sidebar_hr.getContent() + small_sidebar_link_paragraph.getContent() + subscribed_list_h3.getContent() + subscribed_list_link.getContent() + subscribed_list_link_img.getContent() + global_container.getContent() + list_container.getContent() + toolbar_icon_hover.getContent() + global_toolbar.getContent() + toolbar_icon.getContent() + global_grid.getContent() + vid_list_thumbnail.getContent() + vid_list_flex_div.getContent() + vid_list_flex_div_img.getContent() + vid_info.getContent() + vid_info_link.getContent() + global_menu.getContent() + global_order.getContent() + large_container.getContent() + index_beta.getContent() + global_modal.getContent()}`,
+      `${desktop_container.getContent() + mobile_section.getContent() + responsive_section.getContent() + nav_middle_nav.getContent() + nav_middle_search_box_input.getContent() + nav_middle_search_box.getContent() + nav_left_menu_ico.getContent() + nav_left_logo.getContent() + nav_right_user_ico.getContent() + nav_right_img.getContent() + flex_div.getContent() + global_footer.getContent() + global_socials.getContent() + global_aside.getContent() + global_main.getContent() + global_article.getContent() + global_website.getContent() + banner_page_header.getContent() + banner_img.getContent() + global_img.getContent() + global_nav.getContent() + global_section.getContent() + global_body.getContent() + block_display.getContent() + receipt_footer.getContent() + global_receipt.getContent() + boiler_footer.getContent() + global_sidebar.getContent() + small_sidebar.getContent() + static_fix.getContent() + float_left.getContent() + float_right.getContent() + sidebar_hr.getContent() + small_sidebar_h3.getContent() + small_sidebar_hr.getContent() + small_sidebar_link_paragraph.getContent() + subscribed_list_h3.getContent() + subscribed_list_link.getContent() + subscribed_list_link_img.getContent() + global_container.getContent() + list_container.getContent() + toolbar_icon_hover.getContent() + global_toolbar.getContent() + toolbar_icon.getContent() + global_grid.getContent() + vid_list_thumbnail.getContent() + vid_list_flex_div.getContent() + vid_list_flex_div_img.getContent() + vid_info.getContent() + vid_info_link.getContent() + global_menu.getContent() + global_order.getContent() + large_container.getContent() + index_beta.getContent() + global_modal.getContent() + piano_key_board.getContent() + piano_key_style_white.getContent() + piano_key_style_black.getContent() + virtual_piano_web_audio_api.getContent() + virtual_piano_chords.getContent()}`,
     );
     this.surveyPlayer = HtmlService.createHtmlOutput(
       `${body_survey_player.getContent()}`,
@@ -3232,7 +3245,7 @@ class StyleHtml {
       `${desktop_container.getContent() + mobile_section.getContent() + responsive_section.getContent() + nav_middle_nav.getContent() + nav_middle_search_box_input.getContent() + nav_middle_search_box.getContent() + nav_left_menu_ico.getContent() + nav_left_logo.getContent() + nav_right_user_ico.getContent() + nav_right_img.getContent() + flex_div.getContent() + index_beta.getContent() + index_beta_color.getContent() + index_beta_color_box_shadow.getContent() + json_input.getContent()}`,
     );
     this.runIt = HtmlService.createHtmlOutput(
-      `${y_t_player.getContent() + custom_stream_player.getContent() + collapse_menu.getContent() + domain_lookup.getContent() + domain_submit.getContent() + document_ready_select.getContent() + js_query.getContent() + materialize_js.getContent() + luxon_js.getContent() + tabulator_js.getContent() + next_clicked_video.getContent() + busy_calendar.getContent() + iframe_query.getContent()}`
+      `${y_t_player.getContent() + custom_stream_player.getContent() + collapse_menu.getContent() + domain_lookup.getContent() + domain_submit.getContent() + document_ready_select.getContent() + js_query.getContent() + materialize_js.getContent() + luxon_js.getContent() + tabulator_js.getContent() + next_clicked_video.getContent() + busy_calendar.getContent() + iframe_query.getContent() + virtual_piano.getContent()}`
     );
     this.abcIt = HtmlService.createHtmlOutput(
       `

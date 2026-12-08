@@ -135,14 +135,14 @@ function classFiles(searchString) {
           let mApp = apps?.length > 0;
           this.mApp = mApp;
           if (mApp) {
-            let fileRes = [];
-            this.fileRes = fileRes;
+            let mAppRes = [];
+            this.mAppRes = mAppRes;
             apps?.forEach((str) => {
               this.strTest = str;
               let fbSearchR = fileBrowser(fderX,str).url;
               this.fbSearchR = fbSearchR;
               if (autoGlobe.vidData?.indexOf(fbSearchR) !== -1) {
-                fileRes.push(fbSearchR);
+                mAppRes.push(fbSearchR);
               } 
               else {
                 fileRes.push(fbSearchR);
@@ -162,17 +162,17 @@ function classFiles(searchString) {
           let mDoc = docs?.length > 0;
           this.mDoc = mDoc;
           if (mDoc) {
-            let fileRes = [];
-            this.fileRes = fileRes;
+            let mDocRes = [];
+            this.mDocRes = mDocRes;
             docs?.forEach((str) => {
               this.strTest = str;
               let fbSearchR = fileBrowser(fderX,str).url;
               this.fbSearchR = fbSearchR;
               if (autoGlobe.vidData?.indexOf(fbSearchR) !== -1) {
-                fileRes.push(fbSearchR);
+                mDocRes.push(fbSearchR);
               } 
               else {
-                fileRes.push(fbSearchR);
+                mDocRes.push(fbSearchR);
                 updateQuote(
                   JSON.stringify({
                     name: "videoSheet",
@@ -189,17 +189,17 @@ function classFiles(searchString) {
           let mFo = forms?.length > 0;
           this.mFo = mFo;
           if (mFo) {
-            let fileRes = [];
-            this.fileRes = fileRes;
+            let mFoRes = [];
+            this.mFoRes = mFoRes;
             forms?.forEach((str) => {
               this.strTest = str;
               let fbSearchR = fileBrowser(fderX,str).url;
               this.fbSearchR = fbSearchR;
               if (autoGlobe.vidData?.indexOf(fbSearchR) !== -1) {
-                fileRes.push(fbSearchR);
+                mFoRes.push(fbSearchR);
               } 
               else {
-                fileRes.push(fbSearchR);
+                mFoRes.push(fbSearchR);
                 updateQuote(
                   JSON.stringify({
                     name: "videoSheet",
@@ -216,17 +216,44 @@ function classFiles(searchString) {
           let mPdf = pdfs?.length > 0;
           this.mPdf = mPdf;
           if (mPdf) {
-            let fileRes = [];
-            this.fileRes = fileRes;
+            let mPdfRes = [];
+            this.mPdfRes = mPdfRes;
             pdfs?.forEach((str) => {
               this.strTest = str;
               let fbSearchR = fileBrowser(fderX,str).url;
               this.fbSearchR = fbSearchR;
               if (autoGlobe.vidData?.indexOf(fbSearchR) !== -1) {
-                fileRes.push(fbSearchR);
+                mPdfRes.push(fbSearchR);
               } 
               else {
-                fileRes.push(fbSearchR);
+                mPdfRes.push(fbSearchR);
+                updateQuote(
+                  JSON.stringify({
+                    name: "videoSheet",
+                    number: parseInt("001", 8),
+                    videoid: fbSearchR,
+                    videodescription: str,
+                  }),
+                );
+              }
+            })
+          }
+          const midis = matchLink.midis;
+          this.midis = midis;
+          let mMidi = midis?.length > 0;
+          this.mMidi = mMidi;
+          if (mMidi) {
+            let mMidiRes = [];
+            this.mMidiRes = mMidiRes;
+            midis?.forEach((str) => {
+              this.strTest = str;
+              let fbSearchR = fileBrowser(fderX,str).url;
+              this.fbSearchR = fbSearchR;
+              if (autoGlobe.vidData?.indexOf(fbSearchR) !== -1) {
+                mMidiRes.push(fbSearchR);
+              } 
+              else {
+                mMidiRes.push(fbSearchR);
                 updateQuote(
                   JSON.stringify({
                     name: "videoSheet",
@@ -243,17 +270,17 @@ function classFiles(searchString) {
           let mPng = pngs?.length > 0;
           this.mPng = mPng;
           if (mPng) {
-            let fileRes = [];
-            this.fileRes = fileRes;
+            let mPngRes = [];
+            this.mPngRes = mPngRes;
             pngs?.forEach((str) => {
               this.strTest = str;
               let fbSearchR = fileBrowser(fderX,str).url;
               this.fbSearchR = fbSearchR;
               if (autoGlobe.vidData?.indexOf(fbSearchR) !== -1) {
-                fileRes.push(fbSearchR);
+                mPngRes.push(fbSearchR);
               } 
               else {
-                fileRes.push(fbSearchR);
+                mPngRes.push(fbSearchR);
                 updateQuote(
                   JSON.stringify({
                     name: "videoSheet",
@@ -270,17 +297,17 @@ function classFiles(searchString) {
           let mSh = sheets?.length > 0;
           this.mSh = mSh;
           if (mSh) {
-            let fileRes = [];
-            this.fileRes = fileRes;
+            let mShRes = [];
+            this.mShRes = mShRes;
             sheets?.forEach((str) => {
               this.strTest = str;
               let fbSearchR = fileBrowser(fderX,str).url;
               this.fbSearchR = fbSearchR;
               if (autoGlobe.vidData?.indexOf(fbSearchR) !== -1) {
-                fileRes.push(fbSearchR);
+                mShRes.push(fbSearchR);
               } 
               else {
-                fileRes.push(fbSearchR);
+                mShRes.push(fbSearchR);
                 updateQuote(
                   JSON.stringify({
                     name: "videoSheet",
@@ -297,17 +324,17 @@ function classFiles(searchString) {
           let mSli = slides?.length > 0;
           this.mSli = mSli;
           if (mSli) {
-            let fileRes = [];
-            this.fileRes = fileRes;
+            let mSliRes = [];
+            this.mSliRes = mSliRes;
             slides?.forEach((str) => {
               this.strTest = str;
               let fbSearchR = fileBrowser(fderX,str).url;
               this.fbSearchR = fbSearchR;
               if (autoGlobe.vidData?.indexOf(fbSearchR) !== -1) {
-                fileRes.push(fbSearchR);
+                mSliRes.push(fbSearchR);
               } 
               else {
-                fileRes.push(fbSearchR);
+                mSliRes.push(fbSearchR);
                 updateQuote(
                   JSON.stringify({
                     name: "videoSheet",

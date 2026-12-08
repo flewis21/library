@@ -231,6 +231,27 @@ function freqP(t, v) {
           return this.eventTypes;
         },
 
+        chords: [
+          0,
+          1,
+          2,
+          3, 
+          4,
+          5,
+          6,
+          7, 
+          8,
+          9,
+          10, 
+          11,
+          12,
+          13, 
+          14
+        ],
+        getChordsList: function () {
+          return this.chords;
+        },
+
         htmlArray: [
           "Untitled",
           "uiAccess",
@@ -3627,7 +3648,7 @@ function misStC(func, someArgs) {
                   }
                 }
                 if (true) {
-                  if (true) {
+                  if (rndE) {
                     this.rndE = rndE;
                     this.funcUnoMis = funcUnoMis;
                     this.funcDosMis = funcDosMis;

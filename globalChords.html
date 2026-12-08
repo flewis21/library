@@ -1,0 +1,120 @@
+<script>
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)
+  const gainNode = audioCtx.createGain()
+  const notemap = new Map();
+  gainNode.connect(audioCtx.destination);
+
+  function createOscillator(freq) {
+    const oscNode = audioCtx.createOscillator()
+    oscNode.type = 'triangle'
+    oscNode.frequency.value = freq
+    oscNode.connect(gainNode)
+    return oscNode
+  }
+
+  const getHz = (N = 0) => 440 * Math.pow(2, N / 12);
+  const notes = ['A','A#','B','C','C#','D','D#','E','F','F#','G','G#'];  
+
+  const freqs = (start, end) => {
+  let black = 0,
+    white = -2;
+  return Array(end - start)
+    .fill()
+    .map((_, i) => {
+      const key = (start + i) % 12;
+      const note = notes[key < 0 ? 12 + key : key];
+      const octave = Math.ceil(4 + (start + i) / 12);
+      if (i === 0 && note === "C") black = -3;
+      note.includes("#")
+        ? ((black += 3), ["C#", "F#"].includes(note) 
+        && (black += 3))
+        : (white += 3);
+
+      return {
+        note,
+        freq: getHz(start + i),
+        octave: note === "B" || note === "A#" 
+        ? octave - 1 : octave,
+        offset: note.includes("#") ? black : white,
+      };
+    });
+  };
+  
+  const chords = {
+    'Major triad': [0, 4, 7],
+    'Minor triad': [0, 3, 7],
+    'Augmented triad': [0, 4, 8],
+    'Diminished  triad': [0, 3, 6],
+    'Dominanth seventh': [0, 4, 7, 10],
+    'Major seventh': [0, 4, 7, 11],
+    'Minor-major seventh': [0, 3, 7, 11],
+    'Minor seventh': [0, 3, 7, 10],
+    'Augmented-major seventh': [0, 4, 8, 11],
+    'Augmented seventh': [0, 4, 8, 10],
+    'Half-diminished seventh': [0, 3, 8, 10],
+    'Diminished seventh': [0, 3, 6, 10],
+    'Dominant seventh flat five': [0, 4, 6, 10],
+    'Major ninth': [0, 4, 7, 11, 14],
+    'Dominant ninth': [0, 4, 7, 10, 14],
+    'Dominant minor ninth': [0, 4, 7, 10, 13],
+    'Minor-major ninth': [0, 3, 7, 11, 14],
+    'Minor ninth': [0, 3, 7, 10, 14],
+    'Augmented major ninth': [0, 4, 8, 11, 14],
+    'Augmented dominant ninth': [0, 4, 8, 10, 14],
+    'Half-diminished ninth': [0, 3, 6, 10, 14],
+    'Half-diminished minor ninth': [0, 3, 6, 10, 13],
+    'Diminished ninth': [0, 3, 6, 10, 14],
+    'Diminished minor ninth': [0, 3, 6, 10, 13],
+  }
+  
+  key.innerHTML = notes.map(key => `<option value="${key}">${key}</option>`).join('');
+  chord.innerHTML = Object.keys(chords).map(key => `<option value="${key}">${key}</option>`).join('');
+  
+  function getChord(key, chord) {
+    const index = notes.indexOf(key);
+    return chords[chord].map(note => getNote(note + index))
+  }
+
+  function getNote(N) {
+    const key = N % 12;
+    const note = notes[key < 0 ? 12 + key : key];
+    const octave = Math.ceil(4 + (N / 12)); /* 4 is octave of root, 440 */
+    return {
+      freq: getHz(N),
+      midi: N + 69, /* A4 === MIDI note number 69 */
+      note,
+      octave: note === 'B' || note === 'A#' ? octave - 1 : octave
+    }
+  }
+
+  app.addEventListener('change', () => {
+    const notes = getChord(key.value, chord.value);
+    playChord(app, notes)
+  })
+
+  function playChord(app, notes) {
+    /* Remove 'keydown'-classes for any selected note */
+    app.querySelectorAll('.keydown').forEach(key => key.classList.remove('keydown'))
+    gainNode.gain.value = 1 / notes.length
+    notes.forEach(note => {
+      const key = app.elements[`midi_${note.midi}`]
+      key.classList.add('keydown')
+      const oscNode = createOscillator(note.freq)
+      oscNode.start(0)
+      oscNode.stop(audioCtx.currentTime + 1.5)
+      gainNode.gain.setTargetAtTime(0, 0.75, 0.25)
+    })
+  }
+
+  app.addEventListener('submit', function(event) {
+    event.preventDefault();
+  })
+
+  document
+    .addEventListener("DOMContentLoaded", function() {
+      var elems = document.querySelectorAll("select");
+      var instances = M.FormSelect.init(elems);
+    });
+
+</script>
