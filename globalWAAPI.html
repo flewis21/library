@@ -20,43 +20,48 @@
     notemap.delete(key.name)
   }
 
-  keys.forEach(key => {
-    key.addEventListener('pointerdown', event => {
+  // Keys from ...
+  // keys
+  freqs(-48, 40).forEach(key => {
+    // key.addEventListener('pointerdown'
+    key.addEventListener("click", event => {
       noteon(event.target, [{freq: event.target.dataset.freq}])
     })
     key.addEventListener('pointerup', event => { noteoff(event.target) })
     key.addEventListener('pointerleave', event => { noteoff(event.target) })
   })
 
-  if (navigator.requestMIDIAccess) {
-    navigator.requestMIDIAccess().then(onMIDISuccess, onMIDIError);
-  };
+  // if (navigator.requestMIDIAccess) {
+    // navigator.requestMIDIAccess()
+      // .then(onMIDISuccess)
+      // .catch(onMIDIError);
+  // };
 
-  const onMIDISuccess = (midiAccess) => {
-    for (var input of midiAccess.inputs.values()) input.onmidimessage = getMIDIMessage;
-  }
+  // const onMIDISuccess = (midiAccess) => {
+    // for (var input of midiAccess.inputs.values()) input.onmidimessage = getMIDIMessage;
+  // }
 
-  const onMIDIError = () => console.log('Could not access your MIDI devices.');
+  // const onMIDIError = () => console.log('Could not access your MIDI devices.');
 
-  const getMIDIMessage = message => {
-    const [command, note, velocity] = message.data;
-    switch (command) {
-      case 144: // on
-        if (velocity > 0) {
-          console.log('note on')
-          /* NOTE ON */
-          const event = new CustomEvent('noteon', { detail: { note, velocity }});
-          element.dispatchEvent(event)
-        }
-      break;
-      case 128: // off
-        console.log('note off');
-        /* NOTE OFF */
-        const event = new CustomEvent('noteoff', { detail: { note }});
-        element.dispatchEvent(event)
-      break;
-    }
-  }
+  // const getMIDIMessage = message => {
+    // const [command, note, velocity] = message.data;
+    // switch (command) {
+      // case 144: // on
+        // if (velocity > 0) {
+          // console.log('note on')
+          // /* NOTE ON */
+          // const event = new CustomEvent('noteon', { detail: { note, velocity }});
+          // element.dispatchEvent(event)
+        // }
+      // break;
+      // case 128: // off
+        // console.log('note off');
+        // /* NOTE OFF */
+        // const event = new CustomEvent('noteoff', { detail: { note }});
+        // element.dispatchEvent(event)
+      // break;
+    // }
+  // }
 
   midi.addEventListener('noteon', (event) => {
     const note = midi.elements[`midi_${event.detail.note}`]

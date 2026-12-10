@@ -2414,11 +2414,12 @@ var renderTemplate = function(blob, argsObject, title) {
                     <a id="caller" href="javascript:void(0)" target="_top">update</a>
                   </nav>
                   <div class="synth white">
-                    <span><h3>88 Key Board</h3></span>
+                    <pre id="output">Requesting MIDI access...</pre>
+                    <div class="justify-content"><span><h3>88 Key Board</h3></span></div>
                     <form id="app">
                       <fieldset>
-                        <label><strong>Key:</strong><select id="key"></select></label>
-                        <label><strong>Chord:</strong><select id="chord"></select></label>
+                        <div class="float-left"><label><strong>Key:</strong><select id="key"></select></label></div>
+                        <div class="float-right"><label><strong>Chord:</strong><select id="chord"></select></label></div>
                       </fieldset>
                       <div id="kb88" class="kb"></div>
                     </form>

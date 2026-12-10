@@ -22,6 +22,8 @@
   const input = document.getElementById("artiicleIndex");
   const suggestionsDiv = document.getElementById("artiicleIndexSuggestions");
   document.addEventListener("DOMContentLoaded", function() {
+    input.disabled = true
+    input.blur();
     // Client-side code
     const localSuggestionsCache = {};
     const remoteSuggestionsCache = {};
@@ -47,6 +49,7 @@
 
     serverside("getVI", [])
       .then((response) => {
+        // input.value = localStorage?.getItem("ssSearch")
         // let openYTPlayer = document.getElementById("mainUjpg");
         // openYTPlayer.click();
         // Rename 'vidIds' to 'response' or 'payload' to avoid confusion
@@ -235,7 +238,7 @@
         //         break
         //       }
         //     }
-        //     input.value = String(query).slice(Math.floor(Math.random() * String(query).length)).slice(0,2);
+            // input.value = localStorage?.getItem("ssSearch");//String(query).slice(Math.floor(Math.random() * String(query).length)).slice(0,2);
         //     // let openYTPlayer = document.getElementById("mainUjpg");
         //     // openYTPlayer.click();
         //     redirect(String(query), reUrlList);
@@ -1280,7 +1283,7 @@
                                   // suggestionsDiv.appendChild(div);
                                   console.error("getVIVals execution error " + err.stack);
                                   // if (temporaryList?.length > 0) {
-                                    serverside("driveManager", [String(query)]);
+                                    // serverside("driveManager", [String(query)]);
                                     contentList?.forEach((key, index) => {
                                       if (index === rndContentIndex) {
                                         // console.log("event: temporaryList?.forEach((key) ran with - ", JSON.stringify(key));
@@ -1368,11 +1371,21 @@
                                         div.addEventListener('click', () => {
                                           contentList?.forEach((content, index) => {
                                             console.log("event: contentAvailable?.forEach ran with - ", content);
+                                            let rgContent = false;
                                             if (typeof content === "string") {
-                                              window.open(content, "_blank");
+                                              if (content?.indexOf(againContent) > -1) {
+                                                rgContent = true;
+                                                if (rgContent) {
+                                                  window.open(content, "_blank");
+                                                }
+                                              }
+                                              else {
+                                                if (content?.indexOf(againContent) === -1) {
+                                                  rgContent = false;
+                                                }
+                                              }
                                             }
                                             else {
-                                              let rgContent = false;
                                               if (typeof content === "object") {
                                                 if (!Array.isArray(content)) {
                                                   for (let key in content) {
@@ -1394,23 +1407,24 @@
                                               }
                                             }
                                           });
-                                          homePage
-                                          .then((load) => {
-                                            let linkFollow = document.createElement("a");
-                                            linkFollow.href = load.data + "?func=classFiles&args=" + query;
-                                            console.log("the match: " + linkFollow.href);
-                                            linkFollow.id = "linkFOLLOW";
-                                            linkFollow.target = "_self";
-                                            linkFollow.rel = "noopener noreferrer";
-                                            document.body.appendChild(linkFollow);
-                                            document.getElementById("linkFOLLOW").click();
-                                            document.getElementById("linkFOLLOW").remove();
-                                          })
-                                          .catch((fail) => {
-                                            console.log("Failed to load ", fail);
-                                            input.disabled = false;
-                                            input.focus();
-                                          });
+                                          // homePage
+                                          // .then((load) => {
+                                          //   localStorage.setItem("ssSearch", query);
+                                          //   let linkFollow = document.createElement("a");
+                                          //   linkFollow.href = load.data + "?func=lFManager&args=" + query;
+                                          //   console.log("the match: " + linkFollow.href);
+                                          //   linkFollow.id = "linkFOLLOW";
+                                          //   linkFollow.target = "_self";
+                                          //   linkFollow.rel = "noopener noreferrer";
+                                          //   document.body.appendChild(linkFollow);
+                                          //   document.getElementById("linkFOLLOW").click();
+                                          //   document.getElementById("linkFOLLOW").remove();
+                                          // })
+                                          // .catch((fail) => {
+                                          //   console.log("Failed to load ", fail);
+                                          //   input.disabled = false;
+                                          //   input.focus();
+                                          // });
                                         });
                                         suggestionsDiv.appendChild(div);
                                       // }
@@ -2768,6 +2782,7 @@
                             // localStorage.setItem("ssSearch", "");
                             homePage
                             .then((load) => {
+                              localStorage.setItem("ssSearch", query);
                               let linkFollow = document.createElement("a");
                               linkFollow.href = load.data + "?func=driveManager&args=" + query;
                               console.log("the match: " + linkFollow.href);
@@ -3061,23 +3076,24 @@
                                 }
                               }
                             });
-                            homePage
-                            .then((load) => {
-                              let linkFollow = document.createElement("a");
-                              linkFollow.href = load.data + "?func=classFiles&args=" + query;
-                              console.log("the match: " + linkFollow.href);
-                              linkFollow.id = "linkFOLLOW";
-                              linkFollow.target = "_self";
-                              linkFollow.rel = "noopener noreferrer";
-                              document.body.appendChild(linkFollow);
-                              document.getElementById("linkFOLLOW").click();
-                              document.getElementById("linkFOLLOW").remove();
-                            })
-                            .catch((fail) => {
-                              console.log("Failed to load ", fail);
-                              input.disabled = false;
-                              input.focus();
-                            });
+                            // homePage
+                            // .then((load) => {
+                            //   localStorage.setItem("ssSearch", query);
+                            //   let linkFollow = document.createElement("a");
+                            //   linkFollow.href = load.data + "?func=lFManager&args=" + query;
+                            //   console.log("the match: " + linkFollow.href);
+                            //   linkFollow.id = "linkFOLLOW";
+                            //   linkFollow.target = "_self";
+                            //   linkFollow.rel = "noopener noreferrer";
+                            //   document.body.appendChild(linkFollow);
+                            //   document.getElementById("linkFOLLOW").click();
+                            //   document.getElementById("linkFOLLOW").remove();
+                            // })
+                            // .catch((fail) => {
+                            //   console.log("Failed to load ", fail);
+                            //   input.disabled = false;
+                            //   input.focus();
+                            // });
                           });
                           suggestionsDiv.appendChild(div);
                         // }
@@ -3100,25 +3116,26 @@
                       fetchResults(personalizedList);
                       // redirect(personalizedList, reUrlList);
                     }
-                    else {
-                      homePage
-                      .then((load) => {
-                        let linkFollow = document.createElement("a");
-                        linkFollow.href = load.data + "?func=classFiles&args=" + query;
-                        console.log("the match: " + linkFollow.href);
-                        linkFollow.id = "linkFOLLOW";
-                        linkFollow.target = "_self";
-                        linkFollow.rel = "noopener noreferrer";
-                        document.body.appendChild(linkFollow);
-                        document.getElementById("linkFOLLOW").click();
-                        document.getElementById("linkFOLLOW").remove();
-                      })
-                      .catch((fail) => {
-                        console.log("Failed to load ", fail);
-                        input.disabled = false;
-                        input.focus();
-                      });
-                    }
+                    // else {
+                    //   homePage
+                    //   .then((load) => {
+                    //     localStorage.setItem("ssSearch", query);
+                    //     let linkFollow = document.createElement("a");
+                    //     linkFollow.href = load.data + "?func=lFManager&args=" + query;
+                    //     console.log("the match: " + linkFollow.href);
+                    //     linkFollow.id = "linkFOLLOW";
+                    //     linkFollow.target = "_self";
+                    //     linkFollow.rel = "noopener noreferrer";
+                    //     document.body.appendChild(linkFollow);
+                    //     document.getElementById("linkFOLLOW").click();
+                    //     document.getElementById("linkFOLLOW").remove();
+                    //   })
+                    //   .catch((fail) => {
+                    //     console.log("Failed to load ", fail);
+                    //     input.disabled = false;
+                    //     input.focus();
+                    //   });
+                    // }
                   }
                 }
               }
@@ -3519,7 +3536,7 @@
                     homePage
                     .then((load) => {
                       let linkFollow = document.createElement("a");
-                      linkFollow.href = load.data + "?func=classFiles&args=" + input?.value;
+                      linkFollow.href = load.data + "?func=lFManager&args=" + input?.value;
                       console.log("the match: " + linkFollow.href);
                       linkFollow.id = "linkFOLLOW";
                       linkFollow.target = "_self";

@@ -1,45 +1,45 @@
 <script>
 
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)
-  const gainNode = audioCtx.createGain()
-  const notemap = new Map();
-  gainNode.connect(audioCtx.destination);
+  // const audioCtx = new (window.AudioContext || window.webkitAudioContext)
+  // const gainNode = audioCtx.createGain()
+  // const notemap = new Map();
+  // gainNode.connect(audioCtx.destination);
 
-  function createOscillator(freq) {
-    const oscNode = audioCtx.createOscillator()
-    oscNode.type = 'triangle'
-    oscNode.frequency.value = freq
-    oscNode.connect(gainNode)
-    return oscNode
-  }
+  // function createOscillator(freq) {
+  //   const oscNode = audioCtx.createOscillator()
+  //   oscNode.type = 'triangle'
+  //   oscNode.frequency.value = freq
+  //   oscNode.connect(gainNode)
+  //   return oscNode
+  // }
 
-  const getHz = (N = 0) => 440 * Math.pow(2, N / 12);
+  // const getHz = (N = 0) => 440 * Math.pow(2, N / 12);
   const notes = ['A','A#','B','C','C#','D','D#','E','F','F#','G','G#'];  
 
-  const freqs = (start, end) => {
-  let black = 0,
-    white = -2;
-  return Array(end - start)
-    .fill()
-    .map((_, i) => {
-      const key = (start + i) % 12;
-      const note = notes[key < 0 ? 12 + key : key];
-      const octave = Math.ceil(4 + (start + i) / 12);
-      if (i === 0 && note === "C") black = -3;
-      note.includes("#")
-        ? ((black += 3), ["C#", "F#"].includes(note) 
-        && (black += 3))
-        : (white += 3);
+  // const freqs = (start, end) => {
+  // let black = 0,
+  //   white = -2;
+  // return Array(end - start)
+  //   .fill()
+  //   .map((_, i) => {
+  //     const key = (start + i) % 12;
+  //     const note = notes[key < 0 ? 12 + key : key];
+  //     const octave = Math.ceil(4 + (start + i) / 12);
+  //     if (i === 0 && note === "C") black = -3;
+  //     note.includes("#")
+  //       ? ((black += 3), ["C#", "F#"].includes(note) 
+  //       && (black += 3))
+  //       : (white += 3);
 
-      return {
-        note,
-        freq: getHz(start + i),
-        octave: note === "B" || note === "A#" 
-        ? octave - 1 : octave,
-        offset: note.includes("#") ? black : white,
-      };
-    });
-  };
+  //     return {
+  //       note,
+  //       freq: getHz(start + i),
+  //       octave: note === "B" || note === "A#" 
+  //       ? octave - 1 : octave,
+  //       offset: note.includes("#") ? black : white,
+  //     };
+  //   });
+  // };
   
   const chords = {
     'Major triad': [0, 4, 7],
@@ -67,9 +67,16 @@
     'Diminished ninth': [0, 3, 6, 10, 14],
     'Diminished minor ninth': [0, 3, 6, 10, 13],
   }
-  
+
+
+  // const renderKeys = (data) => data.map(key => `<option value="${key}">${key}</option>`).join('');
+  // const renderChords = (data) => data.map(key => `<option value="${key}">${key}</option>`).join('');
+  // const key = document.getElementById("key");
+  // const chord = document.getElementById("chord");
   key.innerHTML = notes.map(key => `<option value="${key}">${key}</option>`).join('');
   chord.innerHTML = Object.keys(chords).map(key => `<option value="${key}">${key}</option>`).join('');
+  // instances[0].innerHTML = renderKeys(notes);
+  // instances[1].innerHTML = renderChords(Object.keys(chords));
   
   function getChord(key, chord) {
     const index = notes.indexOf(key);
@@ -89,8 +96,10 @@
   }
 
   app.addEventListener('change', () => {
+    // key.innerHTML = notes.map(key => `<option value="${key}">${key}</option>`).join('');
+    // chord.innerHTML = Object.keys(chords).map(key => `<option value="${key}">${key}</option>`).join('');
     const notes = getChord(key.value, chord.value);
-    playChord(app, notes)
+    playChord(app, notes);
   })
 
   function playChord(app, notes) {
@@ -110,11 +119,5 @@
   app.addEventListener('submit', function(event) {
     event.preventDefault();
   })
-
-  document
-    .addEventListener("DOMContentLoaded", function() {
-      var elems = document.querySelectorAll("select");
-      var instances = M.FormSelect.init(elems);
-    });
 
 </script>

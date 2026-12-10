@@ -2489,6 +2489,8 @@ const remove_iframe_clicks_rt = HtmlService.createHtmlOutputFromFile("removeIfra
 //     </script>
 // `);
 
+const request_midi_access = HtmlService.createHtmlOutputFromFile("globalMidiAccess");
+
 const rouge_clicks = HtmlService.createHtmlOutputFromFile("rougeClicks");
 // (
 //   `
@@ -3245,7 +3247,7 @@ class StyleHtml {
       `${desktop_container.getContent() + mobile_section.getContent() + responsive_section.getContent() + nav_middle_nav.getContent() + nav_middle_search_box_input.getContent() + nav_middle_search_box.getContent() + nav_left_menu_ico.getContent() + nav_left_logo.getContent() + nav_right_user_ico.getContent() + nav_right_img.getContent() + flex_div.getContent() + index_beta.getContent() + index_beta_color.getContent() + index_beta_color_box_shadow.getContent() + json_input.getContent()}`,
     );
     this.runIt = HtmlService.createHtmlOutput(
-      `${y_t_player.getContent() + custom_stream_player.getContent() + collapse_menu.getContent() + domain_lookup.getContent() + domain_submit.getContent() + document_ready_select.getContent() + js_query.getContent() + materialize_js.getContent() + luxon_js.getContent() + tabulator_js.getContent() + next_clicked_video.getContent() + busy_calendar.getContent() + iframe_query.getContent() + virtual_piano.getContent()}`
+      `${y_t_player.getContent() + custom_stream_player.getContent() + collapse_menu.getContent() + domain_lookup.getContent() + domain_submit.getContent() + document_ready_select.getContent() + js_query.getContent() + materialize_js.getContent() + luxon_js.getContent() + tabulator_js.getContent() + next_clicked_video.getContent() + busy_calendar.getContent() + iframe_query.getContent() + virtual_piano.getContent() + request_midi_access.getContent()}`
     );
     this.abcIt = HtmlService.createHtmlOutput(
       `

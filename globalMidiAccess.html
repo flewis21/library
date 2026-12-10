@@ -1,0 +1,88 @@
+<script>
+
+  // const audioCtx = new (window.AudioContext || window.webkitAudioContext)
+  // const gainNode = audioCtx.createGain()
+  // const notemap = new Map();
+  // gainNode.connect(audioCtx.destination);
+
+  // function createOscillator(freq) {
+  //   const oscNode = audioCtx.createOscillator()
+  //   oscNode.type = 'triangle'
+  //   oscNode.frequency.value = freq
+  //   oscNode.connect(gainNode)
+  //   return oscNode
+  // }
+
+  // Check if Web MIDI API is supported
+  if (navigator.requestMIDIAccess) {
+    navigator.requestMIDIAccess()
+      .then(onMIDISuccess)
+      .catch(onMIDIFailure);
+  } else {
+    document.getElementById('output').textContent =
+      'Web MIDI API is not supported in this browser.';
+  }
+
+  function onMIDISuccess(midiAccess) {
+    console.log("midi access", midiAccess);
+    // If and when midi access is granted then loop over available inputs listening for messages.
+    const inputs = midiAccess.inputs.values();
+    console.log("Midi inputs available", inputs);
+    for (let input of inputs) {
+      input.onmidimessage = getMIDIMessage;
+    } 
+
+    let outputText = 'MIDI Access Granted\n\n';
+    // outputText += '--- INPUT DEVICES ---\n';
+    // midiAccess.inputs.forEach((input) => {
+      // outputText += `ID: ${input.id}\nName: ${input.name}\nManufacturer: ${input.manufacturer}\n\n`;
+    //   console.log(`ID: ${input.id}\nName: ${input.name}\nManufacturer: ${input.manufacturer}\n\n`);
+    // });
+
+    // outputText += '--- OUTPUT DEVICES ---\n';
+    // midiAccess.outputs.forEach((output) => {
+      // outputText += `ID: ${output.id}\nName: ${output.name}\nManufacturer: ${output.manufacturer}\n\n`;
+    //   console.log(`ID: ${output.id}\nName: ${output.name}\nManufacturer: ${output.manufacturer}\n\n`)
+    // });
+
+    document.getElementById('output').textContent = outputText;
+  }
+
+  function onMIDIFailure(err) {
+    document.getElementById('output').textContent =
+      'Failed to get MIDI access: ' + err;
+  }
+
+  function getMIDIMessage(message) {
+    // console.log("Midi message", message);
+    // if (!isAudioContextStarted) {
+    //   console.warn(
+    //     "AudioContext has not been started yet. Please click on the document to start it."
+    //   )
+    //   return;
+    // }
+    const command = message.data[0];
+    const note = message.data[1];
+    const velocity = message.data?.length > 2? message.data[2]:0;
+
+    switch(command) {
+      case 144: //noteOn
+        if (velocity > 0) {
+          noteOn(note, velocity);
+        }
+        else {
+          if (velocity == 0) {
+            noteOff(note);
+          }
+        }
+        break;
+      case 128: //noteOff
+        noteOff(note);
+        break;
+
+      // Handle store MiDI message here
+    }
+  }
+
+
+</script>
