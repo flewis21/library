@@ -13,21 +13,202 @@
   //   return oscNode
   // }
 
-  // Check if Web MIDI API is supported
-  if (navigator.requestMIDIAccess) {
-    navigator.requestMIDIAccess()
-      .then(onMIDISuccess)
-      .catch(onMIDIFailure);
-  } else {
-    document.getElementById('output').textContent =
-      'Web MIDI API is not supported in this browser.';
+  // Robust entry point. Handles "API missing" and "API refused" seperately,
+  // because they need different UI.
+  function openMidi({sysex = false} = {}) {
+    return new Promise((resolve, reject) => {
+      // Check if Web MIDI API is supported
+      if (!("requestMIDIAccess" in navigator)) {
+        reject({ ok: false, reason: "unsupported" });
+      }
+      try {
+        const access = navigator.requestMIDIAccess({ sysex });
+        if (access) {
+          access
+            .then(onMIDISuccess)
+            .catch(onMIDIFailure);
+        } 
+        else {
+          document.getElementById('output').textContent =
+            'Web MIDI API is not supported in this browser.';
+        }
+        resolve({ ok: true, access });
+      }
+      catch(err) {
+        // SecurityError.    -> permission denied by the user or policy
+        // NotSupportedError -> no MIDI subsystem available on this platform
+        reject({ ok: false, reason: err.name, error: err })
+      }
+    })
   }
 
+  openMidi()
+    .then((result) => {
+      result.access
+        .then((fin) => {
+          console.log("MIDI ready. Outputs", fin.outputs.size);
+
+          let midiInput = false;
+          let out = false;
+          let savedInputId = false;
+          let savedOutputId = false;
+          const outs = document.getElementById('outs');
+
+          function refresh() {
+            const prev = outs.value;
+            const options = [];
+            for (const port of fin.outputs.values()) {
+              const opt = document.createElement('option');
+              opt.value = port.id;
+              opt.textContent = port.name + (port.state === 'connected' ? '' : ' (gone)');
+              options.push(opt);
+            }
+            outs.replaceChildren(...options);
+            if ([...fin.outputs.keys()].includes(prev)) outs.value = prev;
+            output = fin.outputs.get(outs.value) ?? null;
+          }
+
+          outs.addEventListener('change', () => { output = fin.outputs.get(outs.value); });
+
+          function listPorts(access) {
+            const rows = [];
+            for (const port of [...access.inputs.values(), ...access.outputs.values()]) {
+              if (!savedOutputId && port.type === "output") {
+                savedOutputId = port.id
+                out = port;
+              }
+              if (!savedInputId && port.type === "input") {
+                savedInputId = port.id
+                midiInput = port;
+              }
+              rows.push({
+                id: port.id,
+                name: port.name ?? "(unnamed)",
+                maker: port.manufacturer || "-",
+                type: port.type,             // "input" | 'output'
+                state: port.state,           // "connected" | "disconnected"
+                connection: port.connection, // "open" | "closed" | "pending"
+              })
+            }
+            console.table(rows);
+            return rows;
+          }
+          listPorts(fin);
+
+          fin.addEventListener("statechange", (event) => {
+            const port = event.port;
+            console.log(`${port.type} "${port.name}" is now ${port.state} / ${port.connection}`);
+
+            // Re-render the picker. Do NOT trust any cached port object here.
+            // renderDevicePicker(fin);
+
+            // If the user's saved device just came back, re-bind to it.
+            if (port.id === savedOutputId && port.state === "connected") {
+              // bindOutput(port)
+            }
+          })
+
+          const NOTE_ON  = 0x90;
+          const NOTE_OFF = 0x80;
+          const CC       = 0xB0;
+
+          function noteOn(out, channel, note, velocity, when = 0) {
+            out.send([NOTE_ON | (channel & 0x0f), note & 0x7f, velocity & 0x7f], when);
+          }
+
+          function noteOff(out, channel, note, when = 0) {
+            out.send([NOTE_OFF | (channel & 0x0f), note & 0x7f, 0], when);
+          }
+
+          function controlChange(out, channel, cc, value, when = 0) {
+            out.send([CC | (channel & 0x0f), cc & 0x7f, value & 0x7f], when);
+          }
+
+          // Play a C Major triad for 400ms, scheduled rather than timed with setTimeout.
+          const now = performance.now();
+
+          for (const n of [60, 64, 67]) {
+            noteOn(out, 0, n, 100, now + 10);
+            noteOff(out, 0, n, now + 410);
+          }
+
+          // Lookahead scheduler: emit MIDI 100 ms ahead of real time, 25 ms at a time.
+          const LOOKAHEAD_MS = 100;
+          const TICK_MS = 25;
+
+          let nextNoteTime = performance.now();
+          let step = 0;
+          const stepMs = (60000 / 120) / 4;   // 16ths at 120 BPM
+
+          function scheduler(out) {
+            const horizon = performance.now() + LOOKAHEAD_MS;
+            while (nextNoteTime < horizon) {
+              if (step % 4 === 0) {
+                out.send([0x99, 36, 110], nextNoteTime);          // kick, channel 10
+                out.send([0x89, 36, 0],   nextNoteTime + 30);
+              }
+              nextNoteTime += stepMs;
+              step = (step + 1) % 16;
+            }
+            setTimeout(() => scheduler(out), TICK_MS);
+          }
+
+          function listen(input, onEvent) {
+            input.addEventListener('midimessage', (msg) => {
+              const [status, d1, d2] = msg.data;
+              const type = status & 0xf0;
+              const channel = (status & 0x0f) + 1;
+
+              if (type === 0x90 && d2 > 0) {
+                onEvent({ kind: 'noteon', channel, note: d1, velocity: d2, at: msg.timeStamp });
+              }
+              else {
+                if (type === 0x80 || (type === 0x90 && d2 === 0)) {
+                  onEvent({ kind: 'noteoff', channel, note: d1, at: msg.timeStamp });
+                }
+                else {
+                  if (type === 0xb0) {
+                    onEvent({ kind: 'cc', channel, controller: d1, value: d2, at: msg.timeStamp });
+                  }
+                  else {
+                    if (type === 0xe0) {
+                      onEvent({ kind: 'pitchbend', channel, value: (d2 << 7) | d1, at: msg.timeStamp });
+                    }
+                  }
+                }
+              }
+            });
+          }
+
+          // Universal Non-Realtime Identity Request - the safest sysex probe there is.
+          // F0 7E  06 01 F7, with 0x7F as the "all devices" broadcast id.
+          function identityRequest(out) {
+            out.send([0xF0, 0x7E, 0x7F, 0x06, 0x01, 0xF7]);
+          }
+
+          // The reply arrives on the matching input as one long sysex message.
+          input.addEventListener('midimessage', (msg) => {
+            if (msg.data[0] === 0xF0 && msg.data[1] === 0x7E && msg.data[3] === 0x06) {
+              console.log('Identity reply:', [...msg.data].map(b => b.toString(16)));
+            }
+          });
+
+        })
+    })
+    .catch((err) => {
+      console.warn("No MIDI", err);
+    });
+
+
   function onMIDISuccess(midiAccess) {
-    console.log("midi access", midiAccess);
+    // console.log("midi access", midiAccess);
     // If and when midi access is granted then loop over available inputs listening for messages.
     const inputs = midiAccess.inputs.values();
-    console.log("Midi inputs available", inputs);
+    // console.log("Midi inputs available", inputs);
+    midiAccess.onstatechange = (event) => {
+      // Print infomation about the (dis)connected MIDI controller
+      console.log(event.port.name, event.port.manufacturer, event.port.state);
+    }
     for (let input of inputs) {
       input.onmidimessage = getMIDIMessage;
     } 
@@ -68,16 +249,16 @@
     switch(command) {
       case 144: //noteOn
         if (velocity > 0) {
-          noteOn(note, velocity);
+          // noteOn(note, velocity);
         }
         else {
           if (velocity == 0) {
-            noteOff(note);
+            // noteOff(note);
           }
         }
         break;
       case 128: //noteOff
-        noteOff(note);
+        // noteOff(note);
         break;
 
       // Handle store MiDI message here

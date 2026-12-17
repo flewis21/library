@@ -253,7 +253,7 @@ function freqP(t, v) {
         },
 
         htmlArray: [
-          "Untitled",
+          // "Untitled",
           "uiAccess",
           // "theWorks",
           // "theRoll",
@@ -267,8 +267,8 @@ function freqP(t, v) {
           // "cGWI",
           // "proMedia",
           "epaWebsite",
-          "callBack",
-          "oddChances",
+          // "callBack",
+          // "oddChances",
           "jsGame",
           "checkOnDay",
           "userInterfaceAccess",

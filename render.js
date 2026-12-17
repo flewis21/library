@@ -2415,6 +2415,7 @@ var renderTemplate = function(blob, argsObject, title) {
                   </nav>
                   <div class="synth white">
                     <pre id="output">Requesting MIDI access...</pre>
+                    <pre id="outs"></pre>
                     <div class="justify-content"><span><h3>88 Key Board</h3></span></div>
                     <form id="app">
                       <fieldset>
