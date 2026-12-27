@@ -1,10 +1,11 @@
 <script>
   let iframeHTML = null;
   let fullList = [];
-  let againCap = null;
+  let againCap = false;
   let matchesToReturn = null;
   let allMatchesAvailable = [];
-  let searchIntent = null;
+  let searchIntent = false;
+  let list = false;
   const localSuggestionsCache = {};
   const tag = document.createElement("script");
   tag.src = "https://www.youtube.com/iframe_api";
@@ -53,17 +54,20 @@
     });
   }
   function myPlay() {
-    let list = null;
-    list = allMatchesAvailable[Math.floor(Math.random() * Math.floor(allMatchesAvailable.length))];
-    localStorage.setItem("ytSearch", list);
-    return list
+    return allMatchesAvailable[Math.floor(Math.random() * Math.floor(allMatchesAvailable.length))];
   }
+  list = myPlay();
   if (!againCap) {
     // localStorage.setItem("ytSearch", myPlay())
-    againCap = localStorage.getItem("ytSearch");
-    if (!againCap) {
-      loadPlaylist();
+    let ytTmp = localStorage.getItem("ytSearch")
+    if (ytTmp) {
       againCap = localStorage.getItem("ytSearch");
+    }
+    else {
+      if (!ytTmp) {
+        loadPlaylist();
+        againCap = localStorage.getItem("ytSearch");
+      }
     }
   }
   let ctr = 0;
@@ -152,16 +156,16 @@
         setTimeout(2000, playVideo)
         // playVideo();
       } else if (event.data == YT.PlayerState.ENDED) {
-        stopVideo();
+        changeBorderColor(event.data);
+        // stopVideo();
         localStorage.setItem("ytSearch", "");
         loadPlaylist();
-        changeBorderColor(event.data);
         setShuffle();
         // playVideo();
         // setShuffle();
         nextVideo();
-        setTimeout(2000, nextVideo);
-        setTimeout(2000, playVideo);
+        // setTimeout(2000, nextVideo);
+        // setTimeout(2000, playVideo);
       } else if (event.data == YT.PlayerState.PAUSED) {
         changeBorderColor(event.data);
       } else if (event.data == YT.PlayerState.BUFFERING) {
@@ -261,7 +265,7 @@
       }
     }
     function loadPlaylist() {
-      myPlay();
+      localStorage.setItem("ytSearch", list);
       if (iframePlayer && iframePlayer.loadPlaylist) {
         iframePlayer.loadPlaylist({
           listType: 'playlist',

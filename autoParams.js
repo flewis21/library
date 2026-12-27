@@ -63,6 +63,7 @@ function funcHandle(e) {
       let tempObj = {};
       let tempForm = false;
       let tempUrlData = false;
+      let vectDB = {};
       let payLoad;
       let htmlArray = autoGlobe.functionRegistry.getHtmlList();
       let rndHtmlIndex = Math.floor(Math.random() * Math.floor(htmlArray.length));
@@ -72,6 +73,9 @@ function funcHandle(e) {
       let funcTres0Index;
       let funcTresIndex;
       let htAml;
+      let rndEAP;
+      let rndEAO;
+      let objData;
       let options = {
         muteHttpExceptions: true,
       };
@@ -82,6 +86,7 @@ function funcHandle(e) {
 
       // Logging
       if (!e) {
+        vectDB.event = [{1: e}];
         // let rndCustomer = autoGlobe.customOrder[autoGlobe.numVarRnd];
         // this.rndCustomer = rndCustomer;
         // let customGroup = autoGlobe.functionRegistry.fileList.map((customerWk1) => {
@@ -148,28 +153,42 @@ function funcHandle(e) {
         //     :
         //     rndE = new IsMapped(mapArr, []).mapKeys
         if (tempObj?.parameters?.length > 0) {
+          vectDB.tempObj = [{9: tempObj}];
+          vectDB.tempObjParameters = [{9: tempObj.parameters}];
           rndE = freqP(mapArr, [...tempObj?.parameters]).mapKeys;
         }
         else {
+          vectDB.tempObj = [{9: tempObj}];
+          vectDB.tempObjParameters = [{1: tempObj.parameters}];
           rndE = freqP(mapArr, []).mapKeys;
         }
         console.log("rndE = " + JSON.stringify(rndE), executed++);
       }
       else {
         if (e && !e.parameter) {
+          vectDB.event = [{9: e}];
+          vectDB.eventParameter = [{1: e.parameter}];
           tempObj = misStC(e);
           mapArr[tempObj?.argsObject?.func || autoGlobe.func] = [];
           if (tempObj?.argsObject?.args) {
+            vectDB.tempObj = [{9: tempObj}];
+            vectDB.tempObjArgsObject = [{9: tempObj.argsObject}];
+            vectDB.tempObjArgsObjectArgs = [{9: tempObj.argsObject.args}];
             rndE = freqP(mapArr, [...tempObj?.argsObject?.args] || [autoGlobe.func]).mapKeys;
           }
           else {
+            vectDB.tempObj = [{9: tempObj}];
+            vectDB.tempObjArgsObject = [{9: tempObj.argsObject}];
+            vectDB.tempObjArgsObjectArgs = [{1: tempObj.argsObject.args}];
             rndE = freqP(mapArr, []).mapKeys;
           }
           console.log("rndE = " + JSON.stringify(rndE), executed++);
         }
         else {
           if (e && e.parameter) {
-            let objData = Object.keys(e.parameter);
+            vectDB.event = [{9: e}];
+            vectDB.eventParameter = [{9: e.parameter}];
+            objData = Object.keys(e.parameter);
             if (false) {
               if (objData) {
                 this.objData = objData;
@@ -177,6 +196,7 @@ function funcHandle(e) {
             }
             console.log("objData = " + e.parameter[objData[0]], objData);
             if (objData.length === 0) {
+              vectDB.objData = [{1: objData}];
               mapArr[tempObj?.name || autoGlobe.func] = [];
               // if (tempObj?.parameters) {
               // }
@@ -197,7 +217,8 @@ function funcHandle(e) {
               }
               else {
                 if (typeof rndE === "object" && rndE !== null) {
-                  let rndEAP = Object.values(rndE);
+                  rndEAO = Object.keys(rndE);
+                  rndEAP = Object.values(rndE);
                   if (true) {
                     
                   }
@@ -205,6 +226,7 @@ function funcHandle(e) {
                     this.rndEAP = rndEAP;
                   }
                   if (rndEAP && rndEAP.length > 0) {
+                    vectDB.rndEAP = [{9: rndEAP}];
                     e = objectOfS(
                       ["parameter"],
                       [
@@ -217,6 +239,7 @@ function funcHandle(e) {
                     );
                   } 
                   else {
+                    vectDB.rndEAP = [{1: rndEAP}];
                     e = objectOfS(
                       ["parameter"],
                       [
@@ -246,7 +269,10 @@ function funcHandle(e) {
             }
             else {
               if (objData.length > 0) {
+                vectDB.objData = [{9: objData}];
                 if (objData.indexOf("file") > -1) {
+                  vectDB.objData = [{9: objData}];
+                  vectDB.eventParameterFile = [{9: e.parameter["file"]}];
                   console.log(">>> [LIBRARY] LIBRARY REQUEST: " + JSON.stringify(e));
                   console.log(
                     "Determined that funcTres execution is requested! \n" +
@@ -260,6 +286,9 @@ function funcHandle(e) {
                       if (Array.isArray(funcTres)) {
                         firstArg = funcTres[0];
                         if (htmlArray.includes(firstArg)) {
+                          vectDB.objData = [{9: objData}];
+                          vectDB.eventParameterFile = [{9: e.parameter["file"]}];
+                          vectDB.firstArg = [{9: firstArg}];
                           funcTres0Index = htmlArray.findIndex(function (element) {
                             return element === firstArg;
                           });
@@ -276,17 +305,25 @@ function funcHandle(e) {
                       }
                     }
                     if (!htmlTresArg) {
+                      vectDB.objData = [{9: objData}];
+                      vectDB.eventParameterFile = [{9: e.parameter["file"]}];
+                      vectDB.firstArg = [{1: firstArg}];
                       try{
                         payLoad = {};
                         payLoad["type"] = "url";
                         payLoad["data"] = null;
                         if (!funcTres) {
+                          vectDB.objData = [{9: objData}];
+                          vectDB.eventParameterFile = [{1: e.parameter["file"]}];
                           htAml =  getScriptUrl() + "?file=" + rndPage;
                         } 
                         else {
                           fT = fileBrowser(null, funcTres);
                           // payLoad.data = fT?.url
                           if (!fT?.url) {
+                            vectDB.objData = [{9: objData}];
+                            vectDB.eventParameterFile = [{9: e.parameter["file"]}];
+                            vectDB.fTUrl = [{1: fT.url}];
                             dT = driveManager(funcTres)
                             // payLoad.data = dT;
                           }
@@ -299,10 +336,16 @@ function funcHandle(e) {
                             // };
                           // payLoad.data["app"] = getUrlResponse(fT?.url || getScriptUrl(), options);
                           if (fT?.url) {
+                            vectDB.objData = [{9: objData}];
+                            vectDB.eventParameterFile = [{9: e.parameter["file"]}];
+                            vectDB.fTUrl = [{9: fT.url}];
                             htAml =  contentCDN(fT.url, driveA);
                           }
                           else {
                             if (dT) {
+                              vectDB.objData = [{9: objData}];
+                              vectDB.eventParameterFile = [{9: e.parameter["file"]}];
+                              vectDB.dT = [{9: dT}];
                               htAml =  contentCDN(dT, driveA);
                               // payLoad.data["app"] = getUrlResponse(dT, options);
                               // return rendTemplate(
@@ -316,6 +359,9 @@ function funcHandle(e) {
                             }
                             else {
                               if (!dT) {
+                                vectDB.objData = [{9: objData}];
+                                vectDB.eventParameterFile = [{9: e.parameter["file"]}];
+                                vectDB.dT = [{1: dT}];
                                 htAml =  contentCDN(getScriptUrl(), driveA);
                               // payLoad.data["app"] = getUrlResponse(getScriptUrl(), options);
                               // return rendTemplate(
@@ -378,6 +424,8 @@ function funcHandle(e) {
                 else {
                   let argsEd;
                   let argsAP;
+                  let keysAP;
+                  let tempTmKeys;
                   let aOKeys;
                   let argsedObj;
                   if (!e.parameter["func"] && !e.parameter["args"]) {
@@ -401,12 +449,17 @@ function funcHandle(e) {
                               // }
                               );
                           mapArr[e.parameter[objData[0]]] = [] // || tempObj?.argsObject?.link || tempObj?.argsObject?.func] = [];
-                          if (tempObj && Object.keys(tempObj).length > 0) { //?.argsObject?.args) {
+                          tempTmKeys = Object.keys(tempObj);
+                          if (tempObj && tempTmKeys.length > 0) { //?.argsObject?.args) {
+                            vectDB.tempObj = [{9: tempObj}];
+                            vectDB.tempTmKeys = [{9: tempTmKeys}];
                             argsEd = freqP(mapArr, [tempObj?.hardUrl || tempObj?.playlist || String(tempObj?.data?.app)]).mapKeys; // ?.argsObject?.args]).mapKeys;
                             // tempForm = createFormFunction(e.parameter[objData[0]]);
                             // tempUrlData = resUrlData();
                           }
                           else {
+                            vectDB.tempObj = [{9: tempObj}];
+                            vectDB.tempTmKeys = [{1: tempTmKeys}];
                             argsEd = freqP(mapArr, []).mapKeys || autoGlobe.func;
                           }
                         }
@@ -423,13 +476,17 @@ function funcHandle(e) {
                       else {
                         if (typeof argsEd === "object" && argsEd !== null && !Array.isArray(argsEd)) {
                           argsAP = Object.values(argsEd);
+                          keysAP = Object.keys(argsEd);
                           if (argsAP && argsAP.length > 0) {
+                            vectDB.tempObj = [{9: tempObj}];
+                            vectDB.tempTmKeys = [{9: tempTmKeys}];
+                            vectDB.argsAP = [{9: argsAP}];
                             e = objectOfS(
                               ["parameter"],
                               [
                                 [
-                                  ["func", Object.keys(argsEd)[0]],
-                                  ["args", [...Object.values(argsEd)[0]]],
+                                  ["func", keysAP[0]],
+                                  ["args", [...argsAP[0]]],
                                 ],
                               ],
                               autoGlobe.functionRegistry.time,
@@ -437,9 +494,12 @@ function funcHandle(e) {
                             console.log("e = " + JSON.stringify(e), executed++);
                           } 
                           else {
+                            vectDB.tempObj = [{9: tempObj}];
+                            vectDB.tempTmKeys = [{9: tempTmKeys}];
+                            vectDB.argsAP = [{1: argsAP}];
                             e = objectOfS(
                               ["parameter"],
-                              [[["func", Object.keys(argsEd)[0]]]],
+                              [[["func", keysAP[0]]]],
                               autoGlobe.functionRegistry.time,
                             );
                             console.log("e = " + JSON.stringify(e), executed++);
@@ -451,6 +511,9 @@ function funcHandle(e) {
                           try {
                             aOKeys = Object?.keys(argsEd);
                             if (aOKeys.length > 0) {
+                              vectDB.tempObj = [{9: tempObj}];
+                              vectDB.tempTmKeys = [{9: tempTmKeys}];
+                              vectDB.aOKeys = [{9: aOKeys}];
                               aOKeys.forEach((key) => {
                                 argsedObj.push(argsEd[key]);
                               });
@@ -467,6 +530,9 @@ function funcHandle(e) {
                               console.log("e = " + JSON.stringify(e), executed++);
                             } 
                             else {
+                              vectDB.tempObj = [{9: tempObj}];
+                              vectDB.tempTmKeys = [{9: tempTmKeys}];
+                              vectDB.aOKeys = [{1: aOKeys}];
                               e = objectOfS(
                                 ["parameter"],
                                 [
@@ -490,10 +556,17 @@ function funcHandle(e) {
                       if (typeof globalThis[e.parameter[objData[0]]] === "function") {
                         tempObj = misStC(e.parameter[objData[0]]);
                         mapArr[tempObj?.argsObject?.func || autoGlobe.func] = [];
+                        tempTmKeys = Object.keys(tempObj);
                         if (tempObj?.argsObject?.args) {
+                          vectDB.tempObj = [{9: tempObj}];
+                          vectDB.tempObjArgsObject = [{9: tempObj.argsObject}];
+                          vectDB.tempObjArgsObjectArgs = [{9: tempObj.argsObject.args}];
                           argsEd = freqP(mapArr, [...tempObj?.argsObject?.args]).mapKeys;
                         }
                         else {
+                          vectDB.tempObj = [{9: tempObj}];
+                          vectDB.tempObjArgsObject = [{9: tempObj.argsObject}];
+                          vectDB.tempObjArgsObjectArgs = [{1: tempObj.argsObject.args}];
                           argsEd = freqP(mapArr, []).mapKeys;
                         }
                         console.log("argsEd = " + JSON.stringify(argsEd), executed++);
@@ -508,13 +581,17 @@ function funcHandle(e) {
                         else {
                           if (typeof argsEd === "object" && argsEd !== null) {
                             argsAP = Object.values(argsEd);
+                            keysAP = Object.keys(argsEd);
                             if (argsAP && argsAP.length > 0) {
+                              vectDB.tempObj = [{9: tempObj}];
+                              vectDB.tempTmKeys = [{9: tempTmKeys}];
+                              vectDB.argsAP = [{9: argsAP}];
                               e = objectOfS(
                                 ["parameter"],
                                 [
                                   [
-                                    ["func", Object.keys(argsEd)[0]],
-                                    ["args", [...Object.values(argsEd)[0]]],
+                                    ["func", keysAP[0]],
+                                    ["args", [...argsAP[0]]],
                                   ],
                                 ],
                                 autoGlobe.functionRegistry.time,
@@ -522,9 +599,12 @@ function funcHandle(e) {
                               console.log("e = " + JSON.stringify(e), executed++);
                             } 
                             else {
+                              vectDB.tempObj = [{9: tempObj}];
+                              vectDB.tempTmKeys = [{9: tempTmKeys}];
+                              vectDB.argsAP = [{1: argsAP}];
                               e = objectOfS(
                                 ["parameter"],
-                                [[["func", Object.keys(argsEd)[0]]]],
+                                [[["func", keysAP[0]]]],
                                 autoGlobe.functionRegistry.time,
                               );
                               console.log("e = " + JSON.stringify(e), executed++);
@@ -535,6 +615,9 @@ function funcHandle(e) {
                             argsedObj = [];
                             aOKeys = Object.keys(argsEd);
                             if (aOKeys.length > 0) {
+                              vectDB.tempObj = [{9: tempObj}];
+                              vectDB.tempTmKeys = [{9: tempTmKeys}];
+                              vectDB.aOKeys = [{9: aOKeys}];
                               aOKeys.forEach((key) => {
                                 argsedObj.push(argsEd[key]);
                               });
@@ -551,6 +634,9 @@ function funcHandle(e) {
                               console.log("e = " + JSON.stringify(e), executed++);
                             } 
                             else {
+                              vectDB.tempObj = [{9: tempObj}];
+                              vectDB.tempTmKeys = [{9: tempTmKeys}];
+                              vectDB.aOKeys = [{1: aOKeys}];
                               e = objectOfS(
                                 ["parameter"],
                                 [
@@ -568,6 +654,8 @@ function funcHandle(e) {
                         console.log(JSON.stringify(e));
                       }
                       else {
+                        vectDB.objData = [{9: objData}];
+                        vectDB.eventParameterObjData = [{9: e.parameter[objData[0]]}];
                         console.log(">>> [LIBRARY] LIBRARY REQUEST: " + JSON.stringify(e));
                         console.log(
                           "Determined that funcTres execution is requested! \n" +
@@ -580,6 +668,9 @@ function funcHandle(e) {
                             if (Array.isArray(funcTres)) {
                               firstArg = funcTres[0];
                               if (htmlArray.includes(firstArg)) {
+                                vectDB.objData = [{9: objData}];
+                                vectDB.eventParameterObjData = [{9: e.parameter[objData[0]]}];
+                                vectDB.firstArg = [{9: firstArg}];
                                 funcTres0Index = htmlArray.findIndex(function (element) {
                                   return element === firstArg;
                                 });
@@ -596,6 +687,9 @@ function funcHandle(e) {
                             }
                           }
                           if (!htmlTresArg) {
+                            vectDB.objData = [{9: objData}];
+                            vectDB.eventParameterObjData = [{9: e.parameter[objData[0]]}];
+                            vectDB.firstArg = [{1: firstArg}];
                             try{
                               payLoad = {};
                               payLoad["type"] = "url";
@@ -607,6 +701,9 @@ function funcHandle(e) {
                                 fT = fileBrowser(null, funcTres);
                                 // payLoad.data = fT?.url
                                 if (!fT?.url) {
+                                  vectDB.objData = [{9: objData}];
+                                  vectDB.eventParameterObjData = [{9: e.parameter[objData[0]]}];
+                                  vectDB.fTUrl = [{1: fT.url}];
                                   dT = driveManager(funcTres);
                                   // payLoad.data = dT;
                                 }
@@ -618,10 +715,16 @@ function funcHandle(e) {
                                   //     },
                                   // };
                                 if (fT?.url) {
+                                  vectDB.objData = [{9: objData}];
+                                  vectDB.eventParameterObjData = [{9: e.parameter[objData[0]]}];
+                                  vectDB.fTUrl = [{9: fT.url}];
                                   htAml =  contentCDN(fT.url, driveA);
                                 }
                                 else {
                                   if (dT) {
+                                    vectDB.objData = [{9: objData}];
+                                    vectDB.eventParameterObjData = [{9: e.parameter[objData[0]]}];
+                                    vectDB.dT = [{9: dT}];
                                     htAml =  contentCDN(dT, driveA);
                                     // payLoad.data["app"] = getUrlResponse(dT, options);
                                     // return rendTemplate(
@@ -635,6 +738,9 @@ function funcHandle(e) {
                                   }
                                   else {
                                     if (!dT) {
+                                    vectDB.objData = [{9: objData}];
+                                    vectDB.eventParameterObjData = [{9: e.parameter[objData[0]]}];
+                                    vectDB.dT = [{1: dT}];
                                       htAml =  contentCDN(getScriptUrl(), driveA);
                                     // payLoad.data["app"] = getUrlResponse(getScriptUrl(), options);
                                     // return rendTemplate(
@@ -720,22 +826,31 @@ function funcHandle(e) {
       let funcUno;
       let funcDos;
       if (e && e.parameter && (e.parameter["func"] && e.parameter["args"])) {
-      funcUno = Array(e.parameter["func"]);
-      funcDos = Array(e.parameter["args"]);
+        vectDB.objData = [{9: objData}];
+        vectDB.eventParameterFunc = [{9: e.parameter["func"]}];
+        vectDB.eventParameterArgs = [{9: e.parameter["args"]}];
+        funcUno = Array(e.parameter["func"]);
+        funcDos = Array(e.parameter["args"]);
       }
       else {
         if (e && e.parameter && (e.parameter["func"] && !e.parameter["args"])) {
+          vectDB.objData = [{9: objData}];
+          vectDB.eventParameterFunc = [{9: e.parameter["func"]}];
+          vectDB.eventParameterArgs = [{1: e.parameter["args"]}];
           funcUno = Array(e.parameter["func"]);
           funcDos = false;
         } 
         else {
           if (e && e.parameter && (!e.parameter["func"] && e.parameter["args"])) {
+            vectDB.objData = [{9: objData}];
+            vectDB.eventParameterFunc = [{1: e.parameter["func"]}];
+            vectDB.eventParameterArgs = [{9: e.parameter["args"]}];
             funcUno = false;
             funcDos = Array(e.parameter["args"]);
           }  
           else {
-            funcUno = Object.keys(rndE);
-            funcDos = Object.values(rndE);
+            funcUno = rndEAO;
+            funcDos = rndEAP;
           }
         } 
       }
@@ -770,6 +885,38 @@ function funcHandle(e) {
         }
         if (true) {
           this.funcDos = funcDos;
+        }
+        if (true) {
+          let dataStore = [];
+          let vectDBStore = [];
+          // for (let key in data) {
+          //   if (key === "vectDB") {
+              for (let pin in vectDB) {
+                let vecObj = {};
+                // let vecDBObj = {};
+                // console.log(pin)
+                vecObj.pin = pin;
+                for (let score in vectDB[pin]) {
+                  if (score) {
+                    // console.log(Object.keys(vectDB[pin][score]))
+                    vecObj.score  = vectDB[pin][score];
+                    Object.keys(vectDB[pin][score]).map((vc) => {
+                      // for (let state in data[key][pin][score]) {
+                      //   if (state) {
+                          // console.log(vc)
+                          vectDBStore.push(vc);
+                      //   }
+                      // }
+                    })
+                  }
+                }
+                dataStore.push(vecObj);
+              }
+          //   }
+          // }
+          vectDB.dataStore = dataStore;
+          vectDB.vectDBStore = vectDBStore;
+          this.vectDB = vectDB;
         }
         if (funcTres) {
           this.funcTres = funcTres;
